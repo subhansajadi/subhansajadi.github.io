@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sports Calendar Privacy Policy | Subhan Sajadi</title>
+  <meta name="description" content="How Sports Calendar accesses and uses Google Calendar data for a personal sports schedule sync.">
+  <link rel="canonical" href="https://subhansajadi.github.io/sports-calendar/privacy.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2322303e'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' fill='white' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><div class="shell">
+  <div class="masthead"><a href="/">Subhan Sajadi</a><nav aria-label="App information"><a href="./">App</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Use</a></nav></div>
+  <main>
+    <header><div class="label">Sports Calendar / effective October 20, 2026</div><h1>Privacy policy</h1><p class="lead">Sports Calendar uses Google Calendar access to maintain my personal sports schedules.</p></header>
+    <h2>What the app accesses</h2>
+    <p>The app uses Google OAuth to obtain an access token and a refresh token. Its current permission allows access to Google Calendar, including broader calendar-management operations. The script uses that access to read events marked with its own sync tag in the configured sports calendars, then add or update sports events. It also reads calendar metadata when checking the configuration.</p>
+    <h2>How the data is used</h2>
+    <p>Existing event IDs, titles, and start times are used to match events, avoid duplicates, and apply schedule changes. Public sports schedules are fetched separately from ESPN. Google Calendar data and Google tokens are not sent to ESPN.</p>
+    <p>The app does not sell Google user data or use it for advertising or AI model training. It does not send Google Calendar data to a separate analytics or app-hosting service. Its Google API data use is limited to this calendar-sync function and follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <h2>Storage and retention</h2>
+    <p>OAuth credentials and tokens are stored on my computers. The scheduled runtime restricts credential-file access to its operating-system user. Local source copies may also be held in my personal device sync or backups. Calendar access uses encrypted HTTPS connections.</p>
+    <p>Run logs can contain sports-event titles, scheduled times, and sync results. The main runtime log rotates to limit retained history. The app does not maintain a separate database of Google Calendar events; the events themselves remain in Google Calendar until removed there.</p>
+    <h2>Revoking access and removing data</h2>
+    <p>I can stop the scheduled job, revoke the app through <a href="https://myaccount.google.com/connections">Google Account connections</a>, and remove its local credentials and logs. Revoking access stops future syncs but does not remove events already created. Those events can be removed directly from the sports calendars in Google Calendar. Copies in personal sync or backups must be removed separately.</p>
+    <h2>This website</h2>
+    <p>These information pages have no sign-in form, analytics script, or app-managed cookies. They are hosted on GitHub Pages. GitHub may process normal website request information under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. Google tokens and calendar contents are not published on this website.</p>
+    <h2>Contact and updates</h2>
+    <p>Sports Calendar is maintained by Subhan Sajadi for personal use. Questions about this policy can be sent to <a href="mailto:subhan.sajadi@torontomu.ca">subhan.sajadi@torontomu.ca</a>. Changes to the app's data handling will be reflected here with an updated effective date.</p>
+  </main><footer><a href="./">Sports Calendar</a> · Subhan Sajadi · Updated October 20, 2026</footer>
+</div></body></html>
