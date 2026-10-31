@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LifeData | Subhan Sajadi</title>
+  <meta name="description" content="LifeData is Subhan Sajadi's personal tool for keeping his own Fitbit Air health data in a private database.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="canonical" href="https://subhansajadi.github.io/lifedata/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2322303e'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' fill='white' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="masthead"><a href="/">Subhan Sajadi</a><nav aria-label="App information"><a href="./" aria-current="page">App</a><a href="privacy.html">Privacy</a></nav></div>
+    <main>
+      <header><div class="label">Personal software / health data</div><h1>LifeData</h1><p class="lead">I built LifeData to keep my own Fitbit Air data in a private database, so I can look at it over time and alongside my other records.</p></header>
+      <div class="flow" aria-label="How it works"><div><strong>Fitbit Air</strong><span>Syncs to my Google Health account</span></div><div><strong>Regular check</strong><span>Reads new data, read-only</span></div><div><strong>Private database</strong><span>Stored on my own computer</span></div></div>
+      <p>The tool reads data such as heart rate, heart rate variability, sleep, oxygen saturation, steps and exercise through the Google Health API. It checks for new data every 15 minutes and uses a stable ID for each record, so running it again doesn't store anything twice.</p>
+      <p>This is a private Python project for my own use. This website provides information about the app and its Google access; it does not offer a public sign-in or collect Google credentials.</p>
+      <h2>Google Health access</h2>
+      <p>The app requests read-only permission for three groups of Google Health data: activity and fitness, health metrics and measurements, and sleep. It cannot add, change or delete anything in my Google account.</p>
+      <p>Access is authorised through Google's consent screen. I can revoke it at any time through my <a href="https://myaccount.google.com/connections">Google Account connections</a>. Details about data handling are in the <a href="privacy.html">privacy policy</a>.</p>
+      <h2>Contact</h2><p>Built and maintained by Subhan Sajadi. For questions, contact <a href="mailto:subhan.sajadi@torontomu.ca">subhan.sajadi@torontomu.ca</a>.</p>
+    </main>
+    <footer>LifeData · Subhan Sajadi · Updated October 30, 2026</footer>
+  </div>
+</body>
+</html>
