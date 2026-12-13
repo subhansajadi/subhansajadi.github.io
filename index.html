@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subhan Sajadi, mechatronics engineer</title>
+<title>Subhan Sajadi ©</title>
 <meta name="description" content="Subhan Sajadi, mechatronics engineer and incoming MASc student at TMU. Real-time control and EMG sensing for a powered exosuit, plus robotics, simulation and automation projects.">
 <meta name="theme-color" content="#fbfbfa">
 <link rel="canonical" href="https://subhansajadi.com/">
@@ -152,7 +152,7 @@ h2{font-weight:600;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;line-he
 .art.exo img{height:520px;width:auto;object-fit:contain}
 .art.fig{padding-bottom:40px}
 .art.fig img{width:min(760px,100%);height:auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
-.art.drum img{width:115%;max-width:none;height:auto;margin-bottom:-6%}
+.art.vid.drum video{object-position:50% 100%} /* 16:9 like Karen: the crop takes only the sequence title bar off the top */
 .art.vid video{width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0}
 /* photo tiles: the picture is the whole tile, text sits over a shade */
 .tile.over{color:#fff;background:var(--tbg,#141414)}
@@ -389,7 +389,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
         <h3>Pneumatic Drum Lift and Rotator</h3>
         <p class="line">All pneumatic, run by a PLC. 4.4 ft up, 120° over, 44.7 s.</p>
         <div class="links"><a class="more" href="#project/drum-lift-rotator">Read the case study</a></div>
-        <div class="art drum"><img src="images/projects/drum-lift/iso-pour.webp" alt="Drum lift rendering mid-pour" width="1400" height="875" loading="lazy"></div>
+        <div class="art vid drum"><video muted loop playsinline autoplay preload="metadata" poster="images/projects/drum-lift/drum-lift-cycle.jpg" aria-label="Animation of the drum lift clamping, lifting, pouring and returning"><source src="images/projects/drum-lift/drum-lift-cycle.mp4" type="video/mp4"></video></div>
+        <button class="pause" type="button" aria-label="Pause video">II</button>
       </article>
 
       <article data-open="karen-balancing-robot" class="tile half" style="background:#d9dee5">
@@ -425,16 +426,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
         <div class="links"><a class="more" href="#project/rocker-bogie-rover">Read the case study</a></div>
       </article>
 
-      <article class="tile half rest">
-        <div class="k">And more</div>
-        <h3 style="text-align:left">Software, Vision and Design Work</h3>
-        <ul>
-          <li><a href="#project/oec-judge-portal">OEC Judge Portal <span>Scoring for 9 competitions</span></a></li>
-          <li><a href="#project/auv-vision">Underwater vision <span>TMU Wave</span></a></li>
-          <li><a href="#project/f1tenth-race-car">Autonomous race car <span>Emergency braking</span></a></li>
-          <li><a href="#project/emg-pipeline">EMG signal pipeline <span>Signal processing</span></a></li>
-        </ul>
-        <a class="btn ghost" href="#more">See 15 more projects</a>
+      <article data-open="f1tenth-race-car" class="tile half" style="background:#dcdcd8">
+        <div class="k">F1Tenth Autonomous Racing</div>
+        <h3>Automatic Emergency Braking for an Autonomous Race Car</h3>
+        <p class="line">Time to collision from every LiDAR beam: 3 m/s to a stop in 0.44 s, 1.6 m from the wall.</p>
+        <div class="links"><a class="more" href="#project/f1tenth-race-car">Read the case study</a></div>
+        <div class="art vid"><video muted loop playsinline autoplay preload="metadata" poster="images/projects/f1tenth/aeb-run.jpg" aria-label="Simulated F1Tenth car driving at a wall and stopping under automatic emergency braking"><source src="images/projects/f1tenth/aeb-run.mp4" type="video/mp4"></video></div>
+        <button class="pause" type="button" aria-label="Pause video">II</button>
       </article>
 
     </div>
@@ -445,21 +443,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <div class="wrap">
     <div class="sec-head"><h2>More projects</h2><div class="filters" role="group" aria-label="Filter projects"><button type="button" class="pf on" data-filter="all" aria-pressed="true">All</button><button type="button" class="pf" data-filter="robotics" aria-pressed="false">Robotics</button><button type="button" class="pf" data-filter="software" aria-pressed="false">Software</button><button type="button" class="pf" data-filter="mechanical" aria-pressed="false">Mechanical</button><button type="button" class="pf" data-filter="biomedical" aria-pressed="false">Biomedical</button><button type="button" class="pf" data-filter="energy" aria-pressed="false">Energy</button></div></div>
     <div class="minis">
-      <a class="mini" href="#project/f1tenth-race-car" data-cat="robotics software"><span class="k">Autonomous Systems</span><h3>Autonomous Race Car</h3><p>SLAM localization and LiDAR emergency braking on a 1/10-scale F1Tenth car.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/auv-vision" data-cat="robotics software"><span class="k">Computer Vision</span><h3>Underwater Vision Detectors</h3><p>OpenCV detectors that find gates, slalom poles, and path markers for an AUV.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/emg-pipeline" data-cat="biomedical software"><span class="k">Biosignals</span><h3>EMG Signal Pipeline</h3><p>MATLAB pipeline that turns raw muscle signals into %MVC activation.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/oec-tracker" data-cat="software"><span class="k">Automation</span><h3>OEC Tracker</h3><p>Meeting recordings in, confirmed action items and Discord reminders out.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/oec-judge-portal" data-cat="software"><span class="k">Web Platform</span><h3>OEC Judge Portal</h3><p>Judging platform with rubrics, live timers, debate brackets, and results.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/oec-ai" data-cat="software"><span class="k">AI Platform</span><h3>OEC AI</h3><p>Competition chatbot with per-team logins and hard token budgets.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/oec-shop" data-cat="software"><span class="k">Web Platform</span><h3>OEC Shop</h3><p>Budgeted materials store for competition teams, with cart holds and delivery runs.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/mcu-events-dashboard" data-cat="software"><span class="k">Web Platform</span><h3>MCU Events Dashboard</h3><p>Events platform with a cross-union calendar fed by a daily Instagram scan.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/vibration-absorber" data-cat="energy mechanical"><span class="k">Dynamics</span><h3>Vibration Absorber</h3><p>Tuned 2-DOF absorber for an unbalanced helicopter tail rotor.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/5-bar-gripper" data-cat="robotics mechanical"><span class="k">Mechanism Design</span><h3>5-Bar Gripper</h3><p>Servo-driven 2-DOF gripper, analyzed in MATLAB and 3D printed.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/power-plant" data-cat="energy"><span class="k">Thermodynamics</span><h3>Sustainable Power Plant</h3><p>Vapour power plant for an off-grid community, simulated in MATLAB.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/rescuemate" data-cat="mechanical biomedical"><span class="k">Emergency Systems</span><h3>RescueMate Stretcher</h3><p>All-terrain stretcher concept that keeps patients level, warm, and dry.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/parkinsons-kitchen" data-cat="mechanical biomedical"><span class="k">Accessible Design</span><h3>Parkinson's Kitchen</h3><p>Kitchen redesigned for people living with tremor and balance loss.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/grey-water-generator" data-cat="energy mechanical"><span class="k">Renewable Energy</span><h3>Grey Water Generator</h3><p>Micro-hydro concept that recovers energy from household wastewater.</p><span class="more">Read the case study</span></a>
-      <a class="mini" href="#project/diabetes-data-c" data-cat="software"><span class="k">Data Engineering</span><h3>Diabetes Data in C</h3><p>C programs that filter Statistics Canada diabetes data.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/auv-vision" data-cat="robotics software"><span class="k">TMU Wave</span><h3>Underwater Vision Detectors</h3><p>OpenCV detectors that find gates, slalom poles, and path markers for an AUV.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/emg-pipeline" data-cat="biomedical software"><span class="k">Biosignals Workshop</span><h3>EMG Signal Pipeline</h3><p>MATLAB pipeline that turns raw muscle signals into %MVC activation.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/oec-platform" data-cat="software"><span class="k">Ontario Engineering Competition</span><h3>OEC Competition Platform</h3><p>Four tools for OEC 2027: a judging portal, an AI platform for teams, a materials shop and a meeting tracker.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/mcu-events-dashboard" data-cat="software"><span class="k">Mechatronics Course Union</span><h3>MCU Events Dashboard</h3><p>Events platform with a cross-union calendar fed by a daily Instagram scan.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/vibration-absorber" data-cat="energy mechanical"><span class="k">MEC 721</span><h3>Vibration Absorber For Helicopter Tail Rotor</h3><p>Tuned 2-DOF absorber for an unbalanced helicopter tail rotor.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/5-bar-gripper" data-cat="robotics mechanical"><span class="k">MEC 411</span><h3>5-Bar Gripper</h3><p>Servo-driven 2-DOF gripper, analyzed in MATLAB and 3D printed.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/power-plant" data-cat="energy"><span class="k">MEC 311</span><h3>Sustainable Power Plant</h3><p>Vapour power plant for an off-grid community, simulated in MATLAB.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/rescuemate" data-cat="mechanical biomedical"><span class="k">MEC 325</span><h3>RescueMate Stretcher</h3><p>All-terrain stretcher concept that keeps patients level, warm, and dry.</p><span class="more">Read the case study</span></a>
+      <a class="mini" href="#project/diabetes-data-c" data-cat="software"><span class="k">CPS 188</span><h3>Diabetes Data in C</h3><p>C programs that filter Statistics Canada diabetes data.</p><span class="more">Read the case study</span></a>
     </div>
   </div>
 </section>
@@ -468,7 +460,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <div class="wrap">
     <div class="sec-head"><h2>Experience</h2><p><a class="more" href="Subhan_Sajadi_Resume.pdf">Full Resume/CV</a></p></div>
     <div class="jobs">
-      <div class="job"><div class="logo"><a href="https://www.symbioticrobotics.org/" target="_blank" rel="noopener" aria-label="Symbiotic Robotics Lab website (opens in a new tab)"><img style="height:64px" src="images/logos/symbiotic-robotics-lab.svg" alt="Symbiotic Robotics Lab" width="138" height="64" loading="lazy"></a><span class="sep" aria-hidden="true"></span><img style="height:58px" src="images/logos/keys.png" alt="KEYS" loading="lazy"></div><h3>Undergraduate Research Assistant, Exosuit Controls</h3><div class="when">Symbiotic Robotics Lab, TMU · Jul 2026 to now</div><p>Real-time control of a powered exosuit over raw CAN at up to 1 kHz. Joint bandwidth up 5× with a safety-gated controller and 10 latched faults.</p></div>
+      <div class="job"><div class="logo"><a href="https://www.symbioticrobotics.org/" target="_blank" rel="noopener" aria-label="Symbiotic Robotics Lab website (opens in a new tab)"><img style="height:64px" src="images/logos/symbiotic-robotics-lab.svg" alt="Symbiotic Robotics Lab" width="138" height="64" loading="lazy"></a><span class="sep" aria-hidden="true"></span><a href="https://keys-team-hub.netlify.app/" target="_blank" rel="noopener" aria-label="KEYS Team Hub website (opens in a new tab)"><img style="height:58px" src="images/logos/keys.png" alt="KEYS" loading="lazy"></a></div><h3>Undergraduate Research Assistant</h3><div class="when">Symbiotic Robotics Lab, TMU · Jul 2026 to now</div><p>Real-time control of a powered exosuit over raw CAN at up to 1 kHz. Joint bandwidth up 5× with a safety-gated controller and 10 latched faults.</p></div>
       <div class="job"><div class="logo"><a href="https://ibestresearch.ca/" target="_blank" rel="noopener" aria-label="iBEST website (opens in a new tab)"><img style="height:28px" src="images/logos/ibest.png" alt="iBEST" loading="lazy"></a></div><h3>Undergraduate Research Assistant</h3><div class="when">iBEST, St. Michael's Hospital · May to Aug 2026</div><p>Cleanroom process for mother-machine chips that trap single <i>E. coli</i> in 1.3 µm channels, handed off as a 30-section SOP.</p></div>
       <div class="job"><div class="logo"><img class="sq" style="height:52px" src="images/logos/tmuwave.png" alt="TMU Wave" loading="lazy"></div><h3>Software Captain</h3><div class="when">TMU Wave AUV team · Mar 2026 to now</div><p>OpenCV detectors for gates, slalom poles and path markers, tested in an ArduPilot SITL and MAVLink simulation stack.</p></div>
       <div class="job"><div class="logo"><a href="https://www.litens.com/" target="_blank" rel="noopener" aria-label="Litens website (opens in a new tab)"><img style="height:26px" src="images/logos/litens.png" alt="Litens" loading="lazy"></a></div><h3>Purchasing Student</h3><div class="when">Litens Automotive Group · May 2025 to May 2026</div><p>Cost-benchmarking platform and VBA automation across about 200 RFQs, should-costing parts against drawings and BOMs.</p></div>
@@ -581,7 +573,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
       <div class="row"><dt>When</dt><dd>Jul 2026 – Present</dd></div>
       <div class="row"><dt>Lab</dt><dd>Symbiotic Robotics Lab (wearable robotics), TMU</dd></div>
       <div class="row"><dt>My scope</dt><dd>Real-time control, CAN integration, safety architecture, EMG electrodes and recording</dd></div>
-      <div class="row"><dt>Status</dt><dd><span class="pm-status live">In progress</span></dd></div>
+      <div class="row"><dt>Status</dt><dd><span class="pm-status live">In Progress</span></dd></div>
     </dl>
     <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Simulink</span><span>Simulink Desktop Real-Time</span><span>CAN bus</span><span>MIT impedance control</span><span>PCAN-View</span><span>STM32 Nucleo</span><span>Bortec AMT-8</span><span>Python</span><span>Signal processing</span><span>Sensor fusion</span><span>SolidWorks</span><span>3D printing</span></div></div>
   </aside>
@@ -620,7 +612,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
               <div class="row"><dt>When</dt><dd>Oct – Dec 2026</dd></div>
               <div class="row"><dt>Course</dt><dd>MEC 617 Manufacturing System Control</dd></div>
               <div class="row"><dt>Controller</dt><dd>Allen-Bradley MicroLogix 1400</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status">Submitted</span></dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>SolidWorks</span><span>Festo Pneumatics</span><span>Ladder Logic</span><span>PLCFiddle</span><span>ISO 1219</span><span>Python</span></div></div>
           </aside>
@@ -700,7 +692,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
               <div class="row"><dt>When</dt><dd>May – Aug 2026</dd></div>
               <div class="row"><dt>Lab</dt><dd>Miniaturization in Bioanalysis Lab, iBEST (St. Michael's Hospital)</dd></div>
               <div class="row"><dt>Target</dt><dd>Growth channels 20 × 1.3 × 1.2 µm</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status">Handed off</span></dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>SU-8 Photolithography</span><span>MicroWriter ML3</span><span>PDMS Soft Lithography</span><span>Optical Profilometry</span><span>Python</span><span>SolidWorks</span><span>Cleanroom</span></div></div>
           </aside>
@@ -737,6 +729,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
               <div class="row"><dt>When</dt><dd>Oct 2025 – Mar 2026</dd></div>
               <div class="row"><dt>Context</dt><dd>True North Biomedical Competition</dd></div>
               <div class="row"><dt>Hardware</dt><dd>ESP32-WROOM-32 · 3× AD8232 · MPU6050 IMUs</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>SolidWorks</span><span>ESP32</span><span>sEMG (AD8232)</span><span>IMU (MPU6050)</span><span>I2C</span><span>BOM</span><span>Regulatory Analysis</span></div></div>
           </aside>
@@ -771,6 +764,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
               <div class="row"><dt>When</dt><dd>Winter 2026</dd></div>
               <div class="row"><dt>Context</dt><dd>Take-Off robotics competition</dd></div>
               <div class="row"><dt>Envelope</dt><dd>8 × 8 × 8 in, 2 in clearance</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>SolidWorks</span><span>MATLAB</span><span>ESP32</span><span>Arduino</span><span>3D Printing</span></div></div>
           </aside>
@@ -786,19 +780,30 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <h4>What I did</h4>
             <ul class="pm-list">
               <li>Implemented <b>SLAM-based localization</b> in ROS2, with RViz visualization of the map, pose, and scans.</li>
-              <li>Engineered an <b>automatic emergency braking</b> system from LiDAR distance thresholds and time-to-collision logic.</li>
+              <li>Engineered an <b>automatic emergency braking</b> node from LiDAR distance thresholds and time-to-collision logic: for every beam in a ±30° cone ahead, it divides range by closing speed, and it commands zero speed once any beam falls under 0.6 s.</li>
               <li>Kept the loop tight: <b>sub-100 ms</b> perception-to-control latency.</li>
             </ul>
             <h4>Result</h4>
             <div class="res">↓ ~90% collision events in testing · &lt;100 ms perception-to-control</div>
+            <h4>Simulator run</h4>
+            <p>I re-ran the braking node in the F1Tenth simulator (f1tenth_gym with ROS 2 Foxy, on the Levine hall map) and drove the car straight at a wall with a single 3 m/s command. The node fired at a time to collision of 0.595 s and the car stopped in 0.44 s, 1.6 m short of the wall.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/f1tenth/aeb-run.jpg" width="960" height="540" aria-label="Top-down RViz view of the car driving at a wall and stopping"><source src="images/projects/f1tenth/aeb-run.mp4" type="video/mp4"></video><figcaption>Simulation: the car drives at the end wall at 3 m/s and the braking node stops it (top-down RViz view with the LiDAR scan drawn in colour; the approach plays at half speed)</figcaption></figure>
+              <figure><a href="images/projects/f1tenth/aeb-speed.webp" target="_blank" rel="noopener"><img src="images/projects/f1tenth/aeb-speed.webp" alt="Speed trace from the simulator: 3 m/s held, then zero 0.44 s after the brake fires" loading="lazy" width="2000" height="1250"></a><figcaption>Simulation: speed from the car's odometry. The brake fires at a time to collision of 0.595 s; speed is zero 0.44 s later</figcaption></figure>
+              <figure><a href="images/projects/f1tenth/aeb-log.webp" target="_blank" rel="noopener"><img src="images/projects/f1tenth/aeb-log.webp" alt="Terminal log of the safety node reporting AEB ACTIVATED with the minimum time to collision" loading="lazy" width="1133" height="372"></a><figcaption>The safety node's log from two simulator runs: it brakes as soon as the minimum time to collision drops under 0.6 s</figcaption></figure>
+              <figure><a href="images/projects/f1tenth/aeb-approach.webp" target="_blank" rel="noopener"><img src="images/projects/f1tenth/aeb-approach.webp" alt="RViz view of the car approaching the end of the corridor" loading="lazy" width="874" height="560"></a><figcaption>Simulation: approaching the end of the corridor at 3 m/s</figcaption></figure>
+              <figure><a href="images/projects/f1tenth/aeb-stopped.webp" target="_blank" rel="noopener"><img src="images/projects/f1tenth/aeb-stopped.webp" alt="RViz view of the car stopped short of the wall" loading="lazy" width="874" height="560"></a><figcaption>Simulation: stopped 1.6 m short of the wall</figcaption></figure>
+            </div>
           </div>
           <aside class="pm-spec">
             <dl>
               <div class="row"><dt>Team</dt><dd>TMU Velocity (F1Tenth)</dd></div>
               <div class="row"><dt>Platform</dt><dd>F1Tenth, 1/10 scale</dd></div>
               <div class="row"><dt>Focus</dt><dd>Localization &amp; safety</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>ROS2</span><span>SLAM</span><span>LiDAR</span><span>RViz</span><span>Python</span></div></div>
+            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>ROS2</span><span>SLAM</span><span>LiDAR</span><span>RViz</span><span>C++</span><span>Python</span><span>F1Tenth Gym</span></div></div>
           </aside>
         </div>
 </div>
@@ -823,7 +828,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
               <div class="row"><dt>Role</dt><dd>Software Captain</dd></div>
               <div class="row"><dt>When</dt><dd>Mar 2026 – Present</dd></div>
               <div class="row"><dt>Team</dt><dd>TMU Wave AUV, CV sub-team</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status live">In development</span></dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status live">In Progress</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>Python</span><span>OpenCV</span><span>Docker</span><span>ArduPilot SITL</span><span>MAVLink</span><span>Git</span></div></div>
           </aside>
@@ -856,151 +861,72 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <dl>
               <div class="row"><dt>Context</dt><dd>Biosignals coursework</dd></div>
               <div class="row"><dt>Signal</dt><dd>Tibialis anterior sEMG, 2 kHz</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Signal Processing</span><span>Filter Design</span></div></div>
           </aside>
         </div>
 </div>
-<div class="case" data-slug="oec-tracker" data-title="OEC Tracker" data-k="Ontario Engineering Competition">
-<h3>OEC Tracker</h3>
-        <p class="pm-lede">A dashboard and background service that keeps ~20 competition leads on schedule for the Ontario Engineering Competition 2027 by turning meeting recordings into action items a person approves.</p>
+<div class="case" data-slug="oec-platform" data-title="OEC Competition Platform" data-k="Ontario Engineering Competition">
+<h3>OEC Competition Platform</h3>
+        <p class="pm-lede">Four tools I'm building as VP Competitions to run the Ontario Engineering Competition 2027: a judging portal, an AI platform for competing teams, a materials shop, and a tracker that keeps ~20 competition leads on schedule.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>Running six competitions means dozens of meetings a month, and action items die in the recordings. The fix had to cost the leads almost nothing (no new accounts), and it could never act on an AI guess that nobody had checked.</p>
-            <h4>What I did</h4>
+            <p>A provincial championship with nine competitions usually runs on paper rubrics, spreadsheets reconciled late at night, and action items lost in meeting recordings. OEC 2027 also allows AI during competition, which is only fair if every team gets the same access under the same limits.</p>
+            <h4>Judge Portal</h4>
+            <p>Scoring for nine competitions at once, with separate views for admins, competition leads and judges. Python, FastAPI and SQLAlchemy.</p>
             <ul class="pm-list">
-              <li><b>React + Supabase dashboard</b>: one card per competition, a detail page with the case document, meeting history, and checklist, and a no-login share link per competition that shows only its own confirmed items.</li>
-              <li><b>Node service</b> polls meeting recordings every 15 minutes, matches each one to a competition, and has <b>Claude Haiku</b> extract action items with structured outputs at ~$0.01 per meeting.</li>
-              <li><b>Human review gate</b>: everything extracted lands as pending until someone confirms it; low-confidence items and unresolved owners are flagged, not hidden.</li>
-              <li><b>Name resolution</b> for transcripts that mangle names: exact match → alias → phonetic key → length-scaled edit distance, with a floor below which it assigns nobody, and a queue so the roster learns new spellings.</li>
-              <li>Daily <b>overdue sweep</b> posts one @-mentioning Discord message per competition channel, with a cooldown against double pings.</li>
+              <li><b>Judge view</b>: per-team rubric scoring with autosave, each team's report or slides previewed from Google Drive, and a top-3 ranking that locks once all judges confirm.</li>
+              <li><b>Lead view</b>: live presentation and Q&amp;A timers, penalties and disqualifications with reasons, and a debate mode with side-by-side rubrics and a tournament bracket.</li>
+              <li><b>Admin tools</b>: a rubric editor with validated Excel upload, bulk judge import with emailed credentials, Drive matching of submissions to teams, and CSV / Excel exports.</li>
+            </ul>
+            <h4>OEC AI</h4>
+            <p>A chatbot platform sized for roughly 350 competitors, with per-team logins and metered budgets. Express, TypeScript, SQLite and React.</p>
+            <ul class="pm-list">
+              <li>Every AI call is proxied server-side, so API keys never reach the browser; each competition's model list can mix Anthropic and OpenAI models.</li>
+              <li><b>Token metering</b>: a per-request input cap and a per-team budget with a hard cutoff.</li>
+              <li>Role-based access enforced on the server, and an admin console with per-competition AI rules, credential resets and usage logs.</li>
+            </ul>
+            <h4>OEC Shop</h4>
+            <p>A materials store for design competitions: teams spend an assigned budget, a shopkeeper fulfils orders and couriers deliver to rooms. React, TypeScript and Zustand.</p>
+            <ul class="pm-list">
+              <li><b>Live stock with cart holds</b>: adding to a cart reserves stock for a set window, and checkout is blocked when a team is over budget or over stock.</li>
+              <li>Four role-based views (team, shopkeeper, delivery, admin), with returns that need two approvals and spend reports per team.</li>
+            </ul>
+            <h4>OEC Tracker</h4>
+            <p>A dashboard and background service that turns meeting recordings into action items a person approves. React, Supabase and Node.js.</p>
+            <ul class="pm-list">
+              <li>A service polls recordings every 15 minutes and has <b>Claude Haiku</b> extract action items at ~$0.01 per meeting.</li>
+              <li><b>Human review gate</b>: nothing goes live until someone confirms it, and transcript names are resolved by alias, phonetic key and edit distance.</li>
+              <li>A daily overdue sweep posts one Discord reminder per competition channel.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">~$0.01 per meeting · nothing goes live without a person approving it</div>
-            <h4>Figures</h4>
-            <div class="pm-figs">
-              <figure><a href="images/projects/oec-tracker/dashboard.webp" target="_blank" rel="noopener"><img src="images/projects/oec-tracker/dashboard.webp" alt="Dashboard: overdue items, the review queue and the board for all 9 competitions (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Dashboard: overdue items, the review queue and the board for all 9 competitions (seed data)</figcaption></figure>
-              <figure><a href="images/projects/oec-tracker/review-queue.webp" target="_blank" rel="noopener"><img src="images/projects/oec-tracker/review-queue.webp" alt="Review queue: each extracted action item waits for a person to confirm its owner and due date (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Review queue: each extracted action item waits for a person to confirm its owner and due date (seed data)</figcaption></figure>
-            </div>
-          </div>
-          <aside class="pm-spec">
-            <dl>
-              <div class="row"><dt>Role</dt><dd>Builder, as VP Competitions</dd></div>
-              <div class="row"><dt>When</dt><dd>2026</dd></div>
-              <div class="row"><dt>Context</dt><dd>Ontario Engineering Competition 2027</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status live">Rolling out</span></dd></div>
-            </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Node.js</span><span>Claude API</span><span>Discord Bot</span><span>Netlify</span></div></div>
-          </aside>
-        </div>
-</div>
-<div class="case" data-slug="oec-judge-portal" data-title="OEC Judge Portal" data-k="Ontario Engineering Competition">
-<h3>OEC Judge Portal</h3>
-        <p class="pm-lede">A judging platform for the Ontario Engineering Competition that runs scoring for nine competitions at once, with separate views for admins, competition leads, and judges.</p>
-        <div class="pm-grid">
-          <div class="pm-main">
-            <h4>The problem</h4>
-            <p>Judging at a provincial competition usually runs on paper rubrics, stopwatches, and a spreadsheet someone reconciles late at night. Scores have to be entered, penalized, locked, and ranked across nine competitions with three judges each, and results need to go out the same day.</p>
-            <h4>What I did</h4>
-            <ul class="pm-list">
-              <li><b>Judge view</b>: per-team rubric scoring with autosave, inline preview of each team's report or slides from Google Drive, an abstract-read confirmation where the competition needs one, and a top-3 ranking that locks once all judges confirm.</li>
-              <li><b>Lead view</b>: live presentation and Q&amp;A timers, the active presenting team, point penalties and disqualifications with reasons, and drag-to-reorder presentation order.</li>
-              <li><b>Debate mode</b>: Government and Opposition rubrics side by side, the speaking side highlighted with a live banner, a topic pool, and a tournament bracket with byes that advances from combined judge scores.</li>
-              <li><b>Admin tools</b>: a rubric editor with validated Excel upload, bulk judge import with emailed credentials (Resend), a presentation-order randomizer, Google Drive fuzzy-matching of submissions to teams, a results dashboard, and CSV / styled Excel exports.</li>
-              <li>Every per-competition setting (timers, materials, report labels, debate mode) is editable from a configure page, so nothing needs a code change on event day.</li>
-            </ul>
-            <h4>Result</h4>
-            <div class="res">One system for scoring, penalties, rankings, and results across 9 competitions</div>
+            <div class="res">Four tools for one event · 9 competitions · ~$0.01 per meeting tracked</div>
             <h4>Next</h4>
-            <p>Move the database from SQLite to Supabase Postgres and deploy on Render with a custom domain.</p>
+            <p>Move the judge portal to Supabase Postgres, wire the AI admin console to its finished backend, and move the shop from an in-memory store to Supabase.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/oec-judge-portal/judge-scoring.webp" target="_blank" rel="noopener"><img src="images/projects/oec-judge-portal/judge-scoring.webp" alt="Judge view: one team's rubric, scored criterion by criterion, with the lead's timer and a running breakdown (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Judge view: one team's rubric, scored criterion by criterion, with the lead's timer and a running breakdown (seed data)</figcaption></figure>
               <figure><a href="images/projects/oec-judge-portal/admin-dashboard.webp" target="_blank" rel="noopener"><img src="images/projects/oec-judge-portal/admin-dashboard.webp" alt="Admin dashboard: scores submitted, judge confirmations and the current leader for every competition (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Admin dashboard: scores submitted, judge confirmations and the current leader for every competition (seed data)</figcaption></figure>
-            </div>
-          </div>
-          <aside class="pm-spec">
-            <dl>
-              <div class="row"><dt>Role</dt><dd>Builder, as VP Competitions</dd></div>
-              <div class="row"><dt>When</dt><dd>May 2026 – Present</dd></div>
-              <div class="row"><dt>Context</dt><dd>Ontario Engineering Competition 2027</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status">Prototype</span></dd></div>
-            </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQLite</span><span>Google Drive API</span><span>Resend</span><span>Docker</span></div></div>
-          </aside>
-        </div>
-</div>
-<div class="case" data-slug="oec-ai" data-title="OEC AI" data-k="Ontario Engineering Competition">
-<h3>OEC AI</h3>
-        <p class="pm-lede">A chatbot platform that gives every competing team access to AI models under the same rules: per-team logins, per-competition configuration, and metered token budgets, with an admin console for oversight.</p>
-        <div class="pm-grid">
-          <div class="pm-main">
-            <h4>The problem</h4>
-            <p>OEC 2027 allows AI use during competition, which only stays fair if every team gets the same access and nobody can quietly exceed it. That calls for one controlled platform, sized for roughly 350 concurrent competitors, instead of whatever tools each team brings.</p>
-            <h4>What I did</h4>
-            <ul class="pm-list">
-              <li><b>Express + TypeScript + SQLite backend</b> that proxies every AI call server-side, so API keys never reach the browser. It's multi-provider: each competition's model allow-list can mix Anthropic and OpenAI models.</li>
-              <li><b>Token metering</b>: a per-request input cap and a per-team budget with a hard cutoff, recording real usage, with graceful handling of both over-limit requests and model failures.</li>
-              <li><b>Role-based access</b> enforced on the server (super admin, competition lead, read-only viewer) with bcrypt + JWT auth, and every team query scoped to the authenticated team.</li>
-              <li><b>Team chat</b> in React + TypeScript: the admin-defined model list, a per-chat model lock, history, a live budget meter, and a near-limit warning.</li>
-              <li><b>Admin console</b>: per-competition AI rules with version history, team management with credential resets, and monitoring logs with filters and CSV / JSON export.</li>
-            </ul>
-            <h4>Result</h4>
-            <div class="res">Same AI access and the same limits for every team</div>
-            <h4>Next</h4>
-            <p>Wire the admin console to the finished backend API (it still reads mock data), add route guards, and stream responses.</p>
-            <h4>Figures</h4>
-            <div class="pm-figs">
               <figure><a href="images/projects/oec-ai/team-chat.webp" target="_blank" rel="noopener"><img src="images/projects/oec-ai/team-chat.webp" alt="Team chat: the model is locked per chat and the team budget sits in the sidebar (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Team chat: the model is locked per chat and the team budget sits in the sidebar (seed data)</figcaption></figure>
               <figure><a href="images/projects/oec-ai/admin-overview.webp" target="_blank" rel="noopener"><img src="images/projects/oec-ai/admin-overview.webp" alt="Admin console: competitions, per-team token budgets and recent activity (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Admin console: competitions, per-team token budgets and recent activity (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-shop/catalogue.webp" target="_blank" rel="noopener"><img src="images/projects/oec-shop/catalogue.webp" alt="Team catalogue: stock levels, per-team limits and the live budget bar (prototype, mock data)" loading="lazy" width="2000" height="1250"></a><figcaption>Team catalogue: stock levels, per-team limits and the live budget bar (prototype, mock data)</figcaption></figure>
+              <figure><a href="images/projects/oec-tracker/dashboard.webp" target="_blank" rel="noopener"><img src="images/projects/oec-tracker/dashboard.webp" alt="Dashboard: overdue items, the review queue and the board for all 9 competitions (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Dashboard: overdue items, the review queue and the board for all 9 competitions (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-tracker/review-queue.webp" target="_blank" rel="noopener"><img src="images/projects/oec-tracker/review-queue.webp" alt="Review queue: each extracted action item waits for a person to confirm its owner and due date (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Review queue: each extracted action item waits for a person to confirm its owner and due date (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-shop/sign-in.webp" target="_blank" rel="noopener"><img src="images/projects/oec-shop/sign-in.webp" alt="Sign-in with the four roles: team, shopkeeper, admin and delivery (demo mode)" loading="lazy" width="2000" height="1250"></a><figcaption>Sign-in with the four roles: team, shopkeeper, admin and delivery (demo mode)</figcaption></figure>
               <figure><a href="images/projects/oec-ai/sign-in.webp" target="_blank" rel="noopener"><img src="images/projects/oec-ai/sign-in.webp" alt="Sign-in: teams use their team ID, staff use their email" loading="lazy" width="2000" height="1250"></a><figcaption>Sign-in: teams use their team ID, staff use their email</figcaption></figure>
             </div>
           </div>
           <aside class="pm-spec">
             <dl>
               <div class="row"><dt>Role</dt><dd>Builder, as VP Competitions</dd></div>
-              <div class="row"><dt>When</dt><dd>Jun 2026 – Present</dd></div>
-              <div class="row"><dt>Context</dt><dd>Ontario Engineering Competition 2027</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status live">In development</span></dd></div>
-            </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>React</span><span>TypeScript</span><span>Express</span><span>SQLite</span><span>Claude API</span><span>OpenAI API</span><span>JWT</span></div></div>
-          </aside>
-        </div>
-</div>
-<div class="case" data-slug="oec-shop" data-title="OEC Shop" data-k="Ontario Engineering Competition">
-<h3>OEC Shop</h3>
-        <p class="pm-lede">A materials store for design competitions: teams spend an assigned budget on parts, a shopkeeper fulfills orders, couriers deliver to rooms, and admins manage inventory and spend.</p>
-        <div class="pm-grid">
-          <div class="pm-main">
-            <h4>The problem</h4>
-            <p>In design competitions, teams build from a shared pool of materials on a budget. Tracking who took what, what's still in stock, and who's over budget by hand is slow and error-prone when dozens of teams order at once.</p>
-            <h4>What I did</h4>
-            <ul class="pm-list">
-              <li><b>Four role-based views</b> (Team, Shopkeeper, Delivery, Admin) in React + TypeScript, with React Router and Zustand state.</li>
-              <li><b>Live stock with cart holds</b>: adding to cart reserves stock for a configurable window, everyone sees "X in stock, Y in cart", and expired holds release stock automatically. Checkout is blocked when a team is over budget or over stock.</li>
-              <li><b>Simplified fulfillment</b>: Pending → Out for Delivery → Delivered, with courier assignment on dispatch and couriers closing their own runs.</li>
-              <li><b>Returns</b> need both shopkeeper and admin approval before a pickup courier is assigned.</li>
-              <li><b>Admin tools</b>: stock overview, spend reporting with per-team drill-down and CSV export, inventory and team management, and bulk credential emails via Resend.</li>
-            </ul>
-            <h4>Result</h4>
-            <div class="res">Budget and stock enforced at checkout, not reconciled afterward</div>
-            <h4>Next</h4>
-            <p>Replace the in-memory store with Supabase (Auth, Postgres, Realtime), with checkout as an atomic <code>place_order</code> transaction and row-level security per role.</p>
-            <h4>Figures</h4>
-            <div class="pm-figs">
-              <figure><a href="images/projects/oec-shop/catalogue.webp" target="_blank" rel="noopener"><img src="images/projects/oec-shop/catalogue.webp" alt="Team catalogue: stock levels, per-team limits and the live budget bar (prototype, mock data)" loading="lazy" width="2000" height="1250"></a><figcaption>Team catalogue: stock levels, per-team limits and the live budget bar (prototype, mock data)</figcaption></figure>
-              <figure><a href="images/projects/oec-shop/sign-in.webp" target="_blank" rel="noopener"><img src="images/projects/oec-shop/sign-in.webp" alt="Sign-in with the four roles: team, shopkeeper, admin and delivery (demo mode)" loading="lazy" width="2000" height="1250"></a><figcaption>Sign-in with the four roles: team, shopkeeper, admin and delivery (demo mode)</figcaption></figure>
-            </div>
-          </div>
-          <aside class="pm-spec">
-            <dl>
-              <div class="row"><dt>Role</dt><dd>Builder, as VP Competitions</dd></div>
               <div class="row"><dt>When</dt><dd>May 2026 – Present</dd></div>
               <div class="row"><dt>Context</dt><dd>Ontario Engineering Competition 2027</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status">Prototype</span></dd></div>
+              <div class="row"><dt>Tools built</dt><dd>Judge Portal, OEC AI, OEC Shop, OEC Tracker</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status live">In Progress</span></dd></div>
             </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Zustand</span><span>React Router</span><span>Resend</span></div></div>
+            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>Express</span><span>Supabase</span><span>SQLite</span><span>Node.js</span><span>Claude API</span><span>OpenAI API</span><span>Zustand</span><span>Discord Bot</span></div></div>
           </aside>
         </div>
 </div>
@@ -1031,7 +957,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
               <div class="row"><dt>Role</dt><dd>Builder, outgoing VP Events</dd></div>
               <div class="row"><dt>When</dt><dd>Summer 2026</dd></div>
               <div class="row"><dt>Context</dt><dd>Mechatronics Course Union, TMU</dd></div>
-              <div class="row"><dt>Status</dt><dd><span class="pm-status">Handed off</span></dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>PostgreSQL RLS</span><span>GitHub Actions</span><span>Netlify</span></div></div>
           </aside>
@@ -1062,6 +988,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <dl>
               <div class="row"><dt>Context</dt><dd>Vibrations design project, TMU</dd></div>
               <div class="row"><dt>Load</dt><dd>500 g unbalanced mass, 1000–2000 rpm</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Vibrations</span><span>Den Hartog Tuning</span><span>Simulation</span></div></div>
           </aside>
@@ -1093,6 +1020,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <dl>
               <div class="row"><dt>Context</dt><dd>Mechanism design project, TMU</dd></div>
               <div class="row"><dt>Payload</dt><dd>500 g</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>SolidWorks</span><span>MATLAB</span><span>Kinematics</span><span>Servos</span><span>3D Printing</span></div></div>
           </aside>
@@ -1123,6 +1051,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <dl>
               <div class="row"><dt>Context</dt><dd>Thermodynamics design project, TMU</dd></div>
               <div class="row"><dt>Demand</dt><dd>80 MWe + 25 MWth</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Thermodynamics</span><span>Energy Systems</span></div></div>
           </aside>
@@ -1157,71 +1086,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <dl>
               <div class="row"><dt>When</dt><dd>Sep – Dec 2023</dd></div>
               <div class="row"><dt>Context</dt><dd>Toronto Metropolitan University</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>Mechanical Design</span><span>CAD</span><span>Engineering Drawings</span><span>Prototyping</span></div></div>
-          </aside>
-        </div>
-</div>
-<div class="case" data-slug="parkinsons-kitchen" data-title="Parkinson&#x27;s Kitchen" data-k="CMN 432">
-<h3>Parkinson's Kitchen</h3>
-        <p class="pm-lede">A proposed kitchen that is more accessible to people with Parkinson's disease, a neurological condition marked by tremor, rigidity, and difficulty with balance and coordination.</p>
-        <div class="pm-grid">
-          <div class="pm-main">
-            <h4>Context</h4>
-            <p>Roughly 90,000 new Parkinson's diagnoses are reported each year in the United States alone. Everyday kitchen tasks (reaching, gripping, carrying) get harder and riskier as symptoms progress.</p>
-            <h4>Design principles</h4>
-            <ul class="pm-list">
-              <li>Follows a familiar, traditional kitchen layout.</li>
-              <li>Large, open space with bright lighting.</li>
-              <li>All appliances have grippy, easy-to-hold handles.</li>
-              <li>Everything within a reasonable height and reach.</li>
-              <li>Smart-technology integration.</li>
-              <li>Designed to stay affordable.</li>
-            </ul>
-            <h4>Result</h4>
-            <div class="res">Accessible, affordable kitchen for people with Parkinson's</div>
-            <h4>Figures</h4>
-            <div class="pm-figs">
-              <figure><a href="images/projects/kitchen-redesign/full-kitchen.jpg" target="_blank" rel="noopener"><img src="images/projects/kitchen-redesign/full-kitchen.jpg" alt="Full kitchen layout (Homestyler)" loading="lazy" width="1027" height="584"></a><figcaption>Full kitchen layout (Homestyler)</figcaption></figure>
-              <figure><a href="images/projects/kitchen-redesign/fridge.jpg" target="_blank" rel="noopener"><img src="images/projects/kitchen-redesign/fridge.jpg" alt="Refrigerator side and wall units" loading="lazy" width="1280" height="960"></a><figcaption>Refrigerator side and wall units</figcaption></figure>
-              <figure><a href="images/projects/kitchen-redesign/hood-fan.jpg" target="_blank" rel="noopener"><img src="images/projects/kitchen-redesign/hood-fan.jpg" alt="Hood fan and cooktop" loading="lazy" width="606" height="540"></a><figcaption>Hood fan and cooktop</figcaption></figure>
-            </div>
-          </div>
-          <aside class="pm-spec">
-            <dl>
-              <div class="row"><dt>When</dt><dd>Sep – Dec 2023</dd></div>
-              <div class="row"><dt>Context</dt><dd>Toronto Metropolitan University</dd></div>
-            </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>Homestyler</span><span>Design</span><span>Accessibility</span><span>CAD</span></div></div>
-          </aside>
-        </div>
-</div>
-<div class="case" data-slug="grey-water-generator" data-title="Grey Water Generator" data-k="CEN 100">
-<h3>Grey Water Generator</h3>
-        <p class="pm-lede">A method to generate clean, renewable power by converting the gravitational potential energy of wastewater into kinetic energy.</p>
-        <div class="pm-grid">
-          <div class="pm-main">
-            <h4>Context</h4>
-            <p>Wherever wastewater sits at an elevated level, there is energy to recover, and the plumbing already exists in almost every household. The same system could reduce the need for gas-powered generators during outages.</p>
-            <h4>Approach</h4>
-            <ul class="pm-list">
-              <li>Route household grey water from an elevated collection tank down through a <b>small turbine</b>.</li>
-              <li>Couple the turbine to a <b>generator</b> to supply household loads or backup power.</li>
-              <li>Reuse <b>existing plumbing</b> to keep installation cost and footprint low.</li>
-            </ul>
-            <h4>Result</h4>
-            <div class="res">Household-scale renewable power from existing plumbing</div>
-            <h4>Figures</h4>
-            <div class="pm-figs">
-              <figure><a href="images/projects/greywater/concept-drawing.jpg" target="_blank" rel="noopener"><img src="images/projects/greywater/concept-drawing.jpg" alt="Concept drawing: drainage tank, turbine, Pelton-style bucket wheel and rectifier" loading="lazy" width="1280" height="797"></a><figcaption>Concept drawing: drainage tank, turbine, Pelton-style bucket wheel and rectifier</figcaption></figure>
-            </div>
-          </div>
-          <aside class="pm-spec">
-            <dl>
-              <div class="row"><dt>When</dt><dd>Oct – Nov 2022</dd></div>
-              <div class="row"><dt>Context</dt><dd>Toronto Metropolitan University</dd></div>
-            </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>Energy Systems</span><span>Renewables</span><span>Concept Design</span><span>Teamwork</span></div></div>
           </aside>
         </div>
 </div>
@@ -1249,6 +1116,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
             <dl>
               <div class="row"><dt>When</dt><dd>Apr 2023</dd></div>
               <div class="row"><dt>Context</dt><dd>Toronto Metropolitan University</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
             </dl>
             <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>C</span><span>Microsoft Excel</span><span>Data Processing</span></div></div>
           </aside>
@@ -1256,18 +1124,37 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 </template>
 <script>
+// each card's tag (and a small card's title) comes from its project sheet, so a sheet edit shows everywhere
+document.querySelectorAll('a.mini[href^="#project/"], article[data-open]').forEach(card=>{
+  const slug=card.dataset.open||card.getAttribute('href').slice(9);
+  const c=document.querySelector('.case[data-slug="'+slug+'"]');if(!c)return;
+  const k=card.querySelector('.k');if(k&&c.dataset.k)k.textContent=c.dataset.k;
+  const h=card.classList.contains('mini')&&card.querySelector('h3');if(h&&c.dataset.title)h.textContent=c.dataset.title;
+});
+</script>
+<script>
 (()=>{
   if(!document.documentElement.classList.contains('rv'))return;
   const sel='.sec-head, .tile, .mini, .job, .skill, .contact .wrap > *';
   const els=[...document.querySelectorAll(sel)];
   els.forEach(e=>e.classList.add('reveal'));
+  const land=(t,d)=>{if(t.classList.contains('in'))return;t.style.setProperty('--d',d+'ms');t.classList.add('in');
+    // once it has landed, hand the element back to its own hover transitions
+    setTimeout(()=>{t.classList.remove('reveal','in');t.style.removeProperty('--d')},d+2300)};
+  // the contact block sits at the very end of the page, so its lines can never scroll past the trigger line:
+  // the whole section is the trigger, and its lines follow one another
+  const contact=document.querySelector('.contact');
+  const group=t=>t===contact?[...contact.querySelectorAll('.wrap > *')]:[t];
   const io=new IntersectionObserver(entries=>{
     const shown=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
-    shown.forEach((e,i)=>{const d=Math.min(i*110,550),t=e.target;t.style.setProperty('--d',d+'ms');t.classList.add('in');io.unobserve(t);
-      // once it has landed, hand the element back to its own hover transitions
-      setTimeout(()=>{t.classList.remove('reveal','in');t.style.removeProperty('--d')},d+2300)});
+    let i=0;
+    shown.forEach(e=>{io.unobserve(e.target);group(e.target).forEach(t=>land(t,Math.min(i++*110,550)))});
   },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  els.forEach(e=>io.observe(e));
+  els.forEach(e=>{if(!contact||!contact.contains(e))io.observe(e)});
+  if(contact)io.observe(contact);
+  // at the bottom of the page nothing can scroll any further, so show whatever is still waiting
+  addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)
+    els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)land(e,0)})},{passive:true});
   // never leave anything hidden: a page printed, or a tall element that never crosses the threshold
   addEventListener('beforeprint',()=>els.forEach(e=>e.classList.add('in')));
   setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),2500);
@@ -1292,7 +1179,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
 (()=>{
   const tpl=document.getElementById('cases');
   const cases=[...tpl.content.querySelectorAll('.case')];
-  const alias={'ankle-exo-sensing':'exosuit-actuator'};      // the two exosuit write-ups were merged
+  const alias={'ankle-exo-sensing':'exosuit-actuator',      // the two exosuit write-ups were merged
+    'oec-tracker':'oec-platform','oec-judge-portal':'oec-platform','oec-ai':'oec-platform','oec-shop':'oec-platform'};  // and the four OEC tools
   const wrap=document.getElementById('proj-modal'), sheet=wrap.querySelector('.pmodal');
   const body=wrap.querySelector('.pmodal-body'), scroller=wrap.querySelector('.pm-scroll');
   const kEl=wrap.querySelector('.pm-k'), countEl=wrap.querySelector('.pm-count'), closeBtn=wrap.querySelector('.pm-x');
