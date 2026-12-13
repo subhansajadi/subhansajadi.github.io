@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Subhan Sajadi — Mechatronics Engineer</title>
-<meta name="description" content="Portfolio of Subhan Sajadi, Mechanical Engineering (Mechatronics) at Toronto Metropolitan University: wearable robotics, autonomous systems, embedded control, and mechanical design.">
+<title>Subhan Sajadi — Wearable Robotics &amp; Mechatronics</title>
+<meta name="description" content="Subhan Sajadi builds wearable robots and the real-time control that drives them: a powered exosuit, an EMG-sensing ankle exoskeleton, self-balancing robots and automated machines. Mechatronics, Toronto Metropolitan University.">
 <meta name="theme-color" content="#F8F7F1">
 <link rel="canonical" href="https://subhansajadi.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2322303E'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%236F9BD6' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' font-weight='700' fill='%23F8F7F1' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://subhansajadi.github.io/">
-<meta property="og:title" content="Subhan Sajadi — Mechatronics Engineer">
-<meta property="og:description" content="Portfolio of Subhan Sajadi, Mechanical Engineering (Mechatronics) at Toronto Metropolitan University: wearable robotics, autonomous systems, embedded control, and mechanical design.">
+<meta property="og:title" content="Subhan Sajadi — Wearable Robotics &amp; Mechatronics">
+<meta property="og:description" content="Subhan Sajadi builds wearable robots and the real-time control that drives them: a powered exosuit, an EMG-sensing ankle exoskeleton, self-balancing robots and automated machines.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -617,7 +617,8 @@ section.now-band{max-width:none;padding:0}
 }
 
 /* =================== PROJECT CARDS =================== */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px;margin-top:34px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px}
 @media(max-width:560px){.fgrid,.igrid{grid-template-columns:1fr}}
 
@@ -679,6 +680,10 @@ section.now-band{max-width:none;padding:0}
 .m-trace{stroke-dasharray:240;animation:trace 3s linear infinite}
 @keyframes trace{from{stroke-dashoffset:240}to{stroke-dashoffset:-240}}
 .m-osc{animation:osc 2.6s ease-in-out infinite alternate}
+.m-tip{animation:tip 1.9s ease-in-out infinite alternate}
+@keyframes tip{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.m-pour{animation:pour 5s ease-in-out infinite}
+@keyframes pour{0%,18%{transform:rotate(0)}48%,70%{transform:rotate(120deg)}100%{transform:rotate(0)}}
 @keyframes osc{from{transform:rotate(-22deg)}to{transform:rotate(14deg)}}
 
 /* project filter bar */
@@ -749,7 +754,9 @@ section.now-band{max-width:none;padding:0}
 .pm-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:start}
 .pm-figs figure{border:1px solid var(--grid-2);background:#fff;margin:0}
 .pm-figs a{display:block}
-.pm-figs img{display:block;width:100%;height:auto}
+.pm-figs img,.pm-figs video{display:block;width:100%;height:auto}
+.pm-figs video{background:#10161D}
+.pm-figs figure.wide{grid-column:1/-1}
 .pm-figs figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--graphite);padding:6px 9px;border-top:1px solid var(--grid-2)}
 .pm-spec{align-self:start;border:1px solid var(--ink);background:var(--paper-2)}
 .pm-spec dl{margin:0}
@@ -857,6 +864,57 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
   .tblock .cell:nth-child(-n+2){border-bottom:1px solid rgba(248,247,241,.3)}
 }
 
+/* =================== ABOUT ME / PERSONAL NOTE =================== */
+.about-window{
+  margin:auto;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 48px);
+  border:1px solid #525258;border-radius:12px;background:var(--paper);color:var(--ink);
+  box-shadow:0 34px 90px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+.about-window::backdrop{background:rgba(15,20,28,.48)}
+.about-window[open]{display:flex;flex-direction:column}
+.about-toolbar{
+  flex:none;display:flex;align-items:center;gap:16px;padding:16px 20px;
+  background:#36363a;color:#f0f0f3;font:500 13px var(--sans);
+  border-bottom:1px solid #232326;
+}
+.about-close{
+  display:grid;place-items:center;width:24px;height:24px;flex:none;border:0;border-radius:50%;
+  background:#ff5f57;color:#471510;font-size:16px;cursor:pointer;
+}
+.about-toolbar span{flex:1;text-align:center;padding-right:40px}
+.about-scroll{padding:32px 40px;overflow:auto;overscroll-behavior:contain}
+.about-intro{display:flex;align-items:center;gap:24px;margin-bottom:24px}
+.about-portrait{
+  flex:none;width:96px;height:112px;object-fit:contain;object-position:center bottom;
+  background:var(--paper-2);border-bottom:2px solid var(--draft);
+}
+.about-eyebrow{font:11px var(--mono);color:var(--draft);margin-bottom:8px}
+.about-window h2{font:600 40px/1.1 var(--disp);letter-spacing:0;text-transform:none}
+.about-copy{font:16px/1.75 var(--sans)}
+.about-copy p+p{margin-top:16px}
+.about-signoff{font:12px var(--mono);color:var(--graphite);margin-top:24px}
+.about-done{
+  margin-top:24px;padding:8px 16px;border:1px solid var(--draft);border-radius:4px;
+  background:transparent;color:var(--draft);font:500 13px var(--sans);cursor:pointer;
+}
+.about-done:hover{background:var(--draft-soft)}
+.about-window button:focus-visible{outline:2px solid var(--draft);outline-offset:4px}
+.about-close:focus-visible{outline-color:#fff}
+.about-link{
+  position:relative;z-index:1;display:inline-block;margin-top:16px;padding:4px 0;border:0;border-bottom:1px solid var(--draft-mid);
+  background:none;color:var(--draft);font:500 14px var(--sans);cursor:pointer;
+}
+.about-link:hover{border-bottom-color:var(--draft)}
+.about-link:focus-visible,.fitem:focus-visible{outline:2px solid #6fb1f2;outline-offset:4px}
+html.about-open,html.about-open body{overflow:hidden}
+@media(max-width:480px){
+  .about-scroll{padding:24px}
+  .about-intro{gap:16px}
+  .about-portrait{width:72px;height:88px}
+  .about-window h2{font-size:32px}
+}
+
 /* =================== REDUCED MOTION =================== */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -871,7 +929,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 <body>
 
 <!-- ============ MAC INTRO ============ -->
-<div id="desk" aria-hidden="true">
+<div id="desk">
 
   <!-- menu bar -->
   <div class="macbar">
@@ -1091,6 +1149,10 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
               <svg class="ficon" viewBox="0 0 88 70" fill="none" aria-hidden="true"><path d="M6 18c0-4 3-7 7-7h20l8 8h34c4 0 7 3 7 7v6H6z" fill="#4f9bee"/><path d="M6 22c0-3 3-6 6-6h64c3 0 6 3 6 6v34c0 4-3 7-7 7H13c-4 0-7-3-7-7z" fill="#6fb1f2"/></svg>
               <span class="nm">Portfolio</span>
             </div>
+            <div class="fitem" data-role="about" role="button" aria-label="Open About Me folder" aria-haspopup="dialog" tabindex="0">
+              <svg class="ficon" viewBox="0 0 88 70" fill="none" aria-hidden="true"><path d="M6 18c0-4 3-7 7-7h20l8 8h34c4 0 7 3 7 7v6H6z" fill="#4f9bee"/><path d="M6 22c0-3 3-6 6-6h64c3 0 6 3 6 6v34c0 4-3 7-7 7H13c-4 0-7-3-7-7z" fill="#6fb1f2"/><circle cx="44" cy="34" r="6" fill="#2e5c9e" opacity=".7"/><path d="M32 53c0-7 5-11 12-11s12 4 12 11" fill="#2e5c9e" opacity=".7"/></svg>
+              <span class="nm">About Me</span>
+            </div>
             <div class="fitem" data-role="error"
                  data-title="The item &ldquo;Free Time&rdquo; can&rsquo;t be found."
                  data-msg="It may have been moved, renamed, deleted, or it never existed in the first place. Check back after graduation. (error code -43)" tabindex="0">
@@ -1193,10 +1255,10 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 
       </div>
     </div>
-    <div class="statusbar"><span class="count">3 items</span></div>
+    <div class="statusbar"><span class="count">4 items</span></div>
   </div>
 
-  <div class="mac-hint">Go to <b>Documents</b> and <b>double-click</b> Portfolio to enter ↵</div>
+  <div class="mac-hint"><b>Double-click</b> a folder to explore · Portfolio for my work, About Me for the person behind it</div>
 
   <!-- password dialog -->
   <div class="pw-wrap" id="file-pw-wrap">
@@ -1249,23 +1311,24 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 
 <!-- ============ HERO / TITLE BLOCK ============ -->
 <header class="hero" id="top">
-  <div class="kicker">Mechatronics · Robotics · AI</div>
+  <div class="kicker">Wearable Robotics · Real-Time Control · Mechatronics</div>
   <h1><span class="row"><span>Subhan Sajadi</span></span></h1>
   <div class="hero-rule"></div>
   <div class="hero-grid">
     <div>
-      <p class="lede">I design, build, and program mechatronic systems for robotics and intelligent systems.</p>
-      <p class="sub">Mechanical Engineering (Mechatronics) at <b>Toronto Metropolitan University</b>, class of 2027. Research assistant in the <b>SymBioRobotX</b> wearable-exosuit lab, VP Competitions for the <b>Ontario Engineering Competition</b>.</p>
+      <p class="lede">I build robots you wear, and the real-time control that makes them move with you.</p>
+      <p class="sub">Mechatronics at <b>Toronto Metropolitan University</b>, class of 2027. I write the control stack for a powered exosuit in the <b>SymBioRobotX</b> lab, I'm wiring muscle and torque sensing into an ankle exoskeleton for my capstone, and I run 9 provincial competitions as VP of the <b>Ontario Engineering Competition</b>.</p>
       <div class="hero-cta">
-        <a class="btn blue" href="#work">Selected work</a>
+        <a class="btn blue" href="#work">See the builds</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
+      <button type="button" class="about-link" data-open-about aria-haspopup="dialog">A little about me ↗</button>
     </div>
     <dl class="hero-spec">
       <div><dt>Program</dt><dd>B.Eng Mechanical (Mechatronics) + CS minor, TMU '27</dd></div>
-      <div><dt>Focus</dt><dd>Wearable robotics · embedded control · autonomy</dd></div>
+      <div><dt>Focus</dt><dd>Exoskeletons · real-time control · biosignals</dd></div>
       <div><dt>Based</dt><dd>Toronto, ON</dd></div>
-      <div><dt>Available</dt><dd>Graduating April 2027 · open to R&amp;D roles and graduate research</dd></div>
+      <div><dt>Available</dt><dd>Graduating April 2027 · robotics and R&amp;D roles, graduate research</dd></div>
     </dl>
   </div>
 
@@ -1319,16 +1382,16 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
   <div class="inner">
     <div class="lbl">Currently</div>
     <div>
-      <h3>Real-time exosuit control</h3>
-      <p>SymBioRobotX Lab, TMU — actuator bring-up over CAN</p>
+      <h3>Powered exosuit control</h3>
+      <p>SymBioRobotX Lab — real-time CAN control of the joint motors</p>
+    </div>
+    <div>
+      <h3>Ankle exo sensing</h3>
+      <p>Capstone — EMG and joint torque built into the cuff</p>
     </div>
     <div>
       <h3>OEC 2027</h3>
-      <p>VP Competitions — 9 provincial competitions, ~20 leads</p>
-    </div>
-    <div>
-      <h3>Underwater vision</h3>
-      <p>TMU Wave — OpenCV detectors in ArduPilot SITL</p>
+      <p>VP Competitions — 9 competitions, 300+ competitors</p>
     </div>
   </div>
 </section>
@@ -1340,10 +1403,10 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
     <div class="tag"><b>SHT 01A</b> / DETAIL DRAWINGS</div>
   </div>
   <div class="fgrid">
-    <article class="card feat rv" data-cat="robotics software" data-slug="exosuit-actuator" data-title="Exosuit Actuator Control" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Exosuit Actuator Control">
+    <article class="card feat rv" data-cat="robotics software" data-slug="exosuit-actuator" data-title="Powered Exosuit Control" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Powered Exosuit Control">
       <div class="fbar">
         <div class="fnum">01</div>
-        <div class="fmeta"><span>DWG <b>P-01</b> · Wearable Robotics</span><span>In progress · 2026</span></div>
+        <div class="fmeta"><span>DWG <b>P-01</b> · Wearable Robotics</span><span>Live build · 2026</span></div>
       </div>
       <div class="media" aria-hidden="true"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" fill="none">
 <defs><linearGradient id="gX1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4C5C"/><stop offset="1" stop-color="#1B232C"/></linearGradient></defs>
@@ -1370,34 +1433,32 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 <path d="M250 100.0 L254 96.1 L258 91.9 L262 87.6 L266 83.3 L270 79.3 L274 75.7 L278 72.7 L282 70.3 L286 68.7 L290 68.0 L294 68.2 L298 69.3 L302 71.2 L306 73.8 L310 77.1 L314 80.9 L318 85.0 L322 89.3 L326 93.6 L330 97.7 L334 101.4 L338 104.6 L342 107.2 L346 108.9 L350 109.9 L354 109.9 L358 109.1 L362 107.4 L366 104.9 L370 101.8 L374 98.1 L378 94.0 L382 89.7 L386 85.4 L390 81.3 L394 77.4 L398 74.1 L402 71.4 L406 69.4 L410 68.3 L414 68.0 L418 68.6 L422 70.1 L426 72.4 L430 75.4 L434 79.0 L438 82.9 L442 87.2 L446 91.5 L450 95.7 L454 99.6 L458 103.1 L462 106.0 L466 108.2 L470 109.5 L474 110.0 L478 109.6 L482 108.3 L486 106.2 L490 103.4 L494 100.0" stroke="#E8762C" stroke-width="1.6"/>
 </svg></div>
       <div class="body">
-        <h3 class="ctitle">Real-Time Actuator Control for a Hip Exosuit</h3>
-        <p class="card-sum">A tethered MATLAB/Simulink controller for the CubeMars AK70-9 actuator that drives an OpenExo-based hip exosuit, built in TMU's SymBioRobotX lab for occupational load-carriage assistance.</p>
+        <h3 class="ctitle">Building the Brain of a Powered Exosuit</h3>
+        <p class="card-sum">A wearable robot that adds torque at your hips and ankles while you carry heavy loads. I build its brain: the real-time control stack that drives the joint motors over CAN, up to a thousand times a second.</p>
         <span class="card-go">Open sheet <i>→</i></span>
       </div>
       <div class="cdetail">
         <div class="pm-dwg">DWG <b>P-01</b> · Wearable Robotics</div>
-        <h3>Real-Time Actuator Control for a Hip Exosuit</h3>
-        <p class="pm-lede">A tethered MATLAB/Simulink controller for the CubeMars AK70-9 actuator that drives an OpenExo-based hip exosuit, built in TMU's SymBioRobotX lab for occupational load-carriage assistance.</p>
+        <h3>Building the Brain of a Powered Exosuit</h3>
+        <p class="pm-lede">A powered hip-and-ankle exosuit for people who carry heavy loads for a living, built on the OpenExo platform in TMU's SymBioRobotX lab. I build the real-time control stack that makes its motors move.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The lab moved exosuit control off embedded firmware and onto MATLAB/Simulink on a lab PC so control strategies could be iterated quickly. That meant bringing up a quasi-direct-drive motor over raw CAN, with timing good enough to eventually drive gait-phase assistance, and no safety net: the driver simply holds its last command if the bus drops.</p>
+            <p>An exosuit only helps if its motors push at exactly the right moment in every step and get out of the way the rest of the time. Torque that arrives late fights the wearer. The lab moved control off embedded firmware onto a real-time MATLAB/Simulink stack so new assistance strategies can go from idea to motor in an afternoon. Somebody had to build that stack, from raw CAN frames up. That's me.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li><b>Simulink Desktop Real-Time controller</b> with a four-position mode selector (position / velocity / torque / disable), decoded feedback frames, and a scope that follows the active mode, running over PCAN-USB at 1 Mbps.</li>
-              <li><b>Moved it to real-time kernel mode</b>, which eliminated a ~4 s feedback lag seen in normal mode.</li>
-              <li><b>Debugged silent CAN faults</b> by hand-decoding frames in PCAN-View: a copy-pasted ×10,000 gain on the velocity channel was being clamped by the driver with no error code, and current commands were going to the current-brake ID instead of the current loop (the ID fault was found in a debugging session with my supervisor).</li>
-              <li><b>Tuned the position loop</b> in four runs, changing one driver gain (Kp 0.0040 → 0.0170). Closed-loop bandwidth rose <b>4.9×, from 1.07 Hz to 5.23 Hz</b>, and a 5 Hz sine returned 72% of commanded amplitude against the 70.7% (−3 dB) acceptance line. Bandwidth scaled linearly with Kp across all four points, so the next target is one parameter write away.</li>
-              <li><b>Checked the tuning against a step response</b>: 61 ms rise time (67 ms predicted), no overshoot above the 0.1° feedback resolution, and a steady-state error of 0.001°, so derivative and integral gains stayed untouched.</li>
-              <li><b>Confirmed the current-command scaling on the bench</b> (mA on the V3.0 frame), which cleared up an apparent 10× disagreement between two torque-constant references.</li>
-              <li><b>Helped redesign and assemble the exosuit's mechanical architecture</b> on the OpenExo platform, from the 3D-printed motor cartridges and strain-relief parts to the sprocket, roller-chain, and Bowden-cable transmission that carries motor torque to the joint.</li>
-              <li><b>Designed the 12-position CAN / 48 V tether</b> (Amphenol AT-series, Rev D) with a pin map, linear-bus termination, and a mandatory pre-connection continuity and isolation test, built from in-stock parts instead of 10–14-week-lead M23 connectors.</li>
-              <li><b>Wrote an 8-block bench test plan</b> (identity → passive → open-loop → position → MIT → torque → thermal → fault/stop) and designed a 3D-printed motor testbed with a 100–250 mm lever arm, sized around torque reaction rather than motor weight.</li>
+              <li><b>Built the exosuit's real-time control stack from scratch</b>: Simulink Desktop Real-Time in kernel mode, talking raw CAN to CubeMars AK70-9 quasi-direct-drive actuators at up to 1 kHz, with position, velocity, current, torque and MIT impedance modes.</li>
+              <li><b>Impedance control that changes with your gait</b>: MIT-mode control where stiffness and damping switch live between stance and swing, the building block for assistance that feels like a push, not a robot.</li>
+              <li><b>Made the joints 5× faster</b>: re-tuned the position loop in four runs and raised closed-loop bandwidth from 1.07 Hz to 5.23 Hz, with a 61 ms rise, no measurable overshoot and 0.001° steady-state error.</li>
+              <li><b>Killed the lag</b>: moving control into the real-time kernel wiped out a ~4 s feedback delay, and later work cut position-tracking delay from ~50 ms to ~30 ms.</li>
+              <li><b>Hunted down silent faults</b> by decoding CAN frames by hand: a ×10,000 scaling error the driver clamped without a word, and current commands landing on the brake ID instead of the current loop.</li>
+              <li><b>Designed a safety-first V5 controller</b>: one ARM gate for every mode, an E-stop with fault reset, 10 latched fault conditions, separate Bench and Exo safety profiles, built-in test routines and logging. It passes 37 of 37 checks against a simulated motor.</li>
+              <li><b>On the hardware side</b>, helped redesign and assemble the suit's mechanical architecture (3D-printed motor cartridges, sprocket-and-chain and Bowden-cable transmission), designed the 12-pin 48 V / CAN tether, and built a lever-arm testbed for torque calibration.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">Position bandwidth 1.07 → 5.23 Hz · ~4 s lag → real-time feedback · torque control running</div>
+            <div class="res">Joint bandwidth 1.07 → 5.23 Hz · ~4 s lag → real-time kernel control · torque control running on the motor</div>
             <h4>Next</h4>
-            <p>Raising the control loop from 100 Hz to 200 Hz, measuring real output torque with the lever-arm testbed and a known mass (the datasheet torque constant has not yet been checked against the output shaft), and adding an external controller with feedforward to cut the remaining ~30 ms of position-tracking lag.</p>
+            <p>Putting the V5 controller on the motor, closing the loop on measured output torque with the lever-arm testbed, and getting the suit onto a person walking under load.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/symbiorobotx/bench-setup.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/bench-setup.webp" alt="Bench testbed: AK70-9 on a lever mount, PSU and PCAN-USB link" loading="lazy" width="1050" height="1400"></a><figcaption>Bench testbed: AK70-9 on a lever mount, PSU and PCAN-USB link</figcaption></figure>
@@ -1408,13 +1469,247 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
           </div>
           <aside class="pm-spec">
             <dl>
-              <div class="row"><dt>Role</dt><dd>Undergraduate Research Assistant</dd></div>
+              <div class="row"><dt>Role</dt><dd>Undergraduate Research Assistant, exosuit controls</dd></div>
               <div class="row"><dt>When</dt><dd>Jul 2026 – Present</dd></div>
-              <div class="row"><dt>Lab</dt><dd>SymBioRobotX (Wearable Exosuits), TMU</dd></div>
-              <div class="row"><dt>My scope</dt><dd>Motor bring-up, CAN integration, Simulink controller</dd></div>
+              <div class="row"><dt>Lab</dt><dd>SymBioRobotX (wearable robotics), TMU</dd></div>
+              <div class="row"><dt>My scope</dt><dd>Real-time control, CAN integration, actuator bring-up, safety architecture</dd></div>
               <div class="row"><dt>Status</dt><dd><span class="pm-status live">In progress</span></dd></div>
             </dl>
-            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Simulink</span><span>Simulink Desktop Real-Time</span><span>CAN bus</span><span>PCAN-View</span><span>SolidWorks</span><span>3D Printing</span></div></div>
+            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Simulink</span><span>Simulink Desktop Real-Time</span><span>CAN bus</span><span>MIT Impedance Control</span><span>PCAN-View</span><span>SolidWorks</span><span>3D Printing</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feat rv" data-cat="biomedical robotics" data-slug="ankle-exo-sensing" data-title="Ankle Exoskeleton Sensing" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Ankle Exoskeleton Sensing">
+      <div class="fbar">
+        <div class="fnum">02</div>
+        <div class="fmeta"><span>DWG <b>P-20</b> · Capstone · Wearable Robotics</span><span>In progress · 2026–27</span></div>
+      </div>
+      <div class="media" aria-hidden="true"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <linearGradient id="gKl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C99B6F"/><stop offset=".45" stop-color="#E2B488"/><stop offset="1" stop-color="#F0CBA4"/></linearGradient>
+ <linearGradient id="gKc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1C2630"/><stop offset=".5" stop-color="#2D3A49"/><stop offset="1" stop-color="#55657A"/></linearGradient>
+</defs>
+<g stroke="#E3E7ED" stroke-width=".6"><line x1="0" y1="50" x2="520" y2="50"/><line x1="0" y1="100" x2="520" y2="100"/><line x1="104" y1="0" x2="104" y2="150"/><line x1="208" y1="0" x2="208" y2="150"/><line x1="312" y1="0" x2="312" y2="150"/><line x1="416" y1="0" x2="416" y2="150"/></g>
+<text x="12" y="20" class="figlbl">FIG P-20 · ANKLE EXO · EMG + τ</text>
+<line x1="40" y1="134" x2="220" y2="134" stroke="#22303E" stroke-width="1.2" opacity=".7"/>
+<path d="M92 22 C84 44 86 70 98 96 L102 112 C104 124 112 130 126 130 L190 130 C198 130 199 121 190 117 L146 104 C132 99 126 90 124 78 C121 56 122 38 126 22 Z" fill="url(#gKl)"/>
+<path d="M86 40 L128 37 L126 66 L90 70 Z" fill="url(#gKc)" stroke="#E8762C" stroke-width="1.5"/>
+<rect x="88" y="45" width="6" height="7" fill="#C9D2DA" stroke="#5A636D" stroke-width=".8"/><rect x="88" y="56" width="6" height="7" fill="#C9D2DA" stroke="#5A636D" stroke-width=".8"/>
+<rect x="119" y="44" width="6" height="7" fill="#C9D2DA" stroke="#5A636D" stroke-width=".8"/><rect x="119" y="55" width="6" height="7" fill="#C9D2DA" stroke="#5A636D" stroke-width=".8"/>
+<path class="m-wave" d="M90 70 C82 92 88 114 104 126" stroke="#E8762C" stroke-width="1.8"/>
+<circle cx="108" cy="112" r="6" fill="#9AA5B0" stroke="#5A636D" stroke-width="1"/>
+<path d="M128 46 C150 40 186 40 230 46" stroke="#2E5C9E" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M114 112 C150 112 196 116 230 112" stroke="#A14E15" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="140" y="36" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2E5C9E">DRY TEXTILE PADS</text>
+<text x="146" y="124" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#A14E15">TORQUE</text>
+<rect x="244" y="28" width="256" height="106" rx="3" fill="#15191E" stroke="#3A434E" stroke-width="1.2"/>
+<line x1="248" y1="68" x2="496" y2="68" stroke="#26303A" stroke-width=".8"/><line x1="248" y1="120" x2="496" y2="120" stroke="#26303A" stroke-width=".8"/>
+<line x1="308" y1="34" x2="308" y2="130" stroke="#26303A" stroke-width=".8"/><line x1="372" y1="34" x2="372" y2="130" stroke="#26303A" stroke-width=".8"/><line x1="436" y1="34" x2="436" y2="130" stroke="#26303A" stroke-width=".8"/>
+<text x="254" y="42" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#7FB0E8">EMG · CALF</text>
+<text x="254" y="94" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#E8762C">τ ANKLE</text>
+<text x="490" y="42" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#9AA5B0">4 kHz · 0 DROPPED</text>
+<path d="M250 67.6 L252 67.2 L254 68.4 L256 67.0 L258 68.1 L260 67.7 L262 66.9 L264 68.0 L266 66.9 L268 67.8 L270 67.0 L272 67.0 L274 67.8 L276 68.8 L278 67.1 L280 67.3 L282 68.3 L284 69.1 L286 68.2 L288 67.8 L290 71.2 L292 62.1 L294 74.6 L296 63.3 L298 59.1 L300 58.1 L302 63.2 L304 75.1 L306 62.1 L308 69.1 L310 68.9 L312 67.7 L314 68.1 L316 67.0 L318 66.9 L320 67.3 L322 68.4 L324 67.8 L326 67.6 L328 68.2 L330 67.9 L332 67.5 L334 68.7 L336 68.5 L338 67.4 L340 68.2 L342 68.1 L344 68.9 L346 68.6 L348 67.5 L350 69.2 L352 65.4 L354 66.9 L356 72.7 L358 60.2 L360 67.7 L362 56.0 L364 72.2 L366 74.0 L368 69.3 L370 72.9 L372 66.7 L374 68.5 L376 68.2 L378 68.2 L380 67.9 L382 68.8 L384 69.1 L386 67.9 L388 68.4 L390 66.9 L392 68.5 L394 68.4 L396 69.2 L398 68.8 L400 67.5 L402 67.7 L404 68.4 L406 66.9 L408 67.9 L410 67.2 L412 67.1 L414 65.0 L416 71.5 L418 61.2 L420 62.3 L422 65.3 L424 77.7 L426 57.5 L428 66.9 L430 68.9 L432 73.0 L434 70.1 L436 68.9 L438 67.5 L440 67.8 L442 67.7 L444 68.9 L446 69.1 L448 67.2 L450 67.2 L452 67.4 L454 67.4 L456 68.0 L458 68.2 L460 67.4 L462 66.8 L464 67.8 L466 67.7 L468 68.2 L470 69.1 L472 68.5 L474 68.0 L476 68.8 L478 70.3 L480 59.8 L482 77.0 L484 75.0 L486 77.7 L488 75.5 L490 65.6 L492 66.1 L494 62.8 L496 68.9" stroke="#7FB0E8" stroke-width="1"/>
+<path d="M250 120.0 L252 120.0 L254 120.0 L256 120.0 L258 120.0 L260 120.0 L262 120.0 L264 120.0 L266 120.0 L268 120.0 L270 120.0 L272 120.0 L274 120.0 L276 120.0 L278 120.0 L280 120.0 L282 119.9 L284 119.9 L286 119.7 L288 119.4 L290 118.9 L292 118.0 L294 116.6 L296 114.6 L298 111.9 L300 108.7 L302 105.3 L304 102.1 L306 99.6 L308 98.2 L310 98.2 L312 99.6 L314 102.1 L316 105.3 L318 108.7 L320 111.9 L322 114.6 L324 116.6 L326 118.0 L328 118.9 L330 119.4 L332 119.7 L334 119.9 L336 119.9 L338 120.0 L340 120.0 L342 120.0 L344 119.9 L346 119.9 L348 119.7 L350 119.4 L352 118.9 L354 118.0 L356 116.6 L358 114.6 L360 111.9 L362 108.7 L364 105.3 L366 102.1 L368 99.6 L370 98.2 L372 98.2 L374 99.6 L376 102.1 L378 105.3 L380 108.7 L382 111.9 L384 114.6 L386 116.6 L388 118.0 L390 118.9 L392 119.4 L394 119.7 L396 119.9 L398 119.9 L400 120.0 L402 120.0 L404 120.0 L406 119.9 L408 119.9 L410 119.7 L412 119.4 L414 118.9 L416 118.0 L418 116.6 L420 114.6 L422 111.9 L424 108.7 L426 105.3 L428 102.1 L430 99.6 L432 98.2 L434 98.2 L436 99.6 L438 102.1 L440 105.3 L442 108.7 L444 111.9 L446 114.6 L448 116.6 L450 118.0 L452 118.9 L454 119.4 L456 119.7 L458 119.9 L460 119.9 L462 120.0 L464 120.0 L466 120.0 L468 119.9 L470 119.9 L472 119.7 L474 119.4 L476 118.9 L478 118.0 L480 116.6 L482 114.6 L484 111.9 L486 108.7 L488 105.3 L490 102.1 L492 99.6 L494 98.2 L496 98.2" stroke="#E8762C" stroke-width="1.6"/>
+</svg></div>
+      <div class="body">
+        <h3 class="ctitle">An Ankle Exoskeleton That Reads Your Muscles</h3>
+        <p class="card-sum">My capstone: building muscle (EMG), joint-torque and gait sensing into a cable-driven ankle exoskeleton, so the suit can tell how hard you're working and how much it's really helping. I lead the muscle-sensing side, from dry textile electrodes to the first live recordings.</p>
+        <span class="card-go">Open sheet <i>→</i></span>
+      </div>
+      <div class="cdetail">
+        <div class="pm-dwg">DWG <b>P-20</b> · Capstone · Wearable Robotics</div>
+        <h3>An Ankle Exoskeleton That Reads Your Muscles</h3>
+        <p class="pm-lede">Muscle, torque and gait sensing built straight into a cable-driven ankle exoskeleton, so the suit can measure the person inside it. I lead the EMG channel for a four-person capstone team.</p>
+        <div class="pm-grid">
+          <div class="pm-main">
+            <h4>The problem</h4>
+            <p>Ankle exoskeletons can make walking cheaper, but most of them push blind. They can't see what the calf muscles under the cuff are doing, and they can't tell how much torque actually reaches the joint after the Bowden cable takes its cut. Our brief: build that sensing into the suit itself, comfortable enough to wear for a whole session and clean enough to trust.</p>
+            <h4>What I did</h4>
+            <ul class="pm-list">
+              <li><b>Lead the muscle-sensing (EMG) channel</b> end to end: a 61-reference literature review, the electrode design, the recording hardware and the test plan that decides gel versus dry.</li>
+              <li><b>Designed dry silver-textile electrodes that live inside the calf cuff</b>: five contacts (a calf pair, a shin pair and a shared reference) as 10 × 20 mm pads 20 mm apart, silver-plated knit over a foam core with a snap stud. No sticky gel, nothing to peel off.</li>
+              <li><b>Recorded our first live muscle signals</b> through a Bortec AMT-8 amplifier and an STM32 Nucleo logger streaming at 4 kHz with zero dropped samples. All 5 heel raises detected, bursts of ~300–590 µV against a 32 µV resting floor. Getting there meant chasing bench faults, including a 33 Ω resistor that should have been 33 kΩ.</li>
+              <li><b>Swept amplifier gain from 100× to 5,000×</b> to find the sweet spot: the burst-to-rest ratio climbs to 54× at 2,000× before the logger clips at 5,000×.</li>
+              <li><b>Brought the joint-torque channel online with a teammate</b>: strain-gauge bridge → INA125 → Nucleo → CAN at 1 kHz (1,015 frames/s, zero errors). The shunt-calibration step read 21.84 N·m against 21.9 N·m expected, within 0.3%.</li>
+              <li><b>Proved the sensor fusion on real gait data before touching hardware</b>: IMU heel-strike within ±12–19 ms of force plates, ankle angle at r = 0.93–0.98 against motion capture, and muscle activity leading ankle torque by 42–105 ms.</li>
+            </ul>
+            <h4>Result</h4>
+            <div class="res">First EMG live · 5/5 heel raises detected · joint torque over CAN within 0.3% of calibration</div>
+            <h4>Next</h4>
+            <p>Dry textile pads go head to head with gel on the same muscle, then the formal electrode evaluation in Jan–Feb 2027, and finally one board in the cuff carrying EMG, torque and IMU onto the exoskeleton's CAN bus.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure class="wide"><a href="images/projects/keys-capstone/first-emg-recording.webp" target="_blank" rel="noopener"><img src="images/projects/keys-capstone/first-emg-recording.webp" alt="First EMG recording: raw signal, filtered signal with RMS envelope and five detected heel-raise bursts, a 400 ms zoom, and rest versus burst spectra" loading="lazy" width="1400" height="1263"></a><figcaption>First EMG through the AMT-8 and Nucleo: five heel raises, each one detected</figcaption></figure>
+              <figure><a href="images/projects/keys-capstone/dry-electrode-design.webp" target="_blank" rel="noopener"><img src="images/projects/keys-capstone/dry-electrode-design.webp" alt="Dry textile electrode stack-up and the five contact positions around the shank" loading="lazy" width="1400" height="515"></a><figcaption>Dry electrode stack-up and contact layout around the shank</figcaption></figure>
+              <figure><a href="images/projects/keys-capstone/signal-chain.webp" target="_blank" rel="noopener"><img src="images/projects/keys-capstone/signal-chain.webp" alt="EMG signal chain from electrodes through the AMT-8, scaling circuit and Nucleo to the laptop, plus the planned integrated system" loading="lazy" width="1400" height="488"></a><figcaption>EMG signal chain today, and the integrated system it becomes</figcaption></figure>
+              <figure><a href="images/projects/keys-capstone/gain-sweep.webp" target="_blank" rel="noopener"><img src="images/projects/keys-capstone/gain-sweep.webp" alt="Gain sweep from 100 to 5,000: resting RMS, peak-to-rest ratio and peak output" loading="lazy" width="1400" height="599"></a><figcaption>Gain sweep: noise floor, burst-to-rest ratio and clipping</figcaption></figure>
+              <figure><a href="images/projects/keys-capstone/torque-breadboard.webp" target="_blank" rel="noopener"><img src="images/projects/keys-capstone/torque-breadboard.webp" alt="Torque channel test: two shunt-calibration steps at 21.84 newton-metres, step close-up and rest-noise histogram" loading="lazy" width="1400" height="988"></a><figcaption>Joint-torque channel over CAN: shunt steps at 21.84 N·m</figcaption></figure>
+            </div>
+          </div>
+          <aside class="pm-spec">
+            <dl>
+              <div class="row"><dt>Role</dt><dd>EMG lead, 4-person team</dd></div>
+              <div class="row"><dt>When</dt><dd>Sep 2026 – Apr 2027</dd></div>
+              <div class="row"><dt>Course</dt><dd>MTE 70A/B Capstone, TMU</dd></div>
+              <div class="row"><dt>Supervisor</dt><dd>Dr. Mohammad Shushtari</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status live">In progress</span></dd></div>
+            </dl>
+            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>MATLAB</span><span>Python</span><span>STM32 Nucleo</span><span>Bortec AMT-8</span><span>CAN bus</span><span>SolidWorks</span><span>Signal Processing</span><span>Sensor Fusion</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feat rv" data-cat="robotics software" data-slug="karen-balancing-robot" data-title="Karen, Self-Balancing Robot" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Karen, Self-Balancing Robot">
+      <div class="fbar">
+        <div class="fnum">03</div>
+        <div class="fmeta"><span>DWG <b>P-21</b> · Robotics · Simulation</span><span>Complete · 2026</span></div>
+      </div>
+      <div class="media" aria-hidden="true"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs><linearGradient id="gKr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4C5C"/><stop offset="1" stop-color="#1B232C"/></linearGradient></defs>
+<g stroke="#E3E7ED" stroke-width=".6"><line x1="0" y1="50" x2="520" y2="50"/><line x1="0" y1="100" x2="520" y2="100"/><line x1="104" y1="0" x2="104" y2="150"/><line x1="208" y1="0" x2="208" y2="150"/><line x1="312" y1="0" x2="312" y2="150"/><line x1="416" y1="0" x2="416" y2="150"/></g>
+<text x="12" y="20" class="figlbl">FIG P-21 · KAREN · MUJOCO</text>
+<line x1="40" y1="138" x2="230" y2="138" stroke="#22303E" stroke-width="1.2" opacity=".7"/>
+<g class="m-tip" style="transform-origin:132px 120px">
+  <path d="M120 116 L144 116 L139 98 L125 98 Z" fill="#AEB7C1" stroke="#5A636D" stroke-width="1"/>
+  <rect x="130" y="40" width="4" height="58" fill="#9AA5B0" stroke="#5A636D" stroke-width=".8"/>
+  <rect x="108" y="16" width="48" height="34" rx="4" fill="url(#gKr)" stroke="#10161D" stroke-width="1.2"/>
+  <rect x="113" y="21" width="38" height="24" rx="2" fill="#13324F" stroke="#2E5C9E" stroke-width=".8"/>
+  <path class="m-trace" d="M115 33 h6 l3 -7 4 13 4 -10 3 4 h6 l3 -6 4 9 h4" stroke="#7FB0E8" stroke-width="1.2"/>
+</g>
+<circle cx="132" cy="120" r="18" fill="#2A323C" stroke="#10161D" stroke-width="1.4"/>
+<circle cx="132" cy="120" r="7" fill="#9AA5B0" stroke="#5A636D" stroke-width="1"/>
+<path d="M174 52 C178 60 178 70 174 78" stroke="#E8762C" stroke-width="1.2"/>
+<path d="M90 52 C86 60 86 70 90 78" stroke="#E8762C" stroke-width="1.2"/>
+<text x="164" y="94" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#A14E15">BALANCE ±</text>
+<rect x="244" y="20" width="256" height="114" rx="3" fill="#FAFBFC" stroke="#B9C2CC" stroke-width="1.2"/>
+<text x="254" y="34" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#5A6675">TOP VIEW · FIGURE-EIGHT · 1 m/s</text>
+<path d="M372 80 C372 50 432 50 432 80 C432 110 372 110 372 80 C372 50 312 50 312 80 C312 110 372 110 372 80" stroke="#C5CCD4" stroke-width="5"/>
+<path class="m-wave" d="M372 80 C372 50 432 50 432 80 C432 110 372 110 372 80 C372 50 312 50 312 80 C312 110 372 110 372 80" stroke="#2E5C9E" stroke-width="1.4"/>
+<circle cx="432" cy="80" r="4" fill="#E8762C" stroke="#A14E15" stroke-width="1"/>
+<text x="490" y="126" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2E5C9E">RMS ERROR 5.4 mm</text>
+</svg></div>
+      <div class="body">
+        <h3 class="ctitle">Karen: A Robot That Balances on Two Wheels</h3>
+        <p class="card-sum">A 15 kg robot that would fall flat in under a second without her controller, modelled from first principles and driven around figure-eights at 1 m/s in a physics engine, holding the path to about 5 mm. Yes, she's styled after Plankton's computer.</p>
+        <span class="card-go">Open sheet <i>→</i></span>
+      </div>
+      <div class="cdetail">
+        <div class="pm-dwg">DWG <b>P-21</b> · Robotics · Simulation</div>
+        <h3>Karen: A Robot That Balances on Two Wheels</h3>
+        <p class="pm-lede">A wheeled inverted pendulum, modelled from first principles, balanced with cascaded control loops, and driven along any path at walking speed in MuJoCo.</p>
+        <div class="pm-grid">
+          <div class="pm-main">
+            <h4>The problem</h4>
+            <p>An inverted pendulum on wheels is unstable by nature: nudge Karen 0.6° with the controller off and she's lying at 82° two seconds later (open-loop pole at +3.9 rad/s). The brief: derive her kinematics and dynamics, simulate her, and make her track a straight line, a circle, a sine, a figure-eight and a rounded square at 1 m/s without tipping.</p>
+            <h4>What I did</h4>
+            <ul class="pm-list">
+              <li><b>Pitched the robot and built her</b>: a 1.19 m, 15 kg self-balancing two-wheeler in MuJoCo, with every parameter in one file that both the equations and the simulator read.</li>
+              <li><b>Derived the full kinematics and dynamics</b> by the five-step reduced-model method and checked them three ways (symbolic derivation, energy balance, MuJoCo). Model and physics engine agree to 2 mm/s in speed and 0.017° in lean.</li>
+              <li><b>Designed the balance controller</b>: speed PI commanding lean, pitch PD commanding wheel torque, with friction feed-forward, lean limits and anti-windup. Rest to 1 m/s in 0.72 s with 1.3% overshoot.</li>
+              <li><b>Made her drive anything</b>: an approximate-linearization tracking law around the balance loop, gain-scheduled so it stays stable in tight 0.4 m corners, plus a 28 ms turn-rate preview that halved the error on the square.</li>
+              <li><b>Caught what the physics hid</b>: flat tyres scrubbing in turns made her under-rotate by 6% until I gave the wheels a rounded contact.</li>
+            </ul>
+            <h4>Result</h4>
+            <div class="res">≤ 10.7 mm RMS tracking error on all 5 paths at 1 m/s · rest to 1 m/s in 0.72 s · 11/11 regression tests pass</div>
+            <h4>Team</h4>
+            <p>A four-person course project for ELE 719 (Fundamentals of Robotics). I proposed the robot and did the modelling, the controllers, the write-ups and the animations.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/karen/karen-tracking.jpg" width="960" height="544" aria-label="Karen balancing and tracking a path in MuJoCo"><source src="images/projects/karen/karen-tracking.mp4" type="video/mp4"></video><figcaption>Karen tracking a reference path in MuJoCo, live error overlaid</figcaption></figure>
+              <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/karen/karen-topdown.jpg" width="960" height="540" aria-label="Top-down view of all five tracking runs"><source src="images/projects/karen/karen-topdown.mp4" type="video/mp4"></video><figcaption>All five paths from above, with the moving reference point</figcaption></figure>
+              <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/karen/karen-balance.jpg" width="1280" height="512" aria-label="Karen accelerating from rest to 1 metre per second while balancing"><source src="images/projects/karen/karen-balance.mp4" type="video/mp4"></video><figcaption>Rest to 1 m/s: her screen plots her own lean</figcaption></figure>
+              <figure><a href="images/projects/karen/tracking-results.webp" target="_blank" rel="noopener"><img src="images/projects/karen/tracking-results.webp" alt="Tracking results for the five trajectories with position error over time" loading="lazy" width="1331" height="761"></a><figcaption>Tracking results on all five required paths</figcaption></figure>
+              <figure><a href="images/projects/karen/step-response.webp" target="_blank" rel="noopener"><img src="images/projects/karen/step-response.webp" alt="Open-loop fall, step response from 0 to 1 metre per second, and lean and motor torque" loading="lazy" width="1400" height="424"></a><figcaption>Open-loop fall vs. closed-loop step response</figcaption></figure>
+            </div>
+          </div>
+          <aside class="pm-spec">
+            <dl>
+              <div class="row"><dt>Role</dt><dd>Modelling and control, team of 4</dd></div>
+              <div class="row"><dt>When</dt><dd>Sep – Dec 2026</dd></div>
+              <div class="row"><dt>Course</dt><dd>ELE 719 Fundamentals of Robotics</dd></div>
+              <div class="row"><dt>Robot</dt><dd>15 kg wheeled inverted pendulum, 1.19 m tall</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Complete</span></dd></div>
+            </dl>
+            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>Python</span><span>MuJoCo</span><span>NumPy</span><span>SymPy</span><span>Control Design</span><span>Kinematics</span><span>Dynamics</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feat rv" data-cat="mechanical robotics" data-slug="drum-lift-rotator" data-title="Pneumatic Drum Lift" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Pneumatic Drum Lift">
+      <div class="fbar">
+        <div class="fnum">04</div>
+        <div class="fmeta"><span>DWG <b>P-22</b> · Automation · Machine Design</span><span>Submitted · 2026</span></div>
+      </div>
+      <div class="media" aria-hidden="true"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs><linearGradient id="gDr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E5C9E"/><stop offset=".5" stop-color="#4C7DC4"/><stop offset="1" stop-color="#244A80"/></linearGradient></defs>
+<g stroke="#E3E7ED" stroke-width=".6"><line x1="0" y1="50" x2="520" y2="50"/><line x1="0" y1="100" x2="520" y2="100"/><line x1="104" y1="0" x2="104" y2="150"/><line x1="208" y1="0" x2="208" y2="150"/><line x1="312" y1="0" x2="312" y2="150"/><line x1="416" y1="0" x2="416" y2="150"/></g>
+<text x="12" y="20" class="figlbl">FIG P-22 · DRUM LIFT · 90 PSI</text>
+<line x1="30" y1="138" x2="230" y2="138" stroke="#22303E" stroke-width="1.2" opacity=".7"/>
+<rect x="40" y="126" width="110" height="8" fill="#C9D2DA" stroke="#5A636D" stroke-width="1"/>
+<circle cx="52" cy="136" r="3" fill="#5A636D"/><circle cx="138" cy="136" r="3" fill="#5A636D"/>
+<rect x="60" y="24" width="10" height="102" fill="#AEB7C1" stroke="#5A636D" stroke-width="1"/>
+<rect x="74" y="30" width="5" height="70" fill="#D9DEE4" stroke="#5A636D" stroke-width=".8"/>
+<path d="M168 62 L222 62 L212 92 L178 92 Z" fill="#DDE3EA" stroke="#5A636D" stroke-width="1"/>
+<text x="176" y="104" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#5A6675">HOPPER</text>
+<rect x="66" y="40" width="40" height="8" fill="#E9C46A" stroke="#A3822B" stroke-width="1"/>
+<g class="m-pour" style="transform-origin:110px 46px">
+  <rect x="96" y="30" width="30" height="44" rx="3" fill="url(#gDr)" stroke="#1B3A66" stroke-width="1.2"/>
+  <line x1="96" y1="42" x2="126" y2="42" stroke="#1B3A66" stroke-width="1"/><line x1="96" y1="62" x2="126" y2="62" stroke="#1B3A66" stroke-width="1"/>
+  <path d="M92 34 L92 70 M130 34 L130 70" stroke="#E9C46A" stroke-width="3"/>
+</g>
+<circle cx="110" cy="46" r="3" fill="#A3822B"/>
+<rect x="244" y="20" width="256" height="114" rx="3" fill="#FAFBFC" stroke="#B9C2CC" stroke-width="1.2"/>
+<line x1="286" y1="28" x2="286" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="314" y1="28" x2="314" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="342" y1="28" x2="342" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="370" y1="28" x2="370" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="398" y1="28" x2="398" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="426" y1="28" x2="426" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="454" y1="28" x2="454" y2="124" stroke="#E3E7ED" stroke-width=".8"/><line x1="482" y1="28" x2="482" y2="124" stroke="#E3E7ED" stroke-width=".8"/><text x="258" y="46.0" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#5A6675">A+B</text><path d="M286 50 L286 50 L314 36 L454 36 L482 50 L482 50" stroke="#2E5C9E" stroke-width="1.6"/><text x="258" y="80.0" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#5A6675">C</text><path d="M286 84 L314 84 L342 70 L426 70 L454 84 L482 84" stroke="#2E5C9E" stroke-width="1.6"/><text x="258" y="114.0" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#5A6675">D</text><path d="M286 118 L342 118 L370 104 L398 104 L426 118 L482 118" stroke="#2E5C9E" stroke-width="1.6"/>
+<rect x="370" y="24" width="28" height="104" fill="#E8762C" opacity=".12"/>
+<text x="384" y="31" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="6.5" fill="#A14E15">10 s POUR</text>
+<text x="494" y="130" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#5A6675">44.7 s / 60 s</text>
+</svg></div>
+      <div class="body">
+        <h3 class="ctitle">Drum Lift and Rotator: 200 lb, 4 ft, 120°</h3>
+        <p class="card-sum">A PLC-run, all-pneumatic machine that clamps a 200 lb chemical drum, hoists it over 4 ft and tips it 120° into a hopper in under 45 s. No electric motors, and an e-stop that never has to ask the PLC for permission.</p>
+        <span class="card-go">Open sheet <i>→</i></span>
+      </div>
+      <div class="cdetail">
+        <div class="pm-dwg">DWG <b>P-22</b> · Automation · Machine Design</div>
+        <h3>Drum Lift and Rotator: 200 lb, 4 ft, 120°</h3>
+        <p class="pm-lede">An automated machine that clamps, lifts and pours a 200 lb chemical drum on plant air alone, run by an Allen-Bradley PLC and designed so the operator never has to go near a pinch point.</p>
+        <div class="pm-grid">
+          <div class="pm-main">
+            <h4>The problem</h4>
+            <p>Plant workers still wrestle 200 lb drums of chemicals up to hoppers. The brief: clamp the drum, lift it at least 4 ft and invert it to 120°, using 90 psi plant air only (no motors), an Allen-Bradley MicroLogix 1400, under 60 s per cycle, and with safety that holds up under Ontario's OHSA rules.</p>
+            <h4>What I did</h4>
+            <ul class="pm-list">
+              <li><b>Mechanism</b>: a 2:1 chain-multiplied lift on a Festo DSBC-125 cylinder, a rack and 152 mm sector gear turning a DSBC-80 stroke into a 120° pour, and DSNU-50 jaws with hoop-grooved pads. Every axis clears a 1.5× load case: lift margin 1.27, tilt 1.35, clamp 1.38.</li>
+              <li><b>Control</b>: a 26-rung PLC step sequencer for (A+ B+) C+ D+ [10 s pour] D− C− (A− B−), with a two-hand, anti-tie-down start and a retentive pour timer that picks up where it left off after a pause. Run against a virtual plant in PLCFiddle.</li>
+              <li><b>Safety that doesn't trust software</b>: a hard-wired e-stop chain through a safety relay, plus closed-centre 5/3 valves and pilot check valves that freeze every cylinder in place if power or air drops.</li>
+              <li><b>Full build package</b>: a 170-part SolidWorks assembly with zero interferences across 141 positions of the cycle, 13 drawing sheets, ISO 1219 pneumatic circuits and a 35-line BOM at about CAD 23.7k.</li>
+            </ul>
+            <h4>Result</h4>
+            <div class="res">Drum to 4.43 ft and 120° in 44.7 s (60 s allowed) · 0 interferences through the whole cycle</div>
+            <h4>Team</h4>
+            <p>A three-person design project for MEC 617 (Manufacturing System Control), submitted December 2026.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/drum-lift/drum-lift-cycle.jpg" width="960" height="600" aria-label="Animation of the full clamp, lift, pour and return cycle"><source src="images/projects/drum-lift/drum-lift-cycle.mp4" type="video/mp4"></video><figcaption>Full cycle: clamp, lift, tilt, 10 s pour, return (2× speed)</figcaption></figure>
+              <figure><a href="images/projects/drum-lift/iso-pour.webp" target="_blank" rel="noopener"><img src="images/projects/drum-lift/iso-pour.webp" alt="Isometric render of the drum lift at the pour position" loading="lazy" width="1400" height="875"></a><figcaption>Pour position: drum tipped 120° over the hopper</figcaption></figure>
+              <figure><a href="images/projects/drum-lift/cycle-strip.webp" target="_blank" rel="noopener"><img src="images/projects/drum-lift/cycle-strip.webp" alt="Four frames of the cycle: clamp, lift, tilt and pour hold" loading="lazy" width="1280" height="800"></a><figcaption>Clamp, lift, tilt, pour</figcaption></figure>
+              <figure><a href="images/projects/drum-lift/pneumatic-circuit.webp" target="_blank" rel="noopener"><img src="images/projects/drum-lift/pneumatic-circuit.webp" alt="Pneumatic power circuit drawing P-01 to ISO 1219" loading="lazy" width="1400" height="1082"></a><figcaption>Pneumatic power circuit, ISO 1219 (sheet P-01)</figcaption></figure>
+              <figure><a href="images/projects/drum-lift/ladder-plcfiddle.webp" target="_blank" rel="noopener"><img src="images/projects/drum-lift/ladder-plcfiddle.webp" alt="Ladder logic in PLCFiddle with safety, air and dock permissives" loading="lazy" width="1400" height="1050"></a><figcaption>Ladder logic running in PLCFiddle</figcaption></figure>
+            </div>
+          </div>
+          <aside class="pm-spec">
+            <dl>
+              <div class="row"><dt>Role</dt><dd>Design team of 3</dd></div>
+              <div class="row"><dt>When</dt><dd>Oct – Dec 2026</dd></div>
+              <div class="row"><dt>Course</dt><dd>MEC 617 Manufacturing System Control</dd></div>
+              <div class="row"><dt>Controller</dt><dd>Allen-Bradley MicroLogix 1400</dd></div>
+              <div class="row"><dt>Status</dt><dd><span class="pm-status">Submitted</span></dd></div>
+            </dl>
+            <div class="pm-tools"><h4>Tools</h4><div class="chips"><span>SolidWorks</span><span>Festo Pneumatics</span><span>Ladder Logic</span><span>PLCFiddle</span><span>ISO 1219</span><span>Python</span></div></div>
           </aside>
         </div>
       </div>
@@ -1422,7 +1717,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 
     <article class="card feat rv" data-cat="biomedical mechanical" data-slug="mother-machine" data-title="Mother Machine Device" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Mother Machine Device">
       <div class="fbar">
-        <div class="fnum">02</div>
+        <div class="fnum">05</div>
         <div class="fmeta"><span>DWG <b>P-04</b> · Microfabrication</span><span>Delivered · 2026</span></div>
       </div>
       <div class="media" aria-hidden="true"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" fill="none">
@@ -1438,13 +1733,13 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 </svg></div>
       <div class="body">
         <h3 class="ctitle">Mother Machine: Microfluidics for Single-Cell Imaging</h3>
-        <p class="card-sum">An end-to-end fabrication process for a mother-machine microfluidic device, built at iBEST's Miniaturization in Bioanalysis Lab so future students can image single <i>E. coli</i> cells over many generations.</p>
+        <p class="card-sum">Micron-scale plumbing for bacteria: a two-layer microfluidic chip whose 1.3 µm channels trap single <i>E. coli</i> so they can be filmed across generations. I built the whole cleanroom process, from blank wafer to bonded device.</p>
         <span class="card-go">Open sheet <i>→</i></span>
       </div>
       <div class="cdetail">
         <div class="pm-dwg">DWG <b>P-04</b> · Microfabrication</div>
         <h3>Mother Machine: Microfluidics for Single-Cell Imaging</h3>
-        <p class="pm-lede">An end-to-end fabrication process for a mother-machine microfluidic device, built at iBEST's Miniaturization in Bioanalysis Lab so future students can image single <i>E. coli</i> cells over many generations.</p>
+        <p class="pm-lede">A complete cleanroom process for a mother-machine microfluidic chip, built from scratch at iBEST's Miniaturization in Bioanalysis Lab so researchers can trap single <i>E. coli</i> cells and watch them across many generations.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
@@ -1486,7 +1781,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 
     <article class="card feat rv" data-cat="biomedical mechanical" data-slug="knee-sleeve" data-title="Smart Knee Sleeve" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details: Smart Knee Sleeve">
       <div class="fbar">
-        <div class="fnum">03</div>
+        <div class="fnum">06</div>
         <div class="fmeta"><span>DWG <b>P-05</b> · Biomedical</span><span>Delivered · 2026</span></div>
       </div>
       <div class="media" aria-hidden="true"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" fill="none">
@@ -1522,13 +1817,13 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
 </svg></div>
       <div class="body">
         <h3 class="ctitle">Smart Rehabilitation Knee Sleeve</h3>
-        <p class="card-sum">A sensor-instrumented knee sleeve that turns ACL rehabilitation progress into numbers, designed for the True North Biomedical Competition.</p>
+        <p class="card-sum">A knee sleeve with muscle and motion sensors built in, turning ACL rehab from "it feels better" into live numbers. Built for the True North Biomedical Competition.</p>
         <span class="card-go">Open sheet <i>→</i></span>
       </div>
       <div class="cdetail">
         <div class="pm-dwg">DWG <b>P-05</b> · Biomedical</div>
         <h3>Smart Rehabilitation Knee Sleeve</h3>
-        <p class="pm-lede">A sensor-instrumented knee sleeve that turns ACL rehabilitation progress into numbers, designed for the True North Biomedical Competition.</p>
+        <p class="pm-lede">A knee sleeve with EMG and IMU sensors built in that streams muscle activation and range of motion to a web app, turning ACL rehab progress into hard numbers. Designed for the True North Biomedical Competition.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
@@ -2559,13 +2854,13 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
     <div class="job rv">
       <div class="when">Jul 2026 — <span class="now">Present</span></div>
       <div class="main">
-        <h3>Undergraduate Research Assistant</h3>
-        <div class="org">SymBioRobotX Lab (Wearable Exosuits) · Toronto Metropolitan University</div>
+        <h3>Undergraduate Research Assistant, Exosuit Controls</h3>
+        <div class="org">SymBioRobotX Lab (Wearable Robotics) · Toronto Metropolitan University</div>
         <ul>
-          <li>Built a MATLAB/Simulink Desktop Real-Time controller for a CubeMars AK70-9 exosuit actuator over CAN (PCAN-USB, 1 Mbps), with a position/velocity/current mode selector, a safe-disable path, and live commanded-vs-measured plotting.</li>
-          <li>Moved the controller to real-time kernel mode, eliminating a ~4 s feedback lag, then tuned the driver's position loop (Kp 0.0040 → 0.0170) to raise closed-loop bandwidth from 1.07 Hz to 5.23 Hz, verified with a 5 Hz sine test and a step response showing no measurable overshoot.</li>
-          <li>Debugged the CAN stack by hand-decoding frames, tracing silent driver clamping to a 10,000× command-scaling error and a misassigned current-loop ID, bringing current and torque control online.</li>
-          <li>Helped redesign and assemble the OpenExo-based exosuit's mechanical architecture, from 3D-printed motor cartridges to the sprocket, roller-chain, and Bowden-cable transmission, and designed a 3D-printed lever-arm testbed for torque calibration.</li>
+          <li>Building the real-time control stack for a powered hip-and-ankle exosuit: Simulink Desktop Real-Time driving CubeMars AK70-9 actuators over raw CAN at up to 1 kHz, with position, velocity, torque and MIT impedance modes.</li>
+          <li>Made the joints 5× faster (position bandwidth 1.07 → 5.23 Hz, no measurable overshoot, 0.001° steady-state error) and wiped out a ~4 s feedback lag by moving control into the real-time kernel.</li>
+          <li>Designed a safety-first controller architecture: one ARM gate across every mode, E-stop with fault reset, 10 latched faults and separate Bench/Exo safety profiles, passing 37/37 simulation checks.</li>
+          <li>Hunted down silent CAN faults by hand-decoding frames, and helped build the OpenExo-based suit's chain and Bowden-cable drive, its 48 V / CAN tether and a lever-arm torque testbed.</li>
         </ul>
         <a class="xp-link" href="#project/exosuit-actuator">Case study 01 →</a>
       </div>
@@ -2578,7 +2873,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
         <h3>Undergraduate Research Assistant</h3>
         <div class="org">Miniaturization in Bioanalysis Lab · iBEST, St. Michael's Hospital</div>
         <ul>
-          <li>Developed a two-layer SU-8 photolithography process on 100 mm silicon wafers with a MicroWriter ML3 maskless direct-write system, fabricating mother-machine microfluidic devices for single-cell <i>E. coli</i> imaging.</li>
+          <li>Built a cleanroom process for mother-machine microfluidic chips that trap single <i>E. coli</i> in 1.3 µm channels: two-layer SU-8 photolithography on 100 mm wafers with a MicroWriter ML3 maskless writer.</li>
           <li>Fabricated PDMS devices end to end (casting, port punching, plasma bonding) and iterated photomask geometry across multiple revisions, writing a Python GDS viewer to inspect mask files.</li>
           <li>Diagnosed resist-thickness discrepancies by cross-referencing optical profilometry against spin-speed parameters, and designed experiments to separate instrument artifacts from coating defects.</li>
           <li>Authored the lab's 30-section cleanroom SOP (v3.0) with alignment-mark recovery fallbacks, and designed a 3D-printed microscope stage insert in SolidWorks for the next student.</li>
@@ -2594,7 +2889,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
         <h3>Computer Vision Developer</h3>
         <div class="org">TMU Wave · Autonomous Underwater Vehicle Team</div>
         <ul>
-          <li>Developing OpenCV detectors for gates, slalom poles, and path markers, tested in a Dockerized ArduPilot SITL + MAVLink simulation stack.</li>
+          <li>Giving an autonomous submarine its eyes: OpenCV detectors for gates, slalom poles and path markers, tested in a Dockerized ArduPilot SITL + MAVLink simulation stack.</li>
           <li>Proposed a shared detection-output contract (found, center, offset, direction, confidence) and a reusable center-offset utility to simplify integration with the controls and state-machine sub-teams.</li>
         </ul>
         <a class="xp-link" href="#project/auv-vision">Case study 03 →</a>
@@ -2607,7 +2902,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
       <div class="main">
         <h3>Purchasing Student</h3>
         <div class="org">Litens Automotive Group · Vaughan, ON</div>
-        <p>Built an Excel/Power Query cost-benchmarking platform, evaluated quotes against drawings and BOMs across machining, forging, casting, and injection moulding — reviews worth up to 10% in savings — and automated purchasing workflows in VBA across ~200 RFQs.</p>
+        <p>Turned purchasing into a data problem: built an Excel/Power Query cost-benchmarking platform, should-costed quotes against drawings and BOMs across machining, forging, casting and injection moulding (reviews worth up to 10% in savings), and automated purchasing workflows in VBA across ~200 RFQs.</p>
       </div>
       <div class="mark"><img src="images/litens.png.webp" alt="Litens Automotive" class="company-logo lg" loading="lazy"></div>
     </div>
@@ -2617,7 +2912,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
       <div class="main">
         <h3>Commodity Management</h3>
         <div class="org">Celestica · Toronto, ON</div>
-        <p>Owned price determination, sourcing, and supplier negotiations for assigned commodities, achieving a 10% increase in cost savings, and analyzed BOMs to prepare competitive customer bids.</p>
+        <p>Ran price determination, sourcing and supplier negotiations for my own commodities, raising cost savings by 10%, and broke down BOMs to build competitive customer bids.</p>
       </div>
       <div class="mark"><img src="images/Celestica.png" alt="Celestica" class="company-logo sm" loading="lazy"></div>
     </div>
@@ -2644,19 +2939,19 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
     <div class="lcard rv" data-n="L-01">
       <h3>VP Competitions</h3>
       <div class="org">Ontario Engineering Competition 2027 · Jan 2026 — Present</div>
-      <p>Co-leading 9 provincial competitions, directly overseeing 6 of them. Led the 2026–27 rulebook and AI-use policy revision, re-scoped two design challenges after test day. Building the event's software: a <a href="#project/oec-judge-portal">judging portal</a>, a <a href="#project/oec-ai">competition AI platform</a>, a <a href="#project/oec-shop">materials shop</a>, and <a href="#project/oec-tracker">OEC Tracker</a>.</p>
+      <p>Running 9 competitions at Ontario's provincial engineering championship, 6 of them directly. Rewrote the 2026–27 rulebook and AI-use policy, re-scoped two design challenges after test day, and I'm building the event's software myself: a <a href="#project/oec-judge-portal">judging portal</a>, a <a href="#project/oec-ai">competition AI platform</a>, a <a href="#project/oec-shop">materials shop</a>, and <a href="#project/oec-tracker">OEC Tracker</a>.</p>
       <div class="metric">~20 leads · 300+ competitors expected · $5K build budget</div>
     </div>
     <div class="lcard rv" data-n="L-02">
       <h3>VP Competitions</h3>
       <div class="org">Metropolitan Engineering Competition · 2024 — 2025</div>
-      <p>Two cycles as VP after a year as a competition coordinator: 9 competitions each year, leading 11 and then 18 engineers. Led ~$2K in materials procurement and helped ship judging-scorecard automation and a competition website with inventory and help-desk tools.</p>
+      <p>Two years as VP after one as a coordinator: 9 competitions a year, with a team that grew from 11 to 18 engineers. Led ~$2K in materials procurement and helped ship judging-scorecard automation and a competition website with inventory and help-desk tools.</p>
       <div class="metric">18 competitions · ~400 competitors · ~500 site users</div>
     </div>
     <div class="lcard rv" data-n="L-03">
       <h3>VP Events</h3>
       <div class="org">Mechatronics Course Union · May 2025 — Apr 2026</div>
-      <p>Led 4 directors and 6 first-year reps running 20+ events on SolidWorks, Arduino, Raspberry Pi, ROS2, and AI/ML, and built the union's <a href="#project/mcu-events-dashboard">events dashboard</a> with a cross-union calendar.</p>
+      <p>Led 4 directors and 6 first-year reps through 20+ hands-on events on SolidWorks, Arduino, Raspberry Pi, ROS2 and AI/ML, and built the union's <a href="#project/mcu-events-dashboard">events dashboard</a> with a cross-union calendar.</p>
       <div class="metric">10-person team · 20+ events</div>
     </div>
   </div>
@@ -2717,11 +3012,11 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
         </text>
         <text x="80" y="85" text-anchor="middle" font-family="'Saira Condensed',sans-serif" font-weight="700" font-size="21" fill="currentColor" letter-spacing="1">APPROVED</text>
         <line x1="40" y1="95" x2="120" y2="95" stroke="currentColor" stroke-width="1.2"/>
-        <text x="80" y="110" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9.5" fill="currentColor" letter-spacing="1">REV 2026.09</text>
+        <text x="80" y="110" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9.5" fill="currentColor" letter-spacing="1">REV 2026.12</text>
         <text x="80" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="currentColor" letter-spacing="1">S. SAJADI</text>
       </svg>
       <h2>Let's build<br><span class="o">something real.</span></h2>
-      <p>Graduating April 2027. Open to robotics, mechatronics, and R&amp;D roles, graduate research, and collaborations.</p>
+      <p>Graduating April 2027. Looking for robotics, wearable-tech and R&amp;D roles, graduate research, and anything with a motor and a deadline.</p>
       <div class="hero-cta">
         <a class="btn on-dark-fill" href="mailto:subhan.sajadi@torontomu.ca">subhan.sajadi@torontomu.ca</a>
         <a class="btn on-dark" href="https://www.linkedin.com/in/subhansajadi/" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 310 310" fill="currentColor" aria-hidden="true" style="vertical-align:-.1em;margin-right:5px"><path d="M72.16,99.73H9.927c-2.762,0-5,2.239-5,5v199.928c0,2.762,2.238,5,5,5H72.16c2.762,0,5-2.238,5-5V104.73C77.16,101.969,74.922,99.73,72.16,99.73z"/><path d="M41.066,0.341C18.422,0.341,0,18.743,0,41.362C0,63.991,18.422,82.4,41.066,82.4c22.626,0,41.033-18.41,41.033-41.038C82.1,18.743,63.692,0.341,41.066,0.341z"/><path d="M230.454,94.761c-24.995,0-43.472,10.745-54.679,22.954V104.73c0-2.761-2.238-5-5-5h-59.599c-2.762,0-5,2.239-5,5v199.928c0,2.762,2.238,5,5,5h62.097c2.762,0,5-2.238,5-5v-98.918c0-33.333,9.054-46.319,32.29-46.319c25.306,0,27.317,20.818,27.317,48.034v97.204c0,2.762,2.238,5,5,5H305c2.762,0,5-2.238,5-5V194.995C310,145.43,300.549,94.761,230.454,94.761z"/></svg>LinkedIn ↗</a>
@@ -2733,7 +3028,7 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
       <div class="cell"><span class="k">Drawn by</span><span class="v">SUBHAN SAJADI</span></div>
       <div class="cell"><span class="k">Title</span><span class="v">PORTFOLIO — SHEET SS-001</span></div>
       <div class="cell"><span class="k">Location</span><span class="v">TORONTO, ON</span></div>
-      <div class="cell"><span class="k">Status</span><span class="v blue">REV 2026.09 · APPROVED</span></div>
+      <div class="cell"><span class="k">Status</span><span class="v blue">REV 2026.12 · APPROVED</span></div>
     </div>
   </div>
 </footer>
@@ -2755,12 +3050,55 @@ footer .inner{max-width:var(--max);margin:0 auto;padding:80px 40px 40px;position
   </div>
 </div>
 
+<!-- Shared by the Finder folder and the main portfolio, including mobile. -->
+<dialog class="about-window" id="about-me" aria-labelledby="about-heading">
+  <div class="about-toolbar">
+    <button type="button" class="about-close" aria-label="Close About Me" autofocus>×</button>
+    <span>About Me / a little about me.txt</span>
+  </div>
+  <div class="about-scroll">
+    <div class="about-intro">
+      <img class="about-portrait" src="images/subhan_cutout.webp" alt="Subhan Sajadi" width="96" height="112">
+      <div>
+        <p class="about-eyebrow">A little about the person</p>
+        <h2 id="about-heading">Hey, I’m Subhan.</h2>
+      </div>
+    </div>
+    <!-- Starter copy: Subhan plans to add more personal details. -->
+    <div class="about-copy">
+      <p>I’m a mechatronics student in Toronto, and I like having something to figure out. A lot of my projects start with a simple thought: “It would be cool if this existed.” Then I end up trying to build it.</p>
+      <p>That curiosity takes me in a few directions. Sometimes it’s robotics and how a machine moves. Sometimes it’s a small app that makes an everyday task easier. I enjoy learning as I go and having something real to show for it, even if getting there takes a few attempts.</p>
+      <p>I also like bringing people together around an idea. Between engineering teams, competitions, and side projects, a lot of the fun comes from figuring things out with other people. I’m still working out exactly where I want all of this to take me, but I know I want to keep making useful things.</p>
+    </div>
+    <p class="about-signoff">Thanks for having a look around.<br>Subhan</p>
+    <button type="button" class="about-done">Back to exploring</button>
+  </div>
+</dialog>
+
 <script>
 window.scrollTo(0, 0);
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = matchMedia('(max-width: 720px)').matches;
   const desk = document.getElementById('desk');
+
+  const about = document.getElementById('about-me');
+  const openAbout = ()=>{
+    if (about.open) return;
+    about.showModal();
+    about.querySelector('.about-scroll').scrollTop = 0;
+    document.documentElement.classList.add('about-open');
+  };
+  const closeAbout = ()=>about.close();
+  about.querySelector('.about-close').addEventListener('click', closeAbout);
+  about.querySelector('.about-done').addEventListener('click', closeAbout);
+  about.addEventListener('close', ()=>document.documentElement.classList.remove('about-open'));
+  about.addEventListener('click', e=>{
+    if (e.target !== about) return;
+    const bounds = about.getBoundingClientRect();
+    if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) closeAbout();
+  });
+  document.querySelectorAll('[data-open-about]').forEach(button=>button.addEventListener('click', openAbout));
 
   function start(){ window.scrollTo(0, 0); document.body.classList.add('loaded'); }
 
@@ -2901,7 +3239,7 @@ window.scrollTo(0, 0);
     const fwdBtn  = desk.querySelector('.nav .fwd');
 
     // sidebar view switching with history
-    const viewCounts = {desktop:'1 item', documents:'3 items', downloads:'5 items'};
+    const viewCounts = {desktop:'1 item', documents:'4 items', downloads:'5 items'};
     const viewTitles = {desktop:'Desktop', documents:'Documents', downloads:'Downloads'};
     const views = ['desktop','documents','downloads'];
     let history = ['documents'], histIdx = 0;
@@ -3017,6 +3355,7 @@ window.scrollTo(0, 0);
     const open = (f)=>{
       const r = f.dataset.role;
       if (r==='portfolio') launch();
+      else if (r==='about') openAbout();
       else if (r==='password') showPw();
       else if (r==='wallpaper') window.open('images/wallpaper.jpg', '_blank');
       else showError(f); // covers 'error' and 'dmg-error'
@@ -3034,12 +3373,16 @@ window.scrollTo(0, 0);
     });
 
     document.addEventListener('keydown', (e)=>{
-      if (desk.classList.contains('launch')) return;
+      if (!desk.isConnected || desk.classList.contains('launch') || about.open) return;
       if (e.key==='Escape') {
         if (dlg.classList.contains('show')) { closeDlg(); return; }
         if (pwWrap.classList.contains('show')) { closePw(); return; }
       }
-      if (e.key==='Enter') { const sel = desk.querySelector('.fitem.sel'); if(sel) open(sel); }
+      if (e.target.closest('input,textarea,button')) return;
+      if (e.key==='Enter' || e.key===' ') {
+        const file = e.target.closest('.fitem') || desk.querySelector('.fitem.sel');
+        if(file) { e.preventDefault(); open(file); }
+      }
     });
   }
 
@@ -3135,6 +3478,13 @@ window.scrollTo(0, 0);
       pad.className = 'pm-pad';
       pad.append(...detail.childNodes);
       body.replaceChildren(media, pad);
+      // case-study clips: muted loops that start when the sheet opens; reduced motion gets controls instead
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      pad.querySelectorAll('video').forEach(v=>{
+        v.muted = true;
+        if (still) { v.controls = true; v.preload = 'metadata'; }
+        else { v.autoplay = true; v.play().catch(()=>{ v.controls = true; }); }
+      });
       const h = pad.querySelector('h3');
       sheet.setAttribute('aria-label', h ? h.textContent : 'Project details');
 
@@ -3156,6 +3506,7 @@ window.scrollTo(0, 0);
     const hide = ()=>{
       if (!current) return;
       current = null; ownsEntry = false;
+      body.querySelectorAll('video').forEach(v=>v.pause());
       wrap.classList.remove('show'); wrap.setAttribute('aria-hidden','true');
       document.documentElement.classList.remove('modal-open');
       if (lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll:true});
