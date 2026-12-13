@@ -100,9 +100,31 @@ header nav a:hover{color:var(--accent)}
 .logos span{font-size:13px;color:var(--muted);width:100%;margin-bottom:-12px}
 .logos img{height:26px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.65;transition:filter .2s,opacity .2s}
 .logos img:hover{filter:none;opacity:1}
-/* load-in and scroll-in: items rise in a few at a time. Only runs when JS is on and motion is allowed. */
-html.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+/* Load-in. Only runs when JS is on and motion is allowed (html.rv); html.go starts it.
+   The nav drops in, the name rises out of a mask line by line, the rest un-blurs in order,
+   and the portrait is uncovered from the bottom while it settles from a slight zoom. */
+.hero h1 .ln{display:block}
+html.rv header{transform:translateY(-100%);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1) 80ms,opacity .6s 80ms}
+html.rv.go header{transform:none;opacity:1}
+html.rv .hero h1 .ln{overflow:hidden;padding:.1em .06em .16em 0;margin:-.1em 0 -.16em}
+html.rv .hero h1 .ln > span{display:block;transform:translateY(112%) rotate(3deg);transform-origin:0 100%;transition:transform 1.3s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+html.rv.go .hero h1 .ln > span{transform:none}
+html.rv .hero .fx{opacity:0;transform:translateY(18px);filter:blur(10px);transition:opacity .9s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms),filter 1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+html.rv.go .hero .fx{opacity:1;transform:none;filter:none}
+html.rv .hero .photo img{clip-path:inset(100% 0 0 0 round 28px);transform:scale(1.16);transition:clip-path 1.4s cubic-bezier(.77,0,.18,1) var(--d,0ms),transform 2.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+html.rv.go .hero .photo img{clip-path:inset(-100px round 28px);transform:none}
+/* Scroll-in: sections rise in a few at a time; inside a tile the picture settles from a zoom as it arrives. */
+html.rv .reveal{opacity:0;transform:translateY(56px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
 html.rv .reveal.in{opacity:1;transform:none}
+html.rv .sec-head.reveal{filter:blur(8px)}
+html.rv .sec-head.reveal.in{filter:none}
+html.rv .tile.reveal > .bgimg,html.rv .tile.reveal .art img,html.rv .tile.reveal .art video{scale:1.14;transition:transform .7s cubic-bezier(.16,1,.3,1),scale 1.9s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + 80ms)}
+html.rv .tile.reveal.in > .bgimg,html.rv .tile.reveal.in .art img,html.rv .tile.reveal.in .art video{scale:1}
+/* the portrait drifts slower than the page as you scroll past the hero */
+@supports (animation-timeline:scroll()){
+  html.rv .hero .photo{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  @keyframes drift{to{transform:translateY(14%)}}
+}
 
 /* section heads */
 .sec{padding:96px 0 0}
@@ -140,6 +162,8 @@ h2{font-weight:600;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;line-he
 .tile.over.light .line{color:#3d3c37}
 .tile.over.light .more{color:var(--accent);text-decoration:none}
 .tile.full.over > .bgimg{min-height:440px}
+/* show the whole photo at its own shape instead of a tight crop (aspect-ratio set on the tag) */
+.tile.over > .bgimg.whole{flex:none;height:auto;min-height:0}
 .tile.over .more{color:#fff;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.75);text-underline-offset:4px}
 .pause{position:absolute;right:18px;bottom:18px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:600 13px var(--sans);cursor:pointer;z-index:2}
 .tile.rest{align-items:stretch;text-align:left;padding:44px}
@@ -158,6 +182,9 @@ h2{font-weight:600;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;line-he
 .job .logo img.sq{border-radius:12px}
 .job .logo b{font-size:21px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
 .job .logo .sep{width:1px;height:32px;background:var(--line)}
+.job .logo a{display:inline-flex;align-items:center;border-radius:10px;transition:opacity .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.job .logo a:hover{opacity:.72;transform:translateY(-1px)}
+.job .logo a:focus-visible{outline-offset:6px}
 .job h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:26px}
 .job .when{font-size:15px;color:var(--muted);margin:4px 0 12px}
 .job p{font-size:15.5px;color:#3d3c37}
@@ -230,6 +257,28 @@ html.modal-open{overflow:hidden}
 .pm-figs figure.wide{grid-column:1/-1}
 .pm-figs img,.pm-figs video{width:100%;height:auto;border-radius:14px;background:var(--tile)}
 .pm-figs figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+/* image-first: every project sheet opens on its pictures */
+.pm-gallery{position:relative;margin:-44px -56px 36px;background:linear-gradient(180deg,#f2f1ed,#e9e8e3);border-bottom:1px solid var(--line)}
+.pg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pg-track::-webkit-scrollbar{display:none}
+.pg-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin:0;display:flex;flex-direction:column}
+.pg-media{height:min(60vh,600px);display:flex;align-items:center;justify-content:center;padding:32px 56px 0}
+.pg-media > a{display:flex;align-items:center;justify-content:center;height:100%;max-width:100%}
+.pg-media img,.pg-media video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 50px -28px rgba(30,25,15,.45);background:#fff}
+.pg-slide figcaption{padding:14px 56px 0;font-size:14.5px;line-height:1.4;color:var(--muted);text-align:center;text-wrap:balance}
+.pg-ui{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px}
+.pg-ui button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font:600 17px var(--sans);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.05),0 4px 14px -6px rgba(0,0,0,.3);transition:background .15s,opacity .15s}
+.pg-ui button:hover{background:#fff}
+.pg-ui button:disabled{opacity:.35;cursor:default}
+.pg-n{font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);padding:0 11px;height:28px;display:inline-flex;align-items:center;border-radius:999px;margin-right:4px;font-variant-numeric:tabular-nums}
+.pg-thumbs{display:flex;gap:8px;justify-content:center;padding:16px 56px 20px;overflow-x:auto;scrollbar-width:none}
+.pg-thumbs::-webkit-scrollbar{display:none}
+.pg-thumbs button{flex:none;width:64px;height:44px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;opacity:.5;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:opacity .15s,box-shadow .15s}
+.pg-thumbs button:hover{opacity:.85}
+.pg-thumbs button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.pg-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-single .pg-thumbs,.pg-single .pg-ui button{display:none}
+.pg-single figcaption{padding-bottom:20px}
 .pm-spec{position:sticky;top:0;padding-top:36px}
 .pm-spec dl .row{padding:12px 0;border-bottom:1px solid var(--line)}
 .pm-spec dt{font-size:13.5px;font-weight:600;color:var(--muted)}
@@ -256,6 +305,10 @@ html.modal-open{overflow:hidden}
   .pmodal-body{padding:28px 20px 8px}
   .pm-lede{font-size:18px}
   .pm-figs{grid-template-columns:1fr}
+  .pm-gallery{margin:-28px -20px 28px}
+  .pg-media{height:min(42vh,340px);padding:18px 16px 0}
+  .pg-slide figcaption,.pg-thumbs{padding-left:20px;padding-right:20px}
+  .pg-thumbs{justify-content:flex-start}
   .pm-nav{padding:16px 20px 32px;grid-template-columns:1fr}
   .pm-nav .pm-next{text-align:left;align-items:flex-start}
 }
@@ -277,7 +330,18 @@ html.modal-open{overflow:hidden}
 @media(max-width:480px){.hero .cta .btn{flex:1 1 100%}.tile.rest{padding:30px 24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('rv')</script>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const r=document.documentElement;r.classList.add('rv');
+  const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('go')));
+  addEventListener('DOMContentLoaded',()=>{
+    const img=document.querySelector('.hero .photo img');
+    const ready=Promise.all([document.fonts?document.fonts.ready:0,img&&img.decode?img.decode().catch(()=>0):0]);
+    Promise.race([ready,new Promise(s=>setTimeout(s,700))]).then(go);
+  });
+  setTimeout(()=>r.classList.add('go'),2500); // never leave the hero hidden
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -292,16 +356,16 @@ html.modal-open{overflow:hidden}
 <section class="hero">
   <div class="wrap">
     <div class="copy">
-      <div class="news" role="status"><span class="dot" aria-hidden="true"></span>Incoming MASc student at TMU</div>
-      <div class="hello">Hi, I'm</div>
-      <h1>Subhan<br>Sajadi.</h1>
-      <p class="tag">Mechatronics engineer.</p>
-      <div class="interests"><span class="lbl">Research interests</span><ul>
-        <li>Space, assistive, wearable and prosthetic robotics</li><li>Control systems</li><li>Actuation</li><li>Simulation</li><li>Signal processing and sensor fusion</li><li>Autonomous systems</li><li>Embodied intelligence</li>
+      <div class="news fx" style="--d:120ms" role="status"><span class="dot" aria-hidden="true"></span>Incoming MASc student at TMU</div>
+      <div class="hello fx" style="--d:220ms">Hi, I'm</div>
+      <h1><span class="ln"><span style="--d:300ms">Subhan</span></span> <span class="ln"><span style="--d:420ms">Sajadi.</span></span></h1>
+      <p class="tag fx" style="--d:640ms">Mechatronics engineer.</p>
+      <div class="interests"><span class="lbl fx" style="--d:760ms">Research interests</span><ul>
+        <li class="fx" style="--d:820ms">Space, assistive, wearable and prosthetic robotics</li><li class="fx" style="--d:865ms">Control systems</li><li class="fx" style="--d:910ms">Actuation</li><li class="fx" style="--d:955ms">Simulation</li><li class="fx" style="--d:1000ms">Signal processing and sensor fusion</li><li class="fx" style="--d:1045ms">Autonomous systems</li><li class="fx" style="--d:1090ms">Embodied intelligence</li>
       </ul></div>
-      <div class="cta"><a class="btn primary" href="#work">See my projects</a><a class="btn ghost" href="Subhan_Sajadi_Resume.pdf">Download Resume/CV</a></div>
+      <div class="cta"><a class="btn primary fx" style="--d:1120ms" href="#work">See my projects</a><a class="btn ghost fx" style="--d:1200ms" href="Subhan_Sajadi_Resume.pdf">Download Resume/CV</a></div>
     </div>
-    <div class="photo reveal"><img src="images/subhan_portrait.webp" alt="Subhan Sajadi in a dark blazer, arms crossed, in front of a brick wall" width="1200" height="1500"></div>
+    <div class="photo"><img style="--d:180ms" fetchpriority="high" src="images/subhan_portrait.webp" alt="Subhan Sajadi in a dark blazer, arms crossed, in front of a brick wall" width="1200" height="1500"></div>
   </div>
 </section>
 
@@ -311,8 +375,8 @@ html.modal-open{overflow:hidden}
     <div class="tiles">
 
       <article data-open="exosuit-actuator" class="tile full over light" style="--tbg:#ebe9e4">
-        <img class="bgimg" src="images/projects/symbiorobotx/exo-stride.webp" alt="" style="object-position:50% 72%">
-        <div class="k">SymBioRobotX Lab</div>
+        <img class="bgimg whole" src="images/projects/symbiorobotx/exo-stride.webp" alt="" style="aspect-ratio:16/9;object-position:50% 20%">
+        <div class="k">Symbiotic Robotics Lab</div>
         <h3>Real-Time Control and EMG Sensing for a Powered Ankle Exosuit</h3>
         <p class="line">I write its real-time control, up to 1 kHz over CAN, and lead the dry electrodes in the calf cuff that read your muscles.</p>
         <div class="links"><a class="more" href="#project/exosuit-actuator">Read the case study</a></div>
@@ -346,7 +410,7 @@ html.modal-open{overflow:hidden}
       </article>
 
       <article data-open="knee-sleeve" class="tile half over">
-        <img class="bgimg" src="images/projects/knee-sleeve/brace-standing.webp" alt="" loading="lazy" style="object-position:50% 60%">
+        <img class="bgimg whole" src="images/projects/knee-sleeve/brace-standing.webp" alt="" loading="lazy" style="aspect-ratio:1/1;object-position:50% 55%">
         <div class="k">True North Biomedical Competition</div>
         <h3>Smart Rehabilitation Knee Sleeve</h3>
         <p class="line">EMG and IMUs streaming muscle activation and range of motion to a web app.</p>
@@ -404,12 +468,12 @@ html.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2>Experience</h2><p><a class="more" href="Subhan_Sajadi_Resume.pdf">Full Resume/CV</a></p></div>
     <div class="jobs">
-      <div class="job"><div class="logo"><b>SymBioRobotX</b><span class="sep" aria-hidden="true"></span><img style="height:58px" src="images/logos/keys.png" alt="KEYS" loading="lazy"></div><h3>Undergraduate Research Assistant, Exosuit Controls</h3><div class="when">SymBioRobotX Lab, TMU · Jul 2026 to now</div><p>Real-time control of a powered exosuit over raw CAN at up to 1 kHz. Joint bandwidth up 5× with a safety-gated controller and 10 latched faults.</p></div>
-      <div class="job"><div class="logo"><img style="height:28px" src="images/logos/ibest.png" alt="iBEST" loading="lazy"></div><h3>Undergraduate Research Assistant</h3><div class="when">iBEST, St. Michael's Hospital · May to Aug 2026</div><p>Cleanroom process for mother-machine chips that trap single <i>E. coli</i> in 1.3 µm channels, handed off as a 30-section SOP.</p></div>
-      <div class="job"><div class="logo"><img class="sq" style="height:52px" src="images/logos/tmuwave.png" alt="TMU Wave" loading="lazy"></div><h3>Computer Vision Developer</h3><div class="when">TMU Wave AUV team · Mar 2026 to now</div><p>OpenCV detectors for gates, slalom poles and path markers, tested in an ArduPilot SITL and MAVLink simulation stack.</p></div>
-      <div class="job"><div class="logo"><img style="height:26px" src="images/logos/litens.png" alt="Litens" loading="lazy"></div><h3>Purchasing Student</h3><div class="when">Litens Automotive Group · May 2025 to May 2026</div><p>Cost-benchmarking platform and VBA automation across about 200 RFQs, should-costing parts against drawings and BOMs.</p></div>
-      <div class="job"><div class="logo"><img style="height:42px" src="images/logos/celestica.png" alt="Celestica" loading="lazy"></div><h3>Commodity Management</h3><div class="when">Celestica · May to Aug 2024</div><p>Price determination, sourcing and supplier negotiations for my own commodities, raising cost savings by 10%.</p></div>
-      <div class="job"><div class="logo"><img style="height:46px" src="images/logos/pals.png" alt="PALS Learning Center" loading="lazy"></div><h3>Academic Tutor</h3><div class="when">PALS Learning Center · Sep 2023 to Jun 2025</div><p>Tutored grades 9 to 12 science and mathematics.</p></div>
+      <div class="job"><div class="logo"><a href="https://www.symbioticrobotics.org/" target="_blank" rel="noopener" aria-label="Symbiotic Robotics Lab website (opens in a new tab)"><img style="height:64px" src="images/logos/symbiotic-robotics-lab.svg" alt="Symbiotic Robotics Lab" width="138" height="64" loading="lazy"></a><span class="sep" aria-hidden="true"></span><img style="height:58px" src="images/logos/keys.png" alt="KEYS" loading="lazy"></div><h3>Undergraduate Research Assistant, Exosuit Controls</h3><div class="when">Symbiotic Robotics Lab, TMU · Jul 2026 to now</div><p>Real-time control of a powered exosuit over raw CAN at up to 1 kHz. Joint bandwidth up 5× with a safety-gated controller and 10 latched faults.</p></div>
+      <div class="job"><div class="logo"><a href="https://ibestresearch.ca/" target="_blank" rel="noopener" aria-label="iBEST website (opens in a new tab)"><img style="height:28px" src="images/logos/ibest.png" alt="iBEST" loading="lazy"></a></div><h3>Undergraduate Research Assistant</h3><div class="when">iBEST, St. Michael's Hospital · May to Aug 2026</div><p>Cleanroom process for mother-machine chips that trap single <i>E. coli</i> in 1.3 µm channels, handed off as a 30-section SOP.</p></div>
+      <div class="job"><div class="logo"><img class="sq" style="height:52px" src="images/logos/tmuwave.png" alt="TMU Wave" loading="lazy"></div><h3>Software Captain</h3><div class="when">TMU Wave AUV team · Mar 2026 to now</div><p>OpenCV detectors for gates, slalom poles and path markers, tested in an ArduPilot SITL and MAVLink simulation stack.</p></div>
+      <div class="job"><div class="logo"><a href="https://www.litens.com/" target="_blank" rel="noopener" aria-label="Litens website (opens in a new tab)"><img style="height:26px" src="images/logos/litens.png" alt="Litens" loading="lazy"></a></div><h3>Purchasing Student</h3><div class="when">Litens Automotive Group · May 2025 to May 2026</div><p>Cost-benchmarking platform and VBA automation across about 200 RFQs, should-costing parts against drawings and BOMs.</p></div>
+      <div class="job"><div class="logo"><a href="https://www.celestica.com/" target="_blank" rel="noopener" aria-label="Celestica website (opens in a new tab)"><img style="height:42px" src="images/logos/celestica.png" alt="Celestica" loading="lazy"></a></div><h3>Commodity Management</h3><div class="when">Celestica · May to Aug 2024</div><p>Price determination, sourcing and supplier negotiations for my own commodities, raising cost savings by 10%.</p></div>
+      <div class="job"><div class="logo"><a href="https://palslearning.com/" target="_blank" rel="noopener" aria-label="PALS Learning Center website (opens in a new tab)"><img style="height:46px" src="images/logos/pals.png" alt="PALS Learning Center" loading="lazy"></a></div><h3>Academic Tutor</h3><div class="when">PALS Learning Center · Sep 2023 to Jun 2025</div><p>Tutored grades 9 to 12 science and mathematics.</p></div>
     </div>
   </div>
 </section>
@@ -418,9 +482,9 @@ html.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2>Leadership</h2></div>
     <div class="jobs">
-      <div class="job"><div class="logo"><img class="sq" style="height:54px" src="images/logos/oec.png" alt="Ontario Engineering Competition" loading="lazy"></div><h3>VP Competitions</h3><div class="when">Ontario Engineering Competition 2027 · Jan 2026 to now</div><p>Running 9 competitions at the provincial championship. Rewrote the rulebook and AI-use policy, and I'm building the event's judging portal, AI platform, shop and tracker.</p><div class="facts">About 20 leads · 300+ competitors expected</div></div>
-      <div class="job"><div class="logo"><img class="sq" style="height:60px" src="images/logos/mec.png" alt="Metropolitan Engineering Competition" loading="lazy"></div><h3>VP Competitions</h3><div class="when">Metropolitan Engineering Competition · 2024 to 2025</div><p>Two years as VP after one as a coordinator: 9 competitions a year, with a team that grew from 11 to 18 engineers.</p><div class="facts">18 competitions · about 400 competitors</div></div>
-      <div class="job"><div class="logo"><img style="height:46px" src="images/logos/mcu.png" alt="Mechatronics Course Union" loading="lazy"></div><h3>VP Events</h3><div class="when">Mechatronics Course Union · May 2025 to Apr 2026</div><p>Led 4 directors and 6 first-year reps through 20+ hands-on events on SolidWorks, Arduino, Raspberry Pi, ROS2 and AI/ML.</p><div class="facts">10-person team · 20+ events</div></div>
+      <div class="job"><div class="logo"><a href="https://www.oec-cio.ca/" target="_blank" rel="noopener" aria-label="Ontario Engineering Competition website (opens in a new tab)"><img class="sq" style="height:54px" src="images/logos/oec.png" alt="Ontario Engineering Competition" loading="lazy"></a></div><h3>VP Competitions</h3><div class="when">Ontario Engineering Competition 2027 · Jan 2026 to now</div><p>Running 9 competitions at the provincial championship. Rewrote the rulebook and AI-use policy, and I'm building the event's judging portal, AI platform, shop and tracker.</p><div class="facts">About 20 leads · 300+ competitors expected</div></div>
+      <div class="job"><div class="logo"><a href="https://www.metengcomp.ca/" target="_blank" rel="noopener" aria-label="Metropolitan Engineering Competition website (opens in a new tab)"><img class="sq" style="height:60px" src="images/logos/mec.png" alt="Metropolitan Engineering Competition" loading="lazy"></a></div><h3>VP Competitions</h3><div class="when">Metropolitan Engineering Competition · 2024 to 2025</div><p>Two years as VP after one as a coordinator: 9 competitions a year, with a team that grew from 11 to 18 engineers.</p><div class="facts">18 competitions · about 400 competitors</div></div>
+      <div class="job"><div class="logo"><a href="https://www.tmutron.ca/" target="_blank" rel="noopener" aria-label="Mechatronics Course Union website (opens in a new tab)"><img style="height:46px" src="images/logos/mcu.png" alt="Mechatronics Course Union" loading="lazy"></a></div><h3>VP Events</h3><div class="when">Mechatronics Course Union · May 2025 to Apr 2026</div><p>Led 4 directors and 6 first-year reps through 20+ hands-on events on SolidWorks, Arduino, Raspberry Pi, ROS2 and AI/ML.</p><div class="facts">10-person team · 20+ events</div></div>
     </div>
   </div>
 </section>
@@ -462,9 +526,9 @@ html.modal-open{overflow:hidden}
   </div>
 </div>
 <template id="cases">
-<div class="case" data-slug="exosuit-actuator" data-title="Real-Time Control and EMG Sensing for a Powered Ankle Exosuit" data-k="SymBioRobotX Lab">
+<div class="case" data-slug="exosuit-actuator" data-title="Real-Time Control and EMG Sensing for a Powered Ankle Exosuit" data-k="Symbiotic Robotics Lab">
 <h3>Real-Time Control and EMG Sensing for a Powered Ankle Exosuit</h3>
-<p class="pm-lede">A powered exosuit built on the OpenExo platform in TMU's SymBioRobotX lab. I write the real-time control that drives its motors, and I lead the dry EMG electrodes in the calf cuff that read the wearer's muscles.</p>
+<p class="pm-lede">A powered exosuit built on the OpenExo platform in TMU's Symbiotic Robotics Lab. I write the real-time control that drives its motors, and I lead the dry EMG electrodes in the calf cuff that read the wearer's muscles.</p>
 <div class="pm-grid">
   <div class="pm-main">
     <h4>The problem</h4>
@@ -496,6 +560,9 @@ html.modal-open{overflow:hidden}
     <h4>Figures</h4>
     <div class="pm-figs">
 
+              <figure><a href="images/projects/symbiorobotx/exo-stride.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/exo-stride.webp" alt="The exosuit worn mid-stride" loading="lazy" width="2200" height="1386"></a><figcaption>The exosuit worn mid-stride</figcaption></figure>
+              <figure><a href="images/projects/symbiorobotx/exo-worn.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/exo-worn.webp" alt="Worn standing, with the Bowden cables running down to the ankle unit" loading="lazy" width="1200" height="1600"></a><figcaption>Worn standing, with the Bowden cables running down to the ankle unit</figcaption></figure>
+              <figure><a href="images/projects/symbiorobotx/exo-standalone.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/exo-standalone.webp" alt="The ankle unit on its own" loading="lazy" width="1200" height="1778"></a><figcaption>The ankle unit on its own</figcaption></figure>
               <figure><a href="images/projects/symbiorobotx/bench-setup.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/bench-setup.webp" alt="Bench testbed: AK70-9 on a lever mount, PSU and PCAN-USB link" loading="lazy" width="1050" height="1400"></a><figcaption>Bench testbed: AK70-9 on a lever mount, PSU and PCAN-USB link</figcaption></figure>
               <figure><a href="images/projects/symbiorobotx/simulink-controller.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/simulink-controller.webp" alt="Simulink controller: mode selector, TX subsystems, decoded feedback" loading="lazy" width="1400" height="697"></a><figcaption>Simulink controller: mode selector, TX subsystems, decoded feedback</figcaption></figure>
               <figure><a href="images/projects/symbiorobotx/position-tuning-scope.webp" target="_blank" rel="noopener"><img src="images/projects/symbiorobotx/position-tuning-scope.webp" alt="Commanded vs. measured position after tuning (Simulink scope)" loading="lazy" width="1400" height="751"></a><figcaption>Commanded vs. measured position after tuning (Simulink scope)</figcaption></figure>
@@ -512,7 +579,7 @@ html.modal-open{overflow:hidden}
     <dl>
       <div class="row"><dt>Role</dt><dd>Undergraduate Research Assistant, exosuit controls, and EMG lead</dd></div>
       <div class="row"><dt>When</dt><dd>Jul 2026 – Present</dd></div>
-      <div class="row"><dt>Lab</dt><dd>SymBioRobotX (wearable robotics), TMU</dd></div>
+      <div class="row"><dt>Lab</dt><dd>Symbiotic Robotics Lab (wearable robotics), TMU</dd></div>
       <div class="row"><dt>My scope</dt><dd>Real-time control, CAN integration, safety architecture, EMG electrodes and recording</dd></div>
       <div class="row"><dt>Status</dt><dd><span class="pm-status live">In progress</span></dd></div>
     </dl>
@@ -709,7 +776,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="f1tenth-race-car" data-title="Autonomous Race Car" data-k="Autonomous Systems">
+<div class="case" data-slug="f1tenth-race-car" data-title="Autonomous Race Car" data-k="F1Tenth Autonomous Racing">
 <h3>Autonomous Race Car</h3>
         <p class="pm-lede">Localization and safety stack for a 1/10-scale F1Tenth race car, built with TMU Velocity.</p>
         <div class="pm-grid">
@@ -735,7 +802,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="auv-vision" data-title="Underwater Vision Detectors" data-k="Computer Vision">
+<div class="case" data-slug="auv-vision" data-title="Underwater Vision Detectors" data-k="TMU Wave">
 <h3>Underwater Vision Detectors</h3>
         <p class="pm-lede">Computer-vision detectors for TMU Wave's autonomous underwater vehicle, developed against a Dockerized ArduPilot simulation stack.</p>
         <div class="pm-grid">
@@ -753,7 +820,7 @@ html.modal-open{overflow:hidden}
           </div>
           <aside class="pm-spec">
             <dl>
-              <div class="row"><dt>Role</dt><dd>Computer Vision Developer</dd></div>
+              <div class="row"><dt>Role</dt><dd>Software Captain</dd></div>
               <div class="row"><dt>When</dt><dd>Mar 2026 – Present</dd></div>
               <div class="row"><dt>Team</dt><dd>TMU Wave AUV, CV sub-team</dd></div>
               <div class="row"><dt>Status</dt><dd><span class="pm-status live">In development</span></dd></div>
@@ -762,7 +829,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="emg-pipeline" data-title="EMG Signal Pipeline" data-k="Biosignals">
+<div class="case" data-slug="emg-pipeline" data-title="EMG Signal Pipeline" data-k="Biosignals Workshop">
 <h3>EMG Signal Pipeline</h3>
         <p class="pm-lede">A MATLAB pipeline that turns raw surface EMG from the tibialis anterior into a normalized activation curve.</p>
         <div class="pm-grid">
@@ -794,7 +861,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="oec-tracker" data-title="OEC Tracker" data-k="Automation">
+<div class="case" data-slug="oec-tracker" data-title="OEC Tracker" data-k="Ontario Engineering Competition">
 <h3>OEC Tracker</h3>
         <p class="pm-lede">A dashboard and background service that keeps ~20 competition leads on schedule for the Ontario Engineering Competition 2027 by turning meeting recordings into action items a person approves.</p>
         <div class="pm-grid">
@@ -811,6 +878,11 @@ html.modal-open{overflow:hidden}
             </ul>
             <h4>Result</h4>
             <div class="res">~$0.01 per meeting · nothing goes live without a person approving it</div>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure><a href="images/projects/oec-tracker/dashboard.webp" target="_blank" rel="noopener"><img src="images/projects/oec-tracker/dashboard.webp" alt="Dashboard: overdue items, the review queue and the board for all 9 competitions (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Dashboard: overdue items, the review queue and the board for all 9 competitions (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-tracker/review-queue.webp" target="_blank" rel="noopener"><img src="images/projects/oec-tracker/review-queue.webp" alt="Review queue: each extracted action item waits for a person to confirm its owner and due date (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Review queue: each extracted action item waits for a person to confirm its owner and due date (seed data)</figcaption></figure>
+            </div>
           </div>
           <aside class="pm-spec">
             <dl>
@@ -823,7 +895,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="oec-judge-portal" data-title="OEC Judge Portal" data-k="Web Platform">
+<div class="case" data-slug="oec-judge-portal" data-title="OEC Judge Portal" data-k="Ontario Engineering Competition">
 <h3>OEC Judge Portal</h3>
         <p class="pm-lede">A judging platform for the Ontario Engineering Competition that runs scoring for nine competitions at once, with separate views for admins, competition leads, and judges.</p>
         <div class="pm-grid">
@@ -842,6 +914,11 @@ html.modal-open{overflow:hidden}
             <div class="res">One system for scoring, penalties, rankings, and results across 9 competitions</div>
             <h4>Next</h4>
             <p>Move the database from SQLite to Supabase Postgres and deploy on Render with a custom domain.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure><a href="images/projects/oec-judge-portal/judge-scoring.webp" target="_blank" rel="noopener"><img src="images/projects/oec-judge-portal/judge-scoring.webp" alt="Judge view: one team's rubric, scored criterion by criterion, with the lead's timer and a running breakdown (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Judge view: one team's rubric, scored criterion by criterion, with the lead's timer and a running breakdown (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-judge-portal/admin-dashboard.webp" target="_blank" rel="noopener"><img src="images/projects/oec-judge-portal/admin-dashboard.webp" alt="Admin dashboard: scores submitted, judge confirmations and the current leader for every competition (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Admin dashboard: scores submitted, judge confirmations and the current leader for every competition (seed data)</figcaption></figure>
+            </div>
           </div>
           <aside class="pm-spec">
             <dl>
@@ -854,7 +931,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="oec-ai" data-title="OEC AI" data-k="AI Platform">
+<div class="case" data-slug="oec-ai" data-title="OEC AI" data-k="Ontario Engineering Competition">
 <h3>OEC AI</h3>
         <p class="pm-lede">A chatbot platform that gives every competing team access to AI models under the same rules: per-team logins, per-competition configuration, and metered token budgets, with an admin console for oversight.</p>
         <div class="pm-grid">
@@ -873,6 +950,12 @@ html.modal-open{overflow:hidden}
             <div class="res">Same AI access and the same limits for every team</div>
             <h4>Next</h4>
             <p>Wire the admin console to the finished backend API (it still reads mock data), add route guards, and stream responses.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure><a href="images/projects/oec-ai/team-chat.webp" target="_blank" rel="noopener"><img src="images/projects/oec-ai/team-chat.webp" alt="Team chat: the model is locked per chat and the team budget sits in the sidebar (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Team chat: the model is locked per chat and the team budget sits in the sidebar (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-ai/admin-overview.webp" target="_blank" rel="noopener"><img src="images/projects/oec-ai/admin-overview.webp" alt="Admin console: competitions, per-team token budgets and recent activity (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Admin console: competitions, per-team token budgets and recent activity (seed data)</figcaption></figure>
+              <figure><a href="images/projects/oec-ai/sign-in.webp" target="_blank" rel="noopener"><img src="images/projects/oec-ai/sign-in.webp" alt="Sign-in: teams use their team ID, staff use their email" loading="lazy" width="2000" height="1250"></a><figcaption>Sign-in: teams use their team ID, staff use their email</figcaption></figure>
+            </div>
           </div>
           <aside class="pm-spec">
             <dl>
@@ -885,7 +968,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="oec-shop" data-title="OEC Shop" data-k="Web Platform">
+<div class="case" data-slug="oec-shop" data-title="OEC Shop" data-k="Ontario Engineering Competition">
 <h3>OEC Shop</h3>
         <p class="pm-lede">A materials store for design competitions: teams spend an assigned budget on parts, a shopkeeper fulfills orders, couriers deliver to rooms, and admins manage inventory and spend.</p>
         <div class="pm-grid">
@@ -904,6 +987,11 @@ html.modal-open{overflow:hidden}
             <div class="res">Budget and stock enforced at checkout, not reconciled afterward</div>
             <h4>Next</h4>
             <p>Replace the in-memory store with Supabase (Auth, Postgres, Realtime), with checkout as an atomic <code>place_order</code> transaction and row-level security per role.</p>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure><a href="images/projects/oec-shop/catalogue.webp" target="_blank" rel="noopener"><img src="images/projects/oec-shop/catalogue.webp" alt="Team catalogue: stock levels, per-team limits and the live budget bar (prototype, mock data)" loading="lazy" width="2000" height="1250"></a><figcaption>Team catalogue: stock levels, per-team limits and the live budget bar (prototype, mock data)</figcaption></figure>
+              <figure><a href="images/projects/oec-shop/sign-in.webp" target="_blank" rel="noopener"><img src="images/projects/oec-shop/sign-in.webp" alt="Sign-in with the four roles: team, shopkeeper, admin and delivery (demo mode)" loading="lazy" width="2000" height="1250"></a><figcaption>Sign-in with the four roles: team, shopkeeper, admin and delivery (demo mode)</figcaption></figure>
+            </div>
           </div>
           <aside class="pm-spec">
             <dl>
@@ -916,7 +1004,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="mcu-events-dashboard" data-title="MCU Events Dashboard" data-k="Web Platform">
+<div class="case" data-slug="mcu-events-dashboard" data-title="MCU Events Dashboard" data-k="Mechatronics Course Union">
 <h3>MCU Events Dashboard</h3>
         <p class="pm-lede">The internal events platform for TMU's Mechatronics Course Union: ideas, planned events, task assignments, and a master calendar spanning every engineering course union.</p>
         <div class="pm-grid">
@@ -933,6 +1021,10 @@ html.modal-open{overflow:hidden}
             </ul>
             <h4>Result</h4>
             <div class="res">Handed off to the next exec with a VP guide</div>
+            <h4>Figures</h4>
+            <div class="pm-figs">
+              <figure><a href="images/projects/mcu-events-dashboard/public-calendar.webp" target="_blank" rel="noopener"><img src="images/projects/mcu-events-dashboard/public-calendar.webp" alt="Public calendar, October 2026: MCU events alongside other TMU engineering course unions' events" loading="lazy" width="2000" height="1250"></a><figcaption>Public calendar, October 2026: MCU events alongside other TMU engineering course unions' events</figcaption></figure>
+            </div>
           </div>
           <aside class="pm-spec">
             <dl>
@@ -945,7 +1037,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="vibration-absorber" data-title="Vibration Absorber" data-k="Dynamics">
+<div class="case" data-slug="vibration-absorber" data-title="Vibration Absorber For Helicopter Tail Rotor" data-k="MEC 721">
 <h3>Vibration Absorber</h3>
         <p class="pm-lede">A 2-DOF passive absorber that tames harmonic excitation from an unbalanced tail rotor, designed for a vibrations course.</p>
         <div class="pm-grid">
@@ -975,7 +1067,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="5-bar-gripper" data-title="5-Bar Gripper" data-k="Mechanism Design">
+<div class="case" data-slug="5-bar-gripper" data-title="5-Bar Gripper" data-k="MEC 411">
 <h3>5-Bar Gripper</h3>
         <p class="pm-lede">A two-degree-of-freedom, five-bar gripper driven by dual servos synchronized through gears.</p>
         <div class="pm-grid">
@@ -1006,7 +1098,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="power-plant" data-title="Sustainable Power Plant" data-k="Thermodynamics">
+<div class="case" data-slug="power-plant" data-title="Sustainable Power Plant" data-k="MEC 311">
 <h3>Sustainable Power Plant</h3>
         <p class="pm-lede">A vapour power plant sized to supply 80 MWe of electricity and 25 MWth of heat to an off-grid Canadian community.</p>
         <div class="pm-grid">
@@ -1036,7 +1128,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="rescuemate" data-title="RescueMate Stretcher" data-k="Emergency Systems">
+<div class="case" data-slug="rescuemate" data-title="RescueMate Stretcher" data-k="MEC 325">
 <h3>RescueMate Stretcher</h3>
         <p class="pm-lede">A next-generation stretcher designed for use in any climate, environment, or terrain, protecting the safety, comfort, and dignity of patients and emergency responders.</p>
         <div class="pm-grid">
@@ -1070,7 +1162,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="parkinsons-kitchen" data-title="Parkinson&#x27;s Kitchen" data-k="Accessible Design">
+<div class="case" data-slug="parkinsons-kitchen" data-title="Parkinson&#x27;s Kitchen" data-k="CMN 432">
 <h3>Parkinson's Kitchen</h3>
         <p class="pm-lede">A proposed kitchen that is more accessible to people with Parkinson's disease, a neurological condition marked by tremor, rigidity, and difficulty with balance and coordination.</p>
         <div class="pm-grid">
@@ -1104,7 +1196,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="grey-water-generator" data-title="Grey Water Generator" data-k="Renewable Energy">
+<div class="case" data-slug="grey-water-generator" data-title="Grey Water Generator" data-k="CEN 100">
 <h3>Grey Water Generator</h3>
         <p class="pm-lede">A method to generate clean, renewable power by converting the gravitational potential energy of wastewater into kinetic energy.</p>
         <div class="pm-grid">
@@ -1133,7 +1225,7 @@ html.modal-open{overflow:hidden}
           </aside>
         </div>
 </div>
-<div class="case" data-slug="diabetes-data-c" data-title="Diabetes Data in C" data-k="Data Engineering">
+<div class="case" data-slug="diabetes-data-c" data-title="Diabetes Data in C" data-k="CPS 188">
 <h3>Diabetes Data in C</h3>
         <p class="pm-lede">C programs that organize Statistics Canada data on the percentage of the Canadian population with diabetes.</p>
         <div class="pm-grid">
@@ -1166,17 +1258,21 @@ html.modal-open{overflow:hidden}
 <script>
 (()=>{
   if(!document.documentElement.classList.contains('rv'))return;
-  const sel='.hero .copy > *, .hero .photo, .sec-head, .tile, .mini, .job, .skill, .contact .wrap > *';
+  const sel='.sec-head, .tile, .mini, .job, .skill, .contact .wrap > *';
   const els=[...document.querySelectorAll(sel)];
   els.forEach(e=>e.classList.add('reveal'));
   const io=new IntersectionObserver(entries=>{
     const shown=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
-    shown.forEach((e,i)=>{e.target.style.setProperty('--d',Math.min(i*90,540)+'ms');e.target.classList.add('in');io.unobserve(e.target)});
+    shown.forEach((e,i)=>{const d=Math.min(i*110,550),t=e.target;t.style.setProperty('--d',d+'ms');t.classList.add('in');io.unobserve(t);
+      // once it has landed, hand the element back to its own hover transitions
+      setTimeout(()=>{t.classList.remove('reveal','in');t.style.removeProperty('--d')},d+2300)});
   },{rootMargin:'0px 0px -8% 0px',threshold:.08});
   els.forEach(e=>io.observe(e));
   // never leave anything hidden: a page printed, or a tall element that never crosses the threshold
   addEventListener('beforeprint',()=>els.forEach(e=>e.classList.add('in')));
   setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),2500);
+  // the hero's own transitions are only for the intro; drop them once it has played
+  setTimeout(()=>document.querySelectorAll('.hero .fx').forEach(e=>e.classList.remove('fx')),3200);
 })();
 document.querySelectorAll('.pause').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video');if(v.paused){v.play();b.textContent='II';b.setAttribute('aria-label','Pause video')}else{v.pause();b.textContent='▶';b.setAttribute('aria-label','Play video')}}));
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
@@ -1206,13 +1302,66 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
   const pad2=n=>String(n).padStart(2,'0');
   let current=null,lastFocus=null,ownsEntry=false;
 
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Image-first: lift the case study's figures into a swipeable gallery at the top of the sheet.
+  const gallery=()=>{
+    const figs=body.querySelector('.pm-figs');
+    if(!figs)return;
+    const items=[...figs.querySelectorAll('figure')];
+    const head=figs.previousElementSibling;
+    if(head&&head.tagName==='H4')head.remove();
+    figs.remove();
+    if(!items.length)return;
+    const g=document.createElement('div');
+    g.className='pm-gallery'+(items.length<2?' pg-single':'');
+    g.setAttribute('role','region');g.setAttribute('aria-roledescription','carousel');g.setAttribute('aria-label','Project images');
+    const track=document.createElement('div');track.className='pg-track';track.tabIndex=0;
+    const thumbs=document.createElement('div');thumbs.className='pg-thumbs';thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label','Choose an image');
+    items.forEach((f,i)=>{
+      const slide=document.createElement('figure');slide.className='pg-slide';
+      slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',(i+1)+' of '+items.length);
+      const media=document.createElement('div');media.className='pg-media';
+      const cap=f.querySelector('figcaption');
+      [...f.childNodes].forEach(n=>{if(n!==cap)media.append(n)});
+      slide.append(media);if(cap)slide.append(cap);
+      const img=media.querySelector('img');if(img&&i===0){img.loading='eager';img.fetchPriority='high'}
+      track.append(slide);
+      const t=document.createElement('button');t.type='button';
+      t.setAttribute('aria-label','Image '+(i+1)+(cap?': '+cap.textContent:''));
+      const src=img?img.getAttribute('src'):(media.querySelector('video')||{}).poster;
+      if(src){const ti=document.createElement('img');ti.src=src;ti.alt='';ti.loading='lazy';t.append(ti)}
+      t.addEventListener('click',()=>go(i));
+      thumbs.append(t);
+    });
+    const ui=document.createElement('div');ui.className='pg-ui';
+    ui.innerHTML='<span class="pg-n" aria-live="polite"></span><button type="button" class="pg-p" aria-label="Previous image">‹</button><button type="button" class="pg-x" aria-label="Next image">›</button>';
+    g.append(track,ui,thumbs);
+    body.prepend(g);
+    const n=ui.querySelector('.pg-n'),pb=ui.querySelector('.pg-p'),nb=ui.querySelector('.pg-x');
+    let idx=-1;
+    const set=i=>{
+      if(i===idx)return;idx=i;
+      n.textContent=(i+1)+' / '+items.length;
+      pb.disabled=i===0;nb.disabled=i===items.length-1;
+      [...thumbs.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
+      thumbs.children[i]&&thumbs.children[i].scrollIntoView({block:'nearest',inline:'nearest'});
+      // only the picture on show plays
+      [...track.children].forEach((s,j)=>s.querySelectorAll('video').forEach(v=>{
+        if(j===i&&!still){v.play().catch(()=>{v.controls=true})}else v.pause()}));
+    };
+    const go=i=>{i=Math.max(0,Math.min(items.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:still?'auto':'smooth'});set(i)};
+    pb.addEventListener('click',()=>go(idx-1));nb.addEventListener('click',()=>go(idx+1));
+    track.addEventListener('scroll',()=>set(Math.round(track.scrollLeft/Math.max(1,track.clientWidth))),{passive:true});
+    track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();go(idx+(e.key==='ArrowRight'?1:-1))}});
+    set(0);
+  };
   const render=c=>{
     current=c;
     body.replaceChildren(...[...c.cloneNode(true).childNodes]);
     kEl.textContent=c.dataset.k;
-    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    body.querySelectorAll('video').forEach(v=>{v.muted=true;
-      if(still){v.controls=true;v.preload='metadata'}else{v.autoplay=true;v.play().catch(()=>{v.controls=true})}});
+    body.querySelectorAll('video').forEach(v=>{v.muted=true;v.loop=true;v.playsInline=true;
+      if(still){v.controls=true;v.preload='metadata'}else v.preload='auto'});
+    gallery();
     sheet.setAttribute('aria-label',c.dataset.title);
     const i=cases.indexOf(c),prev=cases[(i-1+cases.length)%cases.length],next=cases[(i+1)%cases.length];
     countEl.textContent=pad2(i+1)+' / '+pad2(cases.length);
@@ -1266,6 +1415,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
   document.addEventListener('keydown',e=>{
     if(!current)return;
     if(e.key==='Escape'){e.preventDefault();close()}
+    else if(e.target.closest&&e.target.closest('.pg-track'))return;
     else if(e.key==='ArrowRight')open(bySlug(nextBtn.dataset.slug));
     else if(e.key==='ArrowLeft')open(bySlug(prevBtn.dataset.slug));
     else if(e.key==='Tab'){
