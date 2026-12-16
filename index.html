@@ -87,7 +87,7 @@ header nav a:hover{color:var(--accent)}
 .interests{margin-top:22px;max-width:36em}
 .interests .lbl{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
 .interests ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.interests li{font-size:15px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.interests li{font-size:15px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 2px 4px rgba(40,30,20,.08)}
 .hello{font-size:clamp(20px,1.8vw,26px);font-weight:500;color:var(--accent);margin-bottom:10px}
 .hero h1{font-weight:650;font-size:clamp(60px,9.4vw,148px);line-height:.9;letter-spacing:-.045em;font-stretch:96%}
 .hero .tag{font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:24px 0 0}
@@ -133,6 +133,7 @@ h2{font-weight:600;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;line-he
 .sec-head p{color:var(--muted);max-width:28em;text-align:right}
 
 /* Apple-style tiles */
+.tile-copy{display:contents}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{position:relative;overflow:hidden;border-radius:var(--r);background:var(--tile);min-height:620px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 28px 0;isolation:isolate}
 .tile.full{grid-column:1/-1;min-height:700px}
@@ -156,7 +157,7 @@ h2{font-weight:600;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;line-he
 .art.vid video{width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0}
 /* photo tiles: the picture is the whole tile, text sits over a shade */
 .tile.over{color:#fff;background:var(--tbg,#141414)}
-.tile > .bgimg{order:5;display:block;width:calc(100% + 56px);max-width:none;margin:30px -28px 0;flex:1 1 330px;min-height:330px;height:0;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.tile > .bgimg{order:5;display:block;width:calc(100% + 56px);max-width:none;margin:30px -28px 0;flex:1 1 330px;min-height:330px;height:0;aspect-ratio:var(--image-ratio,auto);object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .tile.over.light{color:var(--ink)}
 .tile.over.light .k{color:var(--muted)}
 .tile.over.light .line{color:#3d3c37}
@@ -298,7 +299,6 @@ html.modal-open{overflow:hidden}
 .pm-nav span{font-size:17px;font-weight:600;line-height:1.25}
 @media(max-width:1000px){.minis{grid-template-columns:1fr 1fr}.pm-grid{grid-template-columns:1fr;gap:0}.pm-spec{position:static}}
 @media(max-width:720px){
-  .minis{grid-template-columns:1fr}
   .pmodal-wrap{padding:0}
   .pmodal{border-radius:0;height:100%;height:100dvh}
   .pm-top{padding:12px 14px 12px 20px}
@@ -315,19 +315,117 @@ html.modal-open{overflow:hidden}
 
 @media(max-width:1000px){.jobs{grid-template-columns:1fr 1fr}.skills{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){
+  :root{--r:16px}
   header nav a:not(.keep){display:none}
-  .hero .wrap{grid-template-columns:1fr;min-height:0;max-height:none}
-  .hero .copy{padding:48px 0 8px}
-  .hero .photo{justify-self:center;max-width:420px;padding:8px 0 48px}
-  .tiles{grid-template-columns:1fr}
-  .tile,.tile.full{min-height:520px;padding-top:40px}
-  .art.exo img{height:340px}
-  .sec-head{flex-direction:column;align-items:flex-start}
+  #top,.sec,.contact{scroll-margin-top:52px}
+
+  .hero .wrap{
+    grid-template-columns:minmax(0,1fr) minmax(0,38%);
+    grid-template-areas:"news news" "intro photo" "interests interests" "actions actions";
+    align-items:center;
+    gap:16px;
+    min-height:0;
+    max-height:none;
+    padding-block:24px 32px;
+  }
+  .hero .copy{display:contents}
+  .hero .news{grid-area:news;justify-self:start;height:auto;min-height:32px;margin:0;padding:4px 12px;font-size:14px}
+  .hero .news .dot{flex:none}
+  .hero .intro{grid-area:intro}
+  .hero .hello{font-size:18px;margin-bottom:8px}
+  .hero h1{font-size:clamp(2.625rem,13vw,5.5rem)}
+  .hero .tag{font-size:clamp(1rem,4.4vw,1.5rem);margin-top:12px}
+  .hero .photo{grid-area:photo;max-width:240px;padding:0}
+  .hero .photo img{border:4px solid #fff;border-radius:16px;box-shadow:0 8px 24px -12px rgba(40,30,20,.35)}
+  html.rv .hero .photo{animation:none}
+  html.rv .hero .photo img{clip-path:inset(100% 0 0 0 round 16px)}
+  html.rv.go .hero .photo img{clip-path:inset(-32px round 16px)}
+  .hero .interests{grid-area:interests;max-width:none;margin:0}
+  .interests .lbl{margin-bottom:8px}
+  .interests ul{gap:6px}
+  .interests li{max-width:100%;padding:4px 8px;font-size:13px;line-height:1.35;text-wrap:balance}
+  .hero .cta{grid-area:actions;gap:8px;margin:0}
+  .hero .cta .btn,.contact .btn{padding-inline:12px;font-size:14px}
+
+  .sec{padding-top:48px}
+  .sec-head{flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:16px}
   .sec-head p{text-align:left}
-  .jobs,.skills{grid-template-columns:1fr}
-  .job{min-height:0}
+  h2{font-size:clamp(1.75rem,5vw,2.25rem)}
+  .tiles,.minis,.jobs,.skills{gap:8px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile[data-open]{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(76px,30%,192px);
+    align-items:center;
+    gap:12px;
+    min-height:0;
+    padding:16px;
+    text-align:left;
+  }
+  .tile-copy{display:block;grid-column:1;grid-row:1}
+  .tile[data-open] .k{font-size:12px;margin-bottom:4px}
+  .tile[data-open] h3{font-size:clamp(1.0625rem,4.5vw,1.5rem);line-height:1.15}
+  .tile[data-open] .line{font-size:14px;line-height:1.4;margin-top:8px}
+  .tile[data-open] .links{margin-top:8px;justify-content:flex-start}
+  .tile[data-open] .more{font-size:14px}
+  .tile[data-open] > .bgimg,.tile[data-open] .art{
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    min-height:0;
+    margin:0;
+    border-radius:12px;
+  }
+  .tile[data-open] > .bgimg{height:auto;aspect-ratio:4/5;order:0}
+  .tile[data-open] .art{position:relative;overflow:hidden;padding:0}
+  .tile[data-open] .art video{border-radius:0}
+  .tile[data-open] .pause{
+    right:0;
+    bottom:0;
+    width:44px;
+    height:44px;
+    background:radial-gradient(circle,rgba(0,0,0,.7) 14px,transparent 15px);
+  }
+  .tile[data-open] video[controls] + .pause{display:none}
+
+  #more .sec-head{flex-direction:column;align-items:flex-start}
+  .filters{gap:6px}
+  .pf{font-size:13px;min-height:36px;padding:4px 8px}
+  .minis,.jobs{grid-template-columns:minmax(0,1fr)}
+  .mini{position:relative;padding:12px 36px 12px 16px}
+  .mini::after{content:"";position:absolute;right:16px;top:50%;width:6px;height:6px;border:solid var(--accent);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+  .mini .k{font-size:12px}
+  .mini h3{font-size:17px;margin:4px 0}
+  .mini p{font-size:14px;line-height:1.4;margin:0}
+  .mini .more{display:none}
+
+  .job{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:16px}
+  .job h3{grid-column:1;grid-row:1;font-size:17px;margin:0}
+  .job .when{grid-column:1;grid-row:2;font-size:13px;margin:4px 0 0}
+  .job .logo{grid-column:2;grid-row:1 / span 2;align-self:start;height:44px;gap:6px}
+  .job .logo img{max-width:76px;max-height:36px}
+  .job .logo .sep{height:24px}
+  .job .logo .sep + a img{max-width:36px}
+  .job p,.job .facts{grid-column:1/-1;font-size:14px;line-height:1.4}
+  .job p{margin-top:8px}
+  .job .facts{padding-top:8px}
+
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill{padding:12px}
+  .skill h3{font-size:15px;line-height:1.2;margin-bottom:8px}
+  .skill ul{gap:4px}
+  .skill li{max-width:100%;font-size:13px;line-height:1.3;padding:4px 8px;overflow-wrap:anywhere}
+
+  .contact{margin-top:48px;padding-top:48px}
+  .contact h2{font-size:clamp(2rem,7vw,3rem)}
+  .contact p{font-size:16px;margin:12px auto 20px}
+  .contact .cta{gap:8px}
+  footer{padding:40px 0 24px;font-size:13px}
+  footer .wrap{gap:12px;padding-top:16px}
 }
-@media(max-width:480px){.hero .cta .btn{flex:1 1 100%}.tile.rest{padding:30px 24px}}
+@media(min-width:600px) and (max-width:820px){
+  .minis,.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -357,9 +455,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <div class="wrap">
     <div class="copy">
       <div class="news fx" style="--d:120ms" role="status"><span class="dot" aria-hidden="true"></span>Incoming MASc student at TMU</div>
-      <div class="hello fx" style="--d:220ms">Hi, I'm</div>
-      <h1><span class="ln"><span style="--d:300ms">Subhan</span></span> <span class="ln"><span style="--d:420ms">Sajadi.</span></span></h1>
-      <p class="tag fx" style="--d:640ms">Mechatronics engineer.</p>
+      <div class="intro">
+        <div class="hello fx" style="--d:220ms">Hi, I'm</div>
+        <h1><span class="ln"><span style="--d:300ms">Subhan</span></span> <span class="ln"><span style="--d:420ms">Sajadi.</span></span></h1>
+        <p class="tag fx" style="--d:640ms">Mechatronics engineer.</p>
+      </div>
       <div class="interests"><span class="lbl fx" style="--d:760ms">Research interests</span><ul>
         <li class="fx" style="--d:820ms">Space, assistive, wearable and prosthetic robotics</li><li class="fx" style="--d:865ms">Control systems</li><li class="fx" style="--d:910ms">Actuation</li><li class="fx" style="--d:955ms">Simulation</li><li class="fx" style="--d:1000ms">Signal processing and sensor fusion</li><li class="fx" style="--d:1045ms">Autonomous systems</li><li class="fx" style="--d:1090ms">Embodied intelligence</li>
       </ul></div>
@@ -375,64 +475,84 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     <div class="tiles">
 
       <article data-open="exosuit-actuator" class="tile full over light" style="--tbg:#ebe9e4">
-        <img class="bgimg whole" src="images/projects/symbiorobotx/exo-stride.webp" alt="" style="aspect-ratio:16/9;object-position:50% 20%">
-        <div class="k">Symbiotic Robotics Lab</div>
-        <h3>Real-Time Control and EMG Sensing for a Powered Ankle Exosuit</h3>
-        <p class="line">A lower limb exoskeleton with a real time controller with torque and EMG capabilities.</p>
-        <div class="links"><a class="more" href="#project/exosuit-actuator">Read the case study</a></div>
+        <img class="bgimg whole" src="images/projects/symbiorobotx/exo-stride.webp" alt="" style="--image-ratio:16/9;object-position:50% 20%">
+        <div class="tile-copy">
+          <div class="k">Symbiotic Robotics Lab</div>
+          <h3>Real-Time Control and EMG Sensing for a Powered Ankle Exosuit</h3>
+          <p class="line">A lower limb exoskeleton with a real time controller with torque and EMG capabilities.</p>
+          <div class="links"><a class="more" href="#project/exosuit-actuator">Read the case study</a></div>
+        </div>
       </article>
 
 
 
       <article data-open="drum-lift-rotator" class="tile half dark">
-        <div class="k">MEC 617</div>
-        <h3>Pneumatic Drum Lift and Rotator</h3>
-        <p class="line">A pneumatic and PLC controlled system for safely lifting and rotating drums.</p>
-        <div class="links"><a class="more" href="#project/drum-lift-rotator">Read the case study</a></div>
-        <div class="art vid drum"><video muted loop playsinline autoplay preload="metadata" poster="images/projects/drum-lift/drum-lift-cycle.jpg" aria-label="Animation of the drum lift clamping, lifting, pouring and returning"><source src="images/projects/drum-lift/drum-lift-cycle.mp4" type="video/mp4"></video></div>
-        <button class="pause" type="button" aria-label="Pause video">II</button>
+        <div class="tile-copy">
+          <div class="k">MEC 617</div>
+          <h3>Pneumatic Drum Lift and Rotator</h3>
+          <p class="line">A pneumatic and PLC controlled system for safely lifting and rotating drums.</p>
+          <div class="links"><a class="more" href="#project/drum-lift-rotator">Read the case study</a></div>
+        </div>
+        <div class="art vid drum">
+          <video muted loop playsinline autoplay preload="metadata" poster="images/projects/drum-lift/drum-lift-cycle.jpg" aria-label="Animation of the drum lift clamping, lifting, pouring and returning"><source src="images/projects/drum-lift/drum-lift-cycle.mp4" type="video/mp4"></video>
+          <button class="pause" type="button" aria-label="Pause video">II</button>
+        </div>
       </article>
 
       <article data-open="karen-balancing-robot" class="tile half" style="background:#d9dee5">
-        <div class="k">ELE 719</div>
-        <h3>Kinematic and Dynamic Controller Simulation on Karen</h3>
-        <p class="line">A trajectory tracking controller simulation of a two-wheeled self-balancing robot in MuJoCo.</p>
-        <div class="links"><a class="more" href="#project/karen-balancing-robot">Read the case study</a></div>
-        <div class="art vid"><video muted loop playsinline autoplay preload="metadata" poster="images/projects/karen/karen-tracking.jpg" aria-label="Karen tracking a path in the MuJoCo simulation"><source src="images/projects/karen/karen-tracking.mp4" type="video/mp4"></video></div>
-        <button class="pause" type="button" aria-label="Pause video">II</button>
+        <div class="tile-copy">
+          <div class="k">ELE 719</div>
+          <h3>Kinematic and Dynamic Controller Simulation on Karen</h3>
+          <p class="line">A trajectory tracking controller simulation of a two-wheeled self-balancing robot in MuJoCo.</p>
+          <div class="links"><a class="more" href="#project/karen-balancing-robot">Read the case study</a></div>
+        </div>
+        <div class="art vid">
+          <video muted loop playsinline autoplay preload="metadata" poster="images/projects/karen/karen-tracking.jpg" aria-label="Karen tracking a path in the MuJoCo simulation"><source src="images/projects/karen/karen-tracking.mp4" type="video/mp4"></video>
+          <button class="pause" type="button" aria-label="Pause video">II</button>
+        </div>
       </article>
 
       <article data-open="mother-machine" class="tile half over">
         <img class="bgimg" src="images/projects/mother-machine/wafer.webp" alt="" loading="lazy" style="object-position:50% 70%">
-        <div class="k">iBEST, St. Michael's Hospital</div>
-        <h3>Mother Machine Microfluidic Device for Single-Cell Imaging</h3>
-        <p class="line">A microfluidic device with 1 µm channels, from blank wafer to bonded device.</p>
-        <div class="links"><a class="more" href="#project/mother-machine">Read the case study</a></div>
+        <div class="tile-copy">
+          <div class="k">iBEST, St. Michael's Hospital</div>
+          <h3>Mother Machine Microfluidic Device for Single-Cell Imaging</h3>
+          <p class="line">A microfluidic device with 1 µm channels, from blank wafer to bonded device.</p>
+          <div class="links"><a class="more" href="#project/mother-machine">Read the case study</a></div>
+        </div>
       </article>
 
       <article data-open="knee-sleeve" class="tile half over">
-        <img class="bgimg whole" src="images/projects/knee-sleeve/brace-standing.webp" alt="" loading="lazy" style="aspect-ratio:1/1;object-position:50% 55%">
-        <div class="k">True North Biomedical Competition</div>
-        <h3>Smart Rehabilitation Knee Sleeve</h3>
-        <p class="line">A smart knee sleeve with EMG and IMU sensors for real-time rehabilitation feedback.</p>
-        <div class="links"><a class="more" href="#project/knee-sleeve">Read the case study</a></div>
+        <img class="bgimg whole" src="images/projects/knee-sleeve/brace-standing.webp" alt="" loading="lazy" style="--image-ratio:1/1;object-position:50% 55%">
+        <div class="tile-copy">
+          <div class="k">True North Biomedical Competition</div>
+          <h3>Smart Rehabilitation Knee Sleeve</h3>
+          <p class="line">A smart knee sleeve with EMG and IMU sensors for real-time rehabilitation feedback.</p>
+          <div class="links"><a class="more" href="#project/knee-sleeve">Read the case study</a></div>
+        </div>
       </article>
 
       <article data-open="rocker-bogie-rover" class="tile half over">
         <img class="bgimg" src="images/projects/rocker-bogie/rover-on-course.jpg" alt="" loading="lazy" style="object-position:50% 75%">
-        <div class="k">Take-OFF Competition</div>
-        <h3>Rocker-Bogie Competition Rover with Servo Arm</h3>
-        <p class="line">A mars rover inspired design with a servo actuatedarm and claw.</p>
-        <div class="links"><a class="more" href="#project/rocker-bogie-rover">Read the case study</a></div>
+        <div class="tile-copy">
+          <div class="k">Take-OFF Competition</div>
+          <h3>Rocker-Bogie Competition Rover with Servo Arm</h3>
+          <p class="line">A mars rover inspired design with a servo actuatedarm and claw.</p>
+          <div class="links"><a class="more" href="#project/rocker-bogie-rover">Read the case study</a></div>
+        </div>
       </article>
 
       <article data-open="f1tenth-race-car" class="tile half" style="background:#dcdcd8">
-        <div class="k">F1Tenth Autonomous Racing</div>
-        <h3>Automatic Emergency Braking for an Autonomous Race Car</h3>
-        <p class="line">An AEB system designed for high speed autonomous racing simulated on RViz.</p>
-        <div class="links"><a class="more" href="#project/f1tenth-race-car">Read the case study</a></div>
-        <div class="art vid"><video muted loop playsinline autoplay preload="metadata" poster="images/projects/f1tenth/aeb-run.jpg" aria-label="Simulated F1Tenth car driving at a wall and stopping under automatic emergency braking"><source src="images/projects/f1tenth/aeb-run.mp4" type="video/mp4"></video></div>
-        <button class="pause" type="button" aria-label="Pause video">II</button>
+        <div class="tile-copy">
+          <div class="k">F1Tenth Autonomous Racing</div>
+          <h3>Automatic Emergency Braking for an Autonomous Race Car</h3>
+          <p class="line">An AEB system designed for high speed autonomous racing simulated on RViz.</p>
+          <div class="links"><a class="more" href="#project/f1tenth-race-car">Read the case study</a></div>
+        </div>
+        <div class="art vid">
+          <video muted loop playsinline autoplay preload="metadata" poster="images/projects/f1tenth/aeb-run.jpg" aria-label="Simulated F1Tenth car driving at a wall and stopping under automatic emergency braking"><source src="images/projects/f1tenth/aeb-run.mp4" type="video/mp4"></video>
+          <button class="pause" type="button" aria-label="Pause video">II</button>
+        </div>
       </article>
 
     </div>
