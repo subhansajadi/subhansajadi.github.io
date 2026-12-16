@@ -343,7 +343,7 @@ html.modal-open{overflow:hidden}
   .hero .interests{grid-area:interests;max-width:none;margin:0}
   .interests .lbl{margin-bottom:8px}
   .interests ul{gap:6px}
-  .interests li{max-width:100%;padding:4px 8px;font-size:13px;line-height:1.35;text-wrap:balance}
+  .interests li{max-width:100%;padding:4px 8px;font-size:13px;line-height:1.35;text-align:center;text-wrap:balance}
   .hero .cta{grid-area:actions;gap:8px;margin:0}
   .hero .cta .btn,.contact .btn{padding-inline:12px;font-size:14px}
 
@@ -422,6 +422,9 @@ html.modal-open{overflow:hidden}
   .contact .cta{gap:8px}
   footer{padding:40px 0 24px;font-size:13px}
   footer .wrap{gap:12px;padding-top:16px}
+}
+@media(max-width:360px){
+  .hero .cta .btn{padding-inline:8px;font-size:13px}
 }
 @media(min-width:600px) and (max-width:820px){
   .minis,.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
