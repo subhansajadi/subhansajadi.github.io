@@ -673,25 +673,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     <ul class="pm-list">
               <li>Developed a <b>real-time controller</b> in Simulink Desktop Real-Time. It communicates with CubeMars AK70-9 actuators over raw CAN at up to 1 kHz and supports position, velocity, current, torque and MIT impedance modes.</li>
               <li>Implemented <b>MIT impedance control</b> so the controller can change stiffness and damping between stance and swing.</li>
-              <li>Retuned the <b>position loop</b> over four test runs. The closed-loop bandwidth increased from 1.07 Hz to 5.23 Hz, with a 61 ms rise time, no measurable overshoot and a 0.001° steady-state error.</li>
-              <li>Moved control into the <b>real-time kernel</b> to eliminate a feedback delay of about 4 s. Further changes reduced the position-tracking delay from about 50 ms to 30 ms.</li>
-              <li>Decoded <b>CAN frames</b> to diagnose two issues. The drive was clamping a command with a 10,000× scaling error, and current commands were being sent to the brake ID.</li>
-              <li>Designed the <b>V5 controller</b> with a shared arming condition, an emergency stop with fault reset, 10 latched faults, separate bench and exosuit safety profiles, test routines and logging. It passed 37 of 37 checks with a simulated motor.</li>
-              <li>Helped redesign and assemble the <b>motor cartridges and transmission</b>, which use a sprocket and chain with Bowden cables. I also designed the 12-pin tether for 48 V power and CAN, and built a lever-arm testbed for torque calibration.</li>
+              <li>Added safety features such as an <b>emergency stop</b> and start-up angle correction.</li>
             </ul>
     <p class="pm-sub">Sensing in the calf cuff</p>
     <ul class="pm-list">
-              <li>Lead the <b>EMG sensing work</b>, including a 61-reference literature review, electrode design, recording hardware and a test plan to compare dry and gel electrodes.</li>
               <li>Designed <b>dry textile electrodes</b> for the calf cuff using silver-plated knit, a foam core and snap studs. The design uses five 10 × 20 mm contacts, with a calf pair, a shin pair and a shared reference. The pads in each pair are spaced 20 mm centre to centre.</li>
-              <li>Recorded our first <b>EMG signals</b> using a Bortec AMT-8 and STM32 Nucleo logger at 4 kHz with zero dropped samples. The signal processing detected all five heel raises, with bursts of about 300–590 µV and a resting level of 32 µV. I also traced a fault to a 33 Ω resistor where the circuit needed 33 kΩ.</li>
-              <li>Tested <b>amplifier gains</b> from 100× to 5,000×. The burst-to-rest ratio reached 54× at 2,000×, and the logger clipped at 5,000×.</li>
-              <li>Worked with a teammate to send <b>joint torque over CAN</b> using a strain-gauge bridge, INA125 amplifier and Nucleo. We measured 1,015 frames/s with zero errors. The shunt calibration read 21.84 N·m against an expected 21.9 N·m, within 0.3%.</li>
-              <li>Evaluated <b>sensor fusion</b> using recorded gait data. IMU heel-strike estimates were within ±12–19 ms of force-plate measurements, ankle angle correlated with motion capture at r = 0.93–0.98, and muscle activity led ankle torque by 42–105 ms.</li>
+              <li>Recorded our first <b>EMG signals</b> using a Bortec AMT-8 and STM32 Nucleo logger at 4 kHz with zero dropped samples.</li>
+              <li>Sent <b>joint torque over CAN</b> using a strain-gauge bridge, INA125 amplifier and Nucleo.</li>
             </ul>
     <h4>Result</h4>
     <div class="res">Position-loop bandwidth increased from 1.07 Hz to 5.23 Hz. The first EMG test detected all five heel raises, and the joint torque channel was within 0.3% of the expected calibration value.</div>
     <h4>Next</h4>
-    <p>The next step is to test the V5 controller on the motor and use the lever-arm testbed to close the loop on measured torque. The electrode evaluation planned for January and February 2027 will compare dry textile and gel electrodes on the same muscle. The plan is to bring EMG, torque and IMU measurements onto the exosuit's CAN bus through one board in the cuff.</p>
+    <p>The next step is to design a PCB that integrates the EMG, torque and IMU sensors, and create a custom calf-cuff.</p>
     <h4>Figures</h4>
     <div class="pm-figs">
 
@@ -724,22 +717,21 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="drum-lift-rotator" data-title="Pneumatic Drum Lift and Rotator" data-k="MEC 617">
 <h3>Pneumatic Drum Lift and Rotator</h3>
-        <p class="pm-lede">A PLC-controlled pneumatic machine designed to clamp, lift and empty a 200 lb chemical drum into a hopper. It runs on plant air and keeps the operator away from the moving parts during the cycle.</p>
+        <p class="pm-lede">A PLC-controlled pneumatic system that clamps, lifts and empties a 200 lb chemical drum into a hopper.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The goal was to reduce manual handling of heavy drums. The design had to lift the drum at least 4 ft, rotate it 120°, and complete the cycle in under 60 s. The project specified 90 psi plant air for actuation, an Allen-Bradley MicroLogix 1400 for control, and safety requirements based on Ontario's Occupational Health and Safety Act.</p>
+            <p>The goal was to reduce manual handling of heavy drums. The machine had to use 90 psi plant air, lift the drum at least 4 ft, rotate it 120°, and complete the cycle in under 60 s.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Designed a <b>pneumatic lift, rotator and clamp</b> using a DSBC-125 cylinder with a 2:1 chain lift, a DSBC-80 cylinder with a rack and 152 mm sector gear, and DSNU-50 cylinders with grooved clamp pads. At 1.5× the design load, the calculated margins were 1.27 for lift, 1.35 for rotation and 1.38 for clamping.</li>
-              <li>Wrote a <b>26-rung PLC sequence</b> to clamp, lift, rotate, hold for a 10 s pour, and return. It includes a two-hand start with anti-tie-down logic and a retentive pour timer that resumes after a pause. We ran the sequence against a virtual plant in PLCFiddle.</li>
-              <li>Designed a <b>hardwired emergency stop</b> using a safety relay. The pneumatic circuit uses closed-centre 5/3 valves and pilot-operated check valves to hold the cylinders in place if power or air pressure is lost.</li>
-              <li>Prepared a <b>170-part SolidWorks assembly</b>, 13 drawing sheets, ISO 1219 pneumatic diagrams and a 35-line bill of materials estimated at about CAD $23,700.</li>
+              <li>Designed and modelled a <b>pneumatic clamp, lift and rotator</b> in SolidWorks. The lift uses a chain drive, and a rack and sector gear rotate the drum.</li>
+              <li>Programmed the <b>MicroLogix 1400 PLC</b> to run the clamp, lift, pour and return sequence. Tested the logic in PLCFiddle.</li>
+              <li>Designed the <b>safety circuit</b> with a two-hand start, a hardwired emergency stop, and valves intended to hold the cylinders in place if power or air is lost.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The modelled cycle lifts the drum 4.43 ft, rotates it 120°, and returns it in 44.7 s against a 60 s limit. The SolidWorks assembly had no interferences across 141 checked positions.</div>
+            <div class="res">The modelled cycle lifted the drum 4.43 ft, rotated it 120°, and returned it in 44.7 s. The assembly had no interferences at any of the 141 positions checked.</div>
             <h4>Team</h4>
-            <p>We submitted this three-person design project in December 2026 for MEC 617 (Manufacturing System Control).</p>
+            <p>A three-person design project for MEC 617 (Manufacturing System Control), submitted in December 2026.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/drum-lift/drum-lift-cycle.jpg" width="960" height="600" aria-label="Animation of the full clamp, lift, pour and return cycle"><source src="images/projects/drum-lift/drum-lift-cycle.mp4" type="video/mp4"></video><figcaption>Animation of the clamp, lift, 10 s pour and return cycle, played at 2× speed</figcaption></figure>
@@ -763,23 +755,21 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="karen-balancing-robot" data-title="Kinematic and Dynamic Controller Simulation on Karen" data-k="ELE 719">
 <h3>Kinematic and Dynamic Controller Simulation on Karen</h3>
-        <p class="pm-lede">A trajectory tracking simulation for a two-wheeled self-balancing robot in MuJoCo. I modelled the robot's kinematics and dynamics, then designed the controllers for balance and path tracking.</p>
+        <p class="pm-lede">A trajectory tracking controller for a two-wheeled self-balancing robot, simulated in MuJoCo.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>A two-wheeled inverted pendulum is unstable without feedback. With the controller off, a 0.6° tilt grew to 82° in two seconds in simulation, consistent with an unstable pole at +3.9 rad/s. The project goal was to keep Karen balanced while tracking a straight line, a circle, a sine curve, a figure-eight and a rounded square at 1 m/s.</p>
+            <p>Karen is a two-wheeled inverted pendulum. The goal was to keep it balanced while tracking five paths at 1 m/s, including a figure-eight and a rounded square.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Built a <b>1.19 m, 15 kg robot model</b> in MuJoCo and kept its parameters in one file so the equations and the simulation used the same values.</li>
-              <li>Derived the <b>kinematics and dynamics</b> using the five-step reduced-model method. I checked the equations symbolically, through energy balance and against MuJoCo. The model and simulator agreed within 2 mm/s in speed and 0.017° in lean.</li>
-              <li>Designed a <b>cascaded balance controller</b> with a speed PI loop that commands lean and a pitch PD loop that commands wheel torque. It uses friction feedforward, lean limits and anti-windup.</li>
-              <li>Designed a <b>path tracking controller</b> using approximate linearization. Gain scheduling kept the robot stable around 0.4 m radius corners, and a 28 ms turn-rate preview cut the tracking error on the rounded square in half.</li>
-              <li>Found that the flat tyres scrubbed during turns, causing the robot to under-rotate by 6%. I used a <b>rounded wheel contact</b> to correct the issue in the simulation.</li>
+              <li>Derived the <b>kinematic and dynamic models</b> and checked them against a 15 kg robot model in MuJoCo.</li>
+              <li>Designed a <b>balance controller</b> with a speed PI loop that commands the lean angle and a pitch PD loop that commands wheel torque.</li>
+              <li>Developed a <b>path tracking controller</b> with gain scheduling and turn-rate preview for tighter corners.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">Karen tracked all five paths at 1 m/s with an RMS tracking error of 10.7 mm or less. The simulated speed step from rest to 1 m/s took 0.72 s with 1.3% overshoot, and all 11 regression tests passed.</div>
+            <div class="res">Karen tracked all five paths at 1 m/s with an RMS tracking error of 10.7 mm or less. The robot reached 1 m/s from rest in 0.72 s in simulation.</div>
             <h4>Team</h4>
-            <p>This was a four-person project for ELE 719 (Fundamentals of Robotics). I proposed the robot and worked on the modelling, controllers, write-ups and animations.</p>
+            <p>A four-person project for ELE 719 (Fundamentals of Robotics). I proposed the robot and worked on the modelling, controllers, write-ups and animations.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/karen/karen-tracking.jpg" width="960" height="544" aria-label="Karen balancing and tracking a path in MuJoCo"><source src="images/projects/karen/karen-tracking.mp4" type="video/mp4"></video><figcaption>Karen follows the reference path in MuJoCo with the tracking error shown on screen</figcaption></figure>
@@ -803,23 +793,21 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="mother-machine" data-title="Mother Machine Microfluidic Device for Single-Cell Imaging" data-k="iBEST, St. Michael&#x27;s Hospital">
 <h3>Mother Machine Microfluidic Device for Single-Cell Imaging</h3>
-        <p class="pm-lede">A cleanroom process for making a mother machine from a blank silicon wafer to a bonded microfluidic device. Its micrometre-scale channels hold individual <i>E. coli</i> cells for imaging as they divide.</p>
+        <p class="pm-lede">A cleanroom process for fabricating a mother machine, from a blank silicon wafer to a bonded microfluidic device.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>A mother machine uses narrow, dead-end growth channels to line cells up single file while fresh growth medium flows past the open ends. The cell at the closed end stays in view as it divides, so it can be followed across generations. I worked on a process the next student could repeat for growth channels designed to be 1.3 µm wide and 1.2 µm tall.</p>
+            <p>A mother machine uses micrometre-scale channels to hold individual <i>E. coli</i> cells in view as they divide. The goal was to make a device with 1.3 µm wide channels and document the fabrication process so the next student could repeat it.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Developed a <b>two-layer SU-8 process</b> on 100 mm silicon wafers using a MicroWriter ML3 maskless lithography system. A blend of TF 6001 and TF 6005 targeted a 1.2 µm growth-channel height, and optical profilometry measured the SU-8 2010 main trench at about 18 µm.</li>
-              <li>Used <b>test masks</b> to compare exposure doses before patterning the device. I aligned the second layer with vernier scales and developed a small area over the alignment marks to check positioning. That check became part of the procedure.</li>
-              <li>Finished the <b>wafer masters</b> with a ramped hard bake and FOTCS vapour silanization. I then cast the PDMS replicas, punched the ports and plasma bonded the devices.</li>
-              <li>Investigated why <b>first-layer profilometry</b> read about half the target height and stayed at that value when the resist blend changed. This suggested the optical model could be affecting the measurement. I proposed checking the reading with a metal-coated coupon and using <i>E. coli</i> loading as a separate check on channel size.</li>
-              <li>Wrote a <b>30-section cleanroom SOP</b> (v3.0), made a Python viewer for GDS mask files and designed a 3D-printed microscope stage insert in SolidWorks.</li>
+              <li>Developed a <b>two-layer SU-8 process</b> using a MicroWriter ML3. I used test masks to check exposure doses and added an alignment check between layers.</li>
+              <li>Made <b>PDMS replicas</b> from the wafer masters and plasma bonded the devices.</li>
+              <li>Wrote a <b>30-section cleanroom SOP</b> covering the fabrication steps and alignment checks.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">I developed the two-layer fabrication process through device bonding and handed off the SOP in August 2026.</div>
+            <div class="res">I fabricated bonded devices and handed off the cleanroom SOP to the lab in August 2026.</div>
             <h4>Open at handoff</h4>
-            <p>The first-layer thickness was still unresolved when my contract ended. I left the metal-coated coupon measurement and the cell-loading test for the next student.</p>
+            <p>The next step is to verify the first-layer thickness. I left two proposed checks with the lab at handoff.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/mother-machine/mask-layout.webp" target="_blank" rel="noopener"><img src="images/projects/mother-machine/mask-layout.webp" alt="Photomask layout: growth channels and inlet/outlet ports in four orientations" loading="lazy" width="1059" height="1046"></a><figcaption>Photomask layout showing the growth channels and ports in four orientations</figcaption></figure>
@@ -843,20 +831,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="knee-sleeve" data-title="Smart Rehabilitation Knee Sleeve" data-k="True North Biomedical Competition">
 <h3>Smart Rehabilitation Knee Sleeve</h3>
-        <p class="pm-lede">A smart knee sleeve that uses EMG and IMU sensors to display muscle activation and knee range of motion in a web app. Our team built the prototype for the True North Biomedical Competition.</p>
+        <p class="pm-lede">A smart knee sleeve with EMG and IMU sensors for real-time rehabilitation feedback. We built the prototype for the True North Biomedical Competition.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>During ACL rehabilitation, clinicians assess how well the injured leg is recovering. Our goal was to make it easier to compare muscle activation and range of motion between the two legs during exercises.</p>
+            <p>The goal was to compare muscle activation and knee range of motion between the injured and uninjured legs during ACL rehabilitation exercises.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Designed and prototyped a <b>knee sleeve with surface EMG and IMUs</b> to measure differences in muscle activation and knee range of motion between the two legs.</li>
-              <li>Modelled the <b>CAD assembly and exploded view</b> and prepared the bill of materials. I designed modular sensor mounts, a battery housing and strain relief for the wiring so it could flex with the knee.</li>
-              <li>Specified three <b>AD8232 EMG channels</b> for the vastus medialis, vastus lateralis and biceps femoris, plus MPU6050 IMUs connected through an I²C multiplexer. An ESP32-WROOM-32 sends the readings to the web app over a Wi-Fi WebSocket. A LiPo cell and 3.3 V regulator power the electronics.</li>
-              <li>Reviewed <b>Health Canada and FDA Class I requirements</b> and identified electrical isolation and biocompatible materials as design considerations.</li>
+              <li>Designed the <b>sensor mounts and battery housing</b> in CAD, with strain relief so the wiring could move with the knee.</li>
+              <li>Specified three <b>surface EMG channels</b> and MPU6050 IMUs. An ESP32 sends the readings to a web app over Wi-Fi.</li>
+              <li>Reviewed <b>Health Canada and FDA Class I requirements</b> to identify considerations such as electrical isolation and biocompatible materials.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The prototype displays muscle activation and knee range of motion in real time so the injured and uninjured legs can be compared during exercises.</div>
+            <div class="res">The prototype displays muscle activation and knee range of motion in real time.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/knee-sleeve/brace-standing.webp" target="_blank" rel="noopener"><img src="images/projects/knee-sleeve/brace-standing.webp" alt="Instrumented brace worn standing: hinged ROM brace with 3D-printed sensor mounts and strap-routed wiring" loading="lazy" width="1049" height="1400"></a><figcaption>Standing fit check showing the hinged brace, 3D-printed mounts and wiring along the straps</figcaption></figure>
@@ -880,20 +867,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="rocker-bogie-rover" data-title="Rocker-Bogie Competition Rover with Servo Arm" data-k="Take-OFF Competition">
 <h3>Rocker-Bogie Competition Rover with Servo Arm</h3>
-        <p class="pm-lede">A Mars rover-inspired robot with a six-wheel rocker-bogie suspension and a servo-driven arm and claw. Our five-person team designed and built it for the Take-OFF Competition.</p>
+        <p class="pm-lede">A Mars rover-inspired robot with a six-wheel rocker-bogie suspension and a servo-actuated arm and claw.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The rover had three equally weighted events. It had to complete a timed obstacle course, arrange 1 in blocks on different shelves to match a pattern, and point a laser at letters so a teammate could guess a word. The robot had to fit within 8 × 8 × 8 in and provide 2 in of ground clearance.</p>
+            <p>The rover had to complete an obstacle course, place blocks on a shelf, and aim a laser at letters. It had to fit within 8 × 8 × 8 in and have 2 in of ground clearance.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Chose a <b>six-wheel rocker-bogie suspension</b> to maintain wheel contact over obstacles. We also mounted the battery low to keep the centre of gravity down while the arm was lifting.</li>
-              <li>Adapted an <b>open-source rocker-bogie design</b> and integrated it with a custom chassis and arm in SolidWorks.</li>
-              <li>Built the <b>arm and claw</b> around the supplied servos, using three MG996R servos for lifting and one SG90 for the claw and laser aiming. I used MATLAB to check the arm's reach, worst-case torque and tip-over stability.</li>
-              <li>Programmed the <b>ESP32</b> to control the motors and servos using a wireless PS4 controller through Bluepad32. We then 3D-printed and assembled the rover.</li>
+              <li>Adapted a <b>rocker-bogie suspension</b> for our chassis in SolidWorks. We mounted the battery low to keep the rover stable while lifting.</li>
+              <li>Built the <b>servo-actuated arm and claw</b> and used MATLAB to check reach, torque and tip-over stability.</li>
+              <li>Programmed an <b>ESP32</b> to drive the motors and servos from a wireless PS4 controller.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">We built a working rover with wireless driving and arm control, and ran it on the competition course.</div>
+            <div class="res">Our five-person team 3D-printed and assembled the rover, then ran it on the Take-OFF Competition course.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/rocker-bogie/cad-assembly.jpg" target="_blank" rel="noopener"><img src="images/projects/rocker-bogie/cad-assembly.jpg" alt="SolidWorks assembly: rocker-bogie chassis with arm and claw" loading="lazy" width="1280" height="1011"></a><figcaption>SolidWorks assembly of the rocker-bogie chassis, arm and claw</figcaption></figure>
@@ -915,21 +901,20 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="f1tenth-race-car" data-title="Automatic Emergency Braking for an Autonomous Race Car" data-k="F1Tenth Autonomous Racing">
 <h3>Automatic Emergency Braking for an Autonomous Race Car</h3>
-        <p class="pm-lede">An automatic emergency braking system for TMU Velocity's 1/10-scale F1Tenth race car. I also worked on localization in ROS 2. The braking run shown here was done in the F1Tenth simulator and visualized in RViz.</p>
+        <p class="pm-lede">An automatic emergency braking system for TMU Velocity's 1/10-scale F1Tenth race car, tested in the F1Tenth simulator and visualized in RViz.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>An autonomous race car needs to know where it is on the track and be able to stop when an obstacle is in its path. The braking node had to use the latest LiDAR scan and respond within one control cycle.</p>
+            <p>The car needed to localize on the track and use LiDAR to stop before hitting an obstacle.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Implemented <b>SLAM-based localization</b> in ROS 2 and used RViz to view the map, the car's position and orientation, and the LiDAR scans.</li>
-              <li>Developed an <b>automatic emergency braking node</b> that estimates time to collision by dividing the LiDAR range by the closing speed for beams within 30° on either side of the car's heading. The node commands zero speed when the shortest estimate drops below 0.6 s.</li>
-              <li>Kept the time from <b>LiDAR input to the control command</b> under 100 ms in testing.</li>
+              <li>Implemented <b>SLAM-based localization</b> in ROS 2 and used RViz to view the map, car pose and LiDAR scans.</li>
+              <li>Developed a <b>braking node</b> that uses forward LiDAR beams to estimate time to collision and commands a stop when it drops below 0.6 s.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">Earlier testing showed about 90% fewer collisions. In the simulator run shown here, the car stopped 1.6 m from the wall.</div>
+            <div class="res">In the simulator run, the car stopped from 3 m/s in 0.44 s, 1.6 m from the wall. The time from LiDAR input to the control command was under 100 ms in testing.</div>
             <h4>Simulator run</h4>
-            <p>For the run shown here, the car was given a 3 m/s speed command towards a wall on the Levine hall map in f1tenth_gym with ROS 2 Foxy. The node commanded a stop when the estimated time to collision reached 0.595 s. The car stopped 0.44 s later, 1.6 m short of the wall.</p>
+            <p>The car approached a wall at 3 m/s on the Levine hall map. The braking node triggered at an estimated time to collision of 0.595 s.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure class="wide"><video class="pm-vid" muted loop playsinline preload="none" poster="images/projects/f1tenth/aeb-run.jpg" width="960" height="540" aria-label="Top-down RViz view of the car driving at a wall and stopping"><source src="images/projects/f1tenth/aeb-run.mp4" type="video/mp4"></video><figcaption>Top-down RViz view of the simulated stop from 3 m/s, with the approach shown at half speed and the LiDAR scan shown in colour</figcaption></figure>
@@ -952,19 +937,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="auv-vision" data-title="Underwater Vision Detectors" data-k="TMU Wave">
 <h3>Underwater Vision Detectors</h3>
-        <p class="pm-lede">An OpenCV project to detect gates, slalom poles and path markers for TMU Wave's autonomous underwater vehicle. I lead the software team and work on how the detectors connect to the vehicle's controls.</p>
+        <p class="pm-lede">OpenCV detectors for gates, slalom poles and path markers on TMU Wave's autonomous underwater vehicle.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The vehicle needs to identify and line up with competition targets on its own. The vision team turns camera frames into positions and directions that the controls and mission logic can use.</p>
+            <p>The vehicle needs to locate competition targets without a pilot. The controls team uses the target position from the camera to line up the vehicle.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Lead the development of <b>OpenCV detectors</b> for the gate, slalom poles and orange path markers on an eight-week plan. The team uses a Docker environment with ArduPilot SITL and MAVLink for simulation and testing.</li>
-              <li>Proposed a <b>common detector output</b> with a detection flag, centre, offset, direction, confidence and a debug image. I also proposed a shared function for calculating the centre offset so controls can use the same interface for each detector.</li>
-              <li>Wrote a <b>macOS and Apple Silicon setup guide</b> for the team's Windows-oriented environment, covering Docker Desktop and running SITL under Rosetta.</li>
+              <li>Lead the <b>OpenCV detector development</b> for the gate, slalom poles and orange path markers, using ArduPilot SITL and MAVLink for simulation.</li>
+              <li>Proposed a <b>shared detector output</b> so the controls team can read the position and confidence of each detection the same way.</li>
+              <li>Wrote a <b>setup guide for Apple Silicon</b> covering Docker Desktop and ArduPilot SITL.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The proposed interface gives the controls and mission logic teams a consistent way to receive detections as the individual detectors are developed.</div>
+            <div class="res">The team has a proposed interface for connecting the detectors to the controls and mission logic. Detector development is in progress.</div>
           </div>
           <aside class="pm-spec">
             <dl>
@@ -979,20 +964,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="emg-pipeline" data-title="EMG Signal Pipeline" data-k="Biosignals Workshop">
 <h3>EMG Signal Pipeline</h3>
-        <p class="pm-lede">A MATLAB pipeline for processing surface EMG from the tibialis anterior and comparing muscle activation across trials.</p>
+        <p class="pm-lede">A MATLAB pipeline that filters surface EMG from the tibialis anterior and measures muscle activation across trials.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>Raw EMG can pick up movement artefacts and 60 Hz noise from the power line. The signal amplitude also depends on factors such as electrode placement and the person being measured. Filtering and normalizing it makes it easier to compare effort between trials.</p>
+            <p>Raw EMG picks up movement artefacts and 60 Hz power-line noise. Amplitude also varies with the person and the electrode placement, so I filtered the signal and normalized it to a reference contraction.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Applied a <b>fourth-order 20–450 Hz band-pass filter</b> to data sampled at 2 kHz, with an optional 60 Hz notch filter.</li>
-              <li>Used <b>full-wave rectification and a 100 ms RMS window</b> to estimate the activation envelope.</li>
-              <li>Divided the activation envelope by the <b>peak from a maximum voluntary contraction trial</b>. This gives the muscle activity during a ramped-effort trial as a percentage of the person's own maximum (%MVC).</li>
-              <li>Compared the <b>power spectral density</b> before and after filtering to check which frequencies the filter removed.</li>
+              <li>Applied a <b>20–450 Hz band-pass filter</b> with an optional 60 Hz notch, and checked the result using power spectral density.</li>
+              <li>Rectified the signal and calculated the activation envelope using a <b>100 ms RMS window</b>.</li>
+              <li>Normalized the envelope to a <b>maximum voluntary contraction</b> for each person.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The pipeline produces activation curves in %MVC, so trials can be compared on the same scale.</div>
+            <div class="res">The output shows muscle activation as a percentage of maximum voluntary contraction (%MVC), so trials can be compared on the same scale.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/emg-raw-filtered.jpg" target="_blank" rel="noopener"><img src="images/projects/emg-raw-filtered.jpg" alt="Raw vs. 20–450 Hz band-passed EMG" loading="lazy" width="560" height="420"></a><figcaption>EMG before and after 20–450 Hz band-pass filtering</figcaption></figure>
@@ -1012,42 +996,39 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="oec-platform" data-title="OEC Competition Platform" data-k="Ontario Engineering Competition">
 <h3>OEC Competition Platform</h3>
-        <p class="pm-lede">As VP Competitions, I lead the development of four tools for the 2027 Ontario Engineering Competition. They cover judging, AI access, materials orders and meeting follow-ups across nine competitions.</p>
+        <p class="pm-lede">Four software tools for the 2027 Ontario Engineering Competition. As VP Competitions, I lead development of the judging portal, AI platform, materials shop and task tracker.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>Competition leads need to collect scores, manage teams' materials and follow up on decisions made in meetings. For events that allow AI, we also need a way to give teams access under the same rules and limits. I worked on tools for each of these jobs.</p>
+            <p>The competition leads needed a way to collect scores, organize materials and keep track of tasks across nine competitions. We also needed consistent AI limits for teams in events where AI is allowed.</p>
             <h4>Judge Portal</h4>
-            <p>A Python, FastAPI and SQLAlchemy portal for scoring nine competitions, with separate views for admins, competition leads and judges.</p>
+            <p>A scoring portal built with Python, FastAPI and SQLAlchemy.</p>
             <ul class="pm-list">
-              <li><b>Judges</b> score each team with an autosaving rubric and can preview reports and slides from Google Drive. The top three rankings lock when all judges confirm.</li>
-              <li><b>Competition leads</b> can run presentation and Q&amp;A timers, apply penalties or disqualifications with reasons, and use side-by-side rubrics and a tournament bracket for debates.</li>
-              <li><b>Admins</b> can upload and validate Excel rubrics, import judge accounts and email their credentials, match Drive submissions to teams, and export scores as CSV or Excel files.</li>
+              <li>Built <b>scoring rubrics</b> that autosave and show team submissions from Google Drive alongside them.</li>
+              <li>Added <b>tools for leads and admins</b> to run presentation timers, manage rubrics and export results.</li>
             </ul>
             <h4>OEC AI</h4>
-            <p>An AI chat platform built with Express, TypeScript, SQLite and React. It is designed for roughly 350 competitors, with a login and usage budget for each team.</p>
+            <p>An AI chat platform designed for roughly 350 competitors, built with Express, TypeScript, SQLite and React.</p>
             <ul class="pm-list">
-              <li>Requests go through the server, which handles the <b>API keys</b>. Each competition can offer a different set of Anthropic and OpenAI models.</li>
-              <li>The server checks the <b>input limit and team token budget</b> before processing requests.</li>
-              <li>The server enforces <b>role-based access</b>. The admin console shows competition AI rules and usage logs, and lets staff reset credentials.</li>
+              <li>Set up <b>team accounts and token budgets</b> so each competition can set its own limits and choose which Anthropic and OpenAI models teams can use.</li>
+              <li>Built an <b>admin console</b> for managing competition AI rules, resetting credentials and reviewing usage.</li>
             </ul>
             <h4>OEC Shop</h4>
-            <p>A materials shop built with React, TypeScript and Zustand. Teams order from an assigned budget, shopkeepers prepare orders, and couriers deliver them to competition rooms.</p>
+            <p>A materials ordering prototype built with React, TypeScript and Zustand.</p>
             <ul class="pm-list">
-              <li>Adding a material to the cart <b>reserves stock for a limited time</b>. Checkout checks whether the order is within the team's budget and the available stock.</li>
-              <li>The shop has separate views for <b>teams, shopkeepers, couriers and admins</b>. Returns require two approvals, and admins can see how much each team spent.</li>
+              <li>Added <b>cart reservations</b> and checkout checks for stock and team budgets.</li>
+              <li>Built <b>separate views</b> for teams, shopkeepers, couriers and admins to manage orders and deliveries.</li>
             </ul>
             <h4>OEC Tracker</h4>
-            <p>A React, Supabase and Node.js platform that pulls action items from meeting recordings and sends them to a person for review.</p>
+            <p>A meeting follow-up dashboard built with React, Supabase and Node.js.</p>
             <ul class="pm-list">
-              <li>A background service checks for recordings every 15 minutes and uses <b>Claude Haiku</b> to extract action items at about $0.01 per meeting.</li>
-              <li>A reviewer <b>confirms the owner and due date</b> before an item is posted. The tracker matches names in transcripts using aliases, pronunciation and spelling similarity.</li>
-              <li>A daily check groups <b>overdue tasks</b> into one Discord reminder per competition channel.</li>
+              <li>Used <b>Claude Haiku</b> to turn recorded meetings into draft tasks. A reviewer confirms the owner and due date.</li>
+              <li>Added a <b>daily Discord reminder</b> for overdue tasks in each competition channel.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The four tools cover scoring, AI access, materials and meeting follow-ups for nine competitions. The tracker extracts action items for about $0.01 per meeting.</div>
+            <div class="res">The tools support nine competitions. The tracker extracts tasks for about $0.01 per meeting.</div>
             <h4>Next</h4>
-            <p>The remaining work includes preparing competition accounts and moving the shop from its in-memory prototype to Supabase.</p>
+            <p>The next step is to prepare competition accounts and connect the shop to Supabase.</p>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/oec-judge-portal/judge-scoring.webp" target="_blank" rel="noopener"><img src="images/projects/oec-judge-portal/judge-scoring.webp" alt="Judge view: one team's rubric, scored criterion by criterion, with the lead's timer and a running breakdown (seed data)" loading="lazy" width="2000" height="1250"></a><figcaption>Judge view with a team's rubric, running score and presentation timer (sample data)</figcaption></figure>
@@ -1075,21 +1056,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="mcu-events-dashboard" data-title="MCU Events Dashboard" data-k="Mechatronics Course Union">
 <h3>MCU Events Dashboard</h3>
-        <p class="pm-lede">An events dashboard for TMU's Mechatronics Course Union. It gives the executive team a place to plan events and assign tasks, and gives students a public calendar for engineering course union events.</p>
+        <p class="pm-lede">An events dashboard for TMU's Mechatronics Course Union with an internal planning board and a public engineering events calendar.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>Event planning was spread across group chats, and course unions sometimes scheduled events at the same time. Our team needed one place to keep track of ideas, events and tasks. Students also needed a way to see the schedule while internal notes stayed private.</p>
+            <p>Event details were spread across group chats, and course unions sometimes planned events for the same time. We needed a shared calendar and a way to assign planning tasks.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Built a <b>React, TypeScript, Vite and Tailwind app</b> for the VP and directors to turn ideas into planned events, assign work, and give feedback on task submissions.</li>
-              <li>Used <b>Supabase Auth and Postgres row-level security</b> to control access. The browser uses a publishable key.</li>
-              <li>Created a <b>read-only public calendar</b> using database views that return only the fields intended for guests.</li>
-              <li>Set up a <b>daily GitHub Actions job</b> to find event posts on course union Instagram accounts and queue them for VP review before adding them to the shared calendar.</li>
-              <li>Deployed the app on <b>Netlify</b> and wrote a guide for the next VP Events.</li>
+              <li>Built a <b>React and TypeScript dashboard</b> for our team to propose events, assign tasks and review submissions.</li>
+              <li>Created a <b>public calendar</b> and used Supabase access controls to keep internal planning details private.</li>
+              <li>Set up a <b>daily GitHub Actions job</b> to find event posts from other course unions on Instagram and send them for VP review.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">I handed off a live dashboard and a guide explaining how the next VP Events could manage the calendar and review incoming event posts.</div>
+            <div class="res">I deployed the dashboard on Netlify and handed it off with a guide for the next VP Events.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/mcu-events-dashboard/public-calendar.webp" target="_blank" rel="noopener"><img src="images/projects/mcu-events-dashboard/public-calendar.webp" alt="Public calendar, October 2026: MCU events alongside other TMU engineering course unions' events" loading="lazy" width="2000" height="1250"></a><figcaption>October 2026 calendar showing MCU events and events from other TMU engineering course unions</figcaption></figure>
@@ -1108,19 +1087,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="vibration-absorber" data-title="Vibration Absorber For Helicopter Tail Rotor" data-k="MEC 721">
 <h3>Vibration Absorber for a Helicopter Tail Rotor</h3>
-        <p class="pm-lede">A passive vibration absorber designed to reduce the force on the mount of an unbalanced helicopter tail rotor.</p>
+        <p class="pm-lede">A passive vibration absorber for an unbalanced helicopter tail rotor.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The design used a 500 g unbalanced rotor mass operating from 1,000 to 2,000 rpm. The force on the mount is highest near resonance, so the absorber had to reduce vibration across the operating range.</p>
+            <p>The design had to reduce the force transmitted to the rotor mount with a 500 g unbalanced mass running from 1,000 to 2,000 rpm.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Modelled the <b>rotor mount and absorber</b> as a two-degree-of-freedom system under harmonic excitation.</li>
-              <li>Used <b>Den Hartog's equal-peak method</b> to tune the mass, damping and frequency ratios so the two resonance peaks were the same height.</li>
-              <li>Simulated <b>force transmissibility and vibration amplitude</b> in MATLAB across the full operating speed range.</li>
+              <li>Modelled the <b>rotor mount and absorber</b> as a two-degree-of-freedom system.</li>
+              <li>Tuned the absorber using <b>Den Hartog's equal-peak method</b> and checked force transmissibility in MATLAB across the operating range.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">In simulation, the absorber reduced peak force transmissibility at resonance by up to 80%.</div>
+            <div class="res">The absorber reduced peak force transmissibility at resonance by up to 80% in simulation.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/vibration-absorber/cad.jpg" target="_blank" rel="noopener"><img src="images/projects/vibration-absorber/cad.jpg" alt="CAD: spring-and-damper absorber on the shaft bearing housing" loading="lazy" width="717" height="800"></a><figcaption>CAD model of the spring and damper attached to the shaft bearing housing</figcaption></figure>
@@ -1139,19 +1117,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="5-bar-gripper" data-title="5-Bar Gripper" data-k="MEC 411">
 <h3>5-Bar Gripper</h3>
-        <p class="pm-lede">A 3D-printed five-bar gripper with two degrees of freedom. Two servos drive the linkage, and gears keep the fingers moving together.</p>
+        <p class="pm-lede">A two-degree-of-freedom five-bar gripper driven by two servos.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The gripper had to hold a 500 g object using a compact linkage and hobby servos. The fingers also had to close symmetrically to keep the object centred.</p>
+            <p>The gripper had to hold a 500 g object and keep both fingers moving together as they closed.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Used <b>two servos and gearing</b> to synchronize the fingers during opening and closing.</li>
-              <li>Analysed the <b>linkage motion, gripping forces and servo torque</b> in MATLAB for a 500 g payload. I also simulated the gripper's range of motion.</li>
-              <li>Modelled the assembly in <b>SolidWorks</b> and 3D-printed a working prototype.</li>
+              <li>Designed a <b>gear-driven linkage</b> to keep the fingers moving symmetrically.</li>
+              <li>Used <b>MATLAB</b> to check reach, gripping force and the torque required from the servos.</li>
+              <li>Modelled the assembly in <b>SolidWorks</b> and 3D-printed the prototype.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The prototype held the 500 g design payload.</div>
+            <div class="res">The prototype held the 500 g payload.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/gripper/prototype.jpg" target="_blank" rel="noopener"><img src="images/projects/gripper/prototype.jpg" alt="3D-printed prototype" loading="lazy" width="600" height="800"></a><figcaption>3D-printed prototype</figcaption></figure>
@@ -1171,19 +1149,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="power-plant" data-title="Sustainable Power Plant" data-k="MEC 311">
 <h3>Sustainable Power Plant</h3>
-        <p class="pm-lede">A vapour power plant design sized to supply 80 MW of electricity and 25 MW of heat to an off-grid Canadian community.</p>
+        <p class="pm-lede">A vapour power plant designed to supply 80 MW of electricity and 25 MW of heat to an off-grid Canadian community.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The project was based on a remote community that needed electricity and heating. The goal was to size a plant for both loads, compare possible energy sources and reduce greenhouse gas emissions compared with diesel generation.</p>
+            <p>The goal was to meet the community's electrical and heating demand while reducing greenhouse gas emissions from diesel generation.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Completed a <b>thermodynamic analysis</b> of the full vapour power cycle.</li>
-              <li>Built <b>MATLAB models</b> to compare nuclear, natural gas and renewable configurations.</li>
-              <li>Adjusted the <b>cycle design</b> to improve efficiency and arrived at a configuration modelled with net-zero greenhouse gas emissions.</li>
+              <li>Modelled the <b>vapour power cycle</b> in MATLAB to compare nuclear, natural gas and renewable configurations.</li>
+              <li>Adjusted the <b>cycle design</b> to improve efficiency while meeting both loads.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The final configuration met the electrical and heating loads in the model, with a cycle efficiency improvement of up to 6% and net-zero modelled greenhouse gas emissions.</div>
+            <div class="res">The final model met both loads, improved cycle efficiency by up to 6%, and had net-zero modelled greenhouse gas emissions.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/power-plant/cycle-schematic.jpg" target="_blank" rel="noopener"><img src="images/projects/power-plant/cycle-schematic.jpg" alt="Cycle schematic: boiler, three turbine stages, open and closed feedwater heaters" loading="lazy" width="1230" height="679"></a><figcaption>Vapour cycle schematic with the boiler, three turbine stages and both feedwater heaters</figcaption></figure>
@@ -1202,23 +1179,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="rescuemate" data-title="RescueMate Stretcher" data-k="MEC 325">
 <h3>RescueMate Stretcher</h3>
-        <p class="pm-lede">A modular stretcher concept designed to help emergency responders move patients across uneven ground and in poor weather.</p>
+        <p class="pm-lede">A modular stretcher concept for patient transport over uneven ground and in poor weather.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>Uneven ground, low light and wet conditions can make it harder to transport a patient on a stretcher. The design focused on keeping the patient level, sheltered and comfortable while giving responders room to work.</p>
+            <p>The design had to keep the patient level and sheltered while giving responders access to their equipment.</p>
             <h4>Features</h4>
             <ul class="pm-list">
-              <li>A <b>lockable front drawer</b> keeps medical tools accessible during transport.</li>
-              <li><b>Retractable rails and handles</b> adjust for use and fold away for storage.</li>
-              <li>A <b>deployable canopy and headlight</b> provide shelter and visibility in poor weather or low light.</li>
-              <li><b>Terrain tyres and a gyroscope mechanism</b> are intended to keep the patient bed level on uneven surfaces.</li>
-              <li><b>Water detection</b> is designed to trigger flotation devices.</li>
-              <li>An <b>adjustable heated bed</b> is intended to keep the patient comfortable in cold conditions.</li>
-              <li><b>Detachable legs and retractable components</b> make the stretcher more compact for transport.</li>
+              <li>Designed a <b>level bed concept</b> with terrain tyres and a gyroscope mechanism.</li>
+              <li>Included a <b>canopy, headlight and heated bed</b> for poor weather and low light, with flotation for use in water.</li>
+              <li>Added <b>retractable rails and handles</b>, detachable legs and a lockable drawer for medical equipment.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The final CAD concept combines features for patient support, weather protection and transport in one modular design.</div>
+            <div class="res">The final CAD model shows how the stretcher, equipment storage and weather protection fit into one assembly.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/rescuemate/cad.jpg" target="_blank" rel="noopener"><img src="images/projects/rescuemate/cad.jpg" alt="CAD views of the RescueMate stretcher" loading="lazy" width="981" height="727"></a><figcaption>CAD views of the RescueMate stretcher</figcaption></figure>
@@ -1237,19 +1210,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 <div class="case" data-slug="diabetes-data-c" data-title="Diabetes Data in C" data-k="CPS 188">
 <h3>Diabetes Data in C</h3>
-        <p class="pm-lede">A set of C programs that organize Statistics Canada data on the percentage of Canadians with diabetes.</p>
+        <p class="pm-lede">C programs that organize Statistics Canada data on diabetes prevalence.</p>
         <div class="pm-grid">
           <div class="pm-main">
             <h4>The problem</h4>
-            <p>The original table was large, which made it difficult to compare specific groups by hand. The goal was to let a user filter the data by province, year and sex, including combinations of those filters.</p>
+            <p>The dataset was difficult to filter by hand. The goal was to make it easier to look up and compare groups by province, year and sex.</p>
             <h4>What I did</h4>
             <ul class="pm-list">
-              <li>Read the <b>Statistics Canada dataset</b> into structured records in C.</li>
-              <li>Added <b>filters for province, year and sex</b> that can be used on their own or together.</li>
-              <li>Sorted and summarized the <b>filtered results</b> to make comparisons across groups easier.</li>
+              <li>Read the <b>Statistics Canada dataset</b> into records in C.</li>
+              <li>Added <b>filters for province, year and sex</b> that can be used together, and sorted the results for comparison.</li>
             </ul>
             <h4>Result</h4>
-            <div class="res">The programs display diabetes statistics for the selected province, year and sex, including national and provincial averages by year.</div>
+            <div class="res">The output shows diabetes prevalence for the selected groups and includes national and provincial averages by year.</div>
             <h4>Figures</h4>
             <div class="pm-figs">
               <figure><a href="images/projects/c_diabetes/program-output.jpg" target="_blank" rel="noopener"><img src="images/projects/c_diabetes/program-output.jpg" alt="Program output: national and provincial averages by year" loading="lazy" width="1280" height="668"></a><figcaption>Program output showing national and provincial averages by year</figcaption></figure>
